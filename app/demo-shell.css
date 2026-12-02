@@ -1,0 +1,526 @@
+/* ==========================================================================
+ * Demo shell
+ *
+ * The shared layer of the paired demos from calibrate-demos.zip: one
+ * control above two panels, Without and With, on black glass. Each demo
+ * keeps its own CSS (the alarm list, the ladder, the arc...) below its own
+ * heading in this file; only the frame and the shared pieces live up here.
+ *
+ * Every class and token is prefixed dm- because the site already owns
+ * .panel, --ink, --bg and --rule, and this shell must not repaint them.
+ *
+ * Theming is one data-theme attribute on .dm-rig. Nothing below the token
+ * blocks names a colour. The site is light only, so the rig is always
+ * phosphor in practice; mono is kept so a theme change stays one attribute.
+ * ========================================================================== */
+
+.dm-rig[data-theme="phosphor"] {
+  --dm-bg: #070907;
+  --dm-ink: #5bff85;
+  --dm-ink-mid: #2fc45c;
+  --dm-ink-dim: #23a84e;
+  --dm-ink-faint: #17542a;
+  --dm-rule: #2a8f44;
+  --dm-alarm: #ffc24d;
+}
+
+.dm-rig[data-theme="mono"] {
+  --dm-bg: #0b0b0b;
+  --dm-ink: #f5f5f5;
+  --dm-ink-mid: #c4c4c4;
+  --dm-ink-dim: #a3a3a3;
+  --dm-ink-faint: #404040;
+  --dm-rule: #585858;
+  --dm-alarm: #f5f5f5;
+}
+
+.dm-rig {
+  padding: 20px 18px 22px;
+  background: var(--dm-bg);
+  color: var(--dm-ink);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  font-variant-ligatures: none;
+}
+
+.dm-rig ::selection {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+}
+
+/* ---------- The one shared control ---------- */
+.dm-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dm-ctl-lab {
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+.dm-seg {
+  display: flex;
+  border: 1px solid var(--dm-rule);
+}
+
+.dm-seg button {
+  padding: 8px 14px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--dm-rule);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--dm-ink-mid);
+  cursor: pointer;
+}
+
+.dm-seg button:last-child {
+  border-right: 0;
+}
+
+.dm-seg button[aria-pressed="true"] {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+}
+
+.dm-seg button:focus-visible {
+  outline: 1px solid var(--dm-ink);
+  outline-offset: -3px;
+}
+
+.dm-seg small {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.8;
+}
+
+.dm-craft {
+  margin: 0 0 14px;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+/* ---------- The pair ---------- */
+.dm-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.dm-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--dm-rule);
+}
+
+/* Reticle corners: what makes the panel read as an instrument. */
+.dm-panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 0 / 9px 1px no-repeat,
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 0 / 1px 9px no-repeat,
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 0 / 9px 1px no-repeat,
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 0 / 1px 9px no-repeat,
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 100% / 9px 1px no-repeat,
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 100% / 1px 9px no-repeat,
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 100% / 9px 1px no-repeat,
+    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 100% / 1px 9px no-repeat;
+}
+
+.dm-panel-lab {
+  margin: 0;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--dm-rule);
+  font-family: inherit;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+.dm-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 13px 13px;
+}
+
+/* ---------- Shared pieces ---------- */
+.dm-cond {
+  margin: 0;
+  border-top: 1px solid var(--dm-rule);
+}
+
+.dm-cond div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 1px;
+  border-bottom: 1px solid var(--dm-rule);
+}
+
+.dm-cond dt {
+  margin: 0;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+.dm-cond dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: right;
+  color: var(--dm-ink-mid);
+}
+
+.dm-cond dd[data-alarm] {
+  color: var(--dm-alarm);
+}
+
+.dm-outcome {
+  margin: 0;
+  color: var(--dm-ink);
+}
+
+.dm-outcome b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dm-outcome span {
+  display: block;
+  margin-top: 4px;
+  color: var(--dm-ink-mid);
+}
+
+.dm-outcome[data-alarm],
+.dm-outcome[data-alarm] b {
+  color: var(--dm-alarm);
+}
+
+.dm-outcome[data-quiet] b {
+  color: var(--dm-ink-dim);
+}
+
+.dm-rig button.dm-key {
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: 1px solid var(--dm-ink);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dm-ink);
+  cursor: pointer;
+}
+
+.dm-rig button.dm-key:hover:not(:disabled) {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+}
+
+.dm-rig button.dm-key:focus-visible {
+  outline: 1px solid var(--dm-ink);
+  outline-offset: 2px;
+}
+
+.dm-rig button.dm-key:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+  border-color: var(--dm-alarm);
+  color: var(--dm-alarm);
+}
+
+/* The With caption, under the frame rather than inside the glass. */
+.dm-caption {
+  max-width: 64ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-rig *,
+  .dm-rig *::before,
+  .dm-rig *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+ * 14 Alert Triage
+ * The list is the content, so the count line and the list stand in for the
+ * condition rows. The grouped disclosure is "one step away" made literal.
+ * ========================================================================== */
+
+.at-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--dm-rule);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+.at-count b {
+  font-weight: 600;
+  color: var(--dm-alarm);
+}
+
+/* Flat: every alarm the same weight and the same colour. */
+.at-flood {
+  max-height: 252px;
+  overflow: auto;
+  border: 1px solid var(--dm-ink-faint);
+}
+
+/* Scrollbars drawn in the panel's own colours. The browser default is a
+   light grey bar, which on black glass reads as a hole in the instrument.
+   Thumb in the rule colour, track in the panel black: the thumb is the
+   part a person has to find, so it gets the brighter of the two. */
+.at-flood,
+.at-grouped {
+  scrollbar-color: var(--dm-rule) var(--dm-bg);
+  scrollbar-width: thin;
+}
+
+.at-flood::-webkit-scrollbar,
+.at-grouped::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.at-flood::-webkit-scrollbar-track,
+.at-grouped::-webkit-scrollbar-track {
+  background: var(--dm-bg);
+}
+
+.at-flood::-webkit-scrollbar-thumb,
+.at-grouped::-webkit-scrollbar-thumb {
+  background: var(--dm-rule);
+  border: 2px solid var(--dm-bg);
+}
+
+.at-flood::-webkit-scrollbar-thumb:hover,
+.at-grouped::-webkit-scrollbar-thumb:hover {
+  background: var(--dm-ink-mid);
+}
+
+.at-flood::-webkit-scrollbar-corner,
+.at-grouped::-webkit-scrollbar-corner {
+  background: var(--dm-bg);
+}
+
+.at-flood:focus-visible,
+.at-grouped:focus-visible {
+  outline: 1px solid var(--dm-ink);
+  outline-offset: 2px;
+}
+
+.at-flood ul,
+.at-grouped,
+.at-soon {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.at-flood li {
+  display: flex;
+  gap: 9px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--dm-ink-faint);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  color: var(--dm-alarm);
+}
+
+.at-flood li:last-child {
+  border-bottom: 0;
+}
+
+.at-flood time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.at-flood span,
+.at-grouped span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.at-note {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--dm-ink-dim);
+}
+
+/* Ranked: position carries the rank, and the band names it in words. */
+.at-rank {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.at-band {
+  border: 1px solid var(--dm-ink-faint);
+}
+
+.at-band-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--dm-ink-faint);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+.at-band.is-now,
+.at-band.is-now .at-band-hd {
+  border-color: var(--dm-alarm);
+  color: var(--dm-alarm);
+}
+
+.at-band-body {
+  padding: 9px;
+}
+
+.at-item {
+  margin: 0;
+  font-weight: 600;
+  color: var(--dm-ink);
+}
+
+.at-band.is-now .at-item {
+  color: var(--dm-alarm);
+}
+
+.at-item time {
+  margin-left: 6px;
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--dm-ink-dim);
+}
+
+.at-item small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--dm-ink-mid);
+}
+
+.at-soon li {
+  padding: 3px 0;
+  font-size: var(--fs-xs);
+  color: var(--dm-ink-mid);
+}
+
+.dm-rig button.at-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 9px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: var(--fs-xs);
+  text-align: left;
+  color: var(--dm-ink-dim);
+  cursor: pointer;
+}
+
+.dm-rig button.at-group:hover {
+  color: var(--dm-ink);
+}
+
+.dm-rig button.at-group:focus-visible {
+  outline: 1px solid var(--dm-ink);
+  outline-offset: -3px;
+}
+
+.at-group b {
+  font-weight: 600;
+  color: var(--dm-ink-mid);
+}
+
+.at-group em {
+  margin-left: auto;
+  font-size: var(--fs-2xs);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.at-grouped {
+  max-height: 150px;
+  overflow: auto;
+  padding: 0 9px 9px;
+}
+
+.at-grouped li {
+  display: flex;
+  gap: 9px;
+  padding: 3px 0;
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  color: var(--dm-ink-dim);
+}
+
+.at-grouped time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--dm-ink-dim);
+  opacity: 0.75;
+}

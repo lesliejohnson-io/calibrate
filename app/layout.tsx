@@ -9,6 +9,7 @@ import { NavDrawer } from "@/components/NavDrawer";
 import { getAllPatterns, toCardData } from "@/lib/patterns";
 import { toFacets } from "@/lib/browse";
 import "./globals.css";
+import "./demo-shell.css";
 
 /*
  * Fonts are self-hosted rather than pulled from `next/font/google`.

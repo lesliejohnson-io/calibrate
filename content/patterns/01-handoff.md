@@ -31,6 +31,19 @@ steps:
   - title: "Human leads"
     detail: "Machine confirms release"
 
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Boundary reached", note: "The machine is still leading, and sees the edge of its limits coming — not the moment it runs out of them." }
+    - type: group
+      items:
+        - { id: "02", title: "Signal + state", note: "What is happening, what it means, what happens next. Raw state alone leaves the operator holding data.", key: true }
+        - { id: "03", title: "Clear the channel", note: "Unrelated displays and media suspend, so the briefing is the only thing competing for attention." }
+    - { type: box, id: "04", title: "Orient", note: "The window is sized to how long someone out of the loop needs, not to how long the machine has left." }
+    - type: branch
+      condition: "No acknowledgement"
+      item: { id: "05", title: "Safe stop" }
+    - { type: box, id: "06", title: "Human leads", via: "Operator confirms", note: "The machine confirms release. Responsibility moves on the acknowledgement, never on a timer." }
+
 antiPattern: "The Unannounced Handoff"
 
 interface:

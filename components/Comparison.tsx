@@ -16,8 +16,22 @@ import { ReturnOfControl } from "./illustrations/ReturnOfControl";
 import { ShiftHandover } from "./illustrations/ShiftHandover";
 import { StopAnywhere } from "./illustrations/StopAnywhere";
 
+/**
+ * Demos built on the paired shell (components/demo/DemoFrame.tsx). These
+ * render both panels themselves under one shared control, so Comparison
+ * gives them the full width instead of calling them once per side.
+ */
+const PAIRED = {
+  "alert-triage": AlertTriage,
+} satisfies Partial<Record<InterfaceComponent, () => React.ReactElement>>;
+type PairedComponent = keyof typeof PAIRED;
+
+function isPaired(c: InterfaceComponent): c is PairedComponent {
+  return c in PAIRED;
+}
+
 const ILLUSTRATIONS: Record<
-  InterfaceComponent,
+  Exclude<InterfaceComponent, PairedComponent>,
   (props: { variant: "without" | "with" }) => React.ReactElement
 > = {
   "drone-release": DroneRelease,
@@ -25,7 +39,6 @@ const ILLUSTRATIONS: Record<
   "explainable-fault": ExplainableFault,
   autothrottle: Autothrottle,
   "stop-anywhere": StopAnywhere,
-  "alert-triage": AlertTriage,
   "graceful-degradation": GracefulDegradation,
   "glass-box": GlassBox,
   handoff: Handoff,
@@ -79,6 +92,18 @@ export function Comparison({
   antiPattern?: string;
   illustration?: InterfaceComponent;
 }) {
+  if (illustration && isPaired(illustration)) {
+    const Paired = PAIRED[illustration];
+    // The With caption stays, as it does under every other demo; it sits
+    // under the frame because the frame spans both columns.
+    return (
+      <div className="compare-paired">
+        <Paired />
+        <p className="panel-caption dm-caption">{withPattern.caption}</p>
+      </div>
+    );
+  }
+
   const Illustration = illustration ? ILLUSTRATIONS[illustration] : null;
 
   return (
