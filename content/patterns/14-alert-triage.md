@@ -34,6 +34,10 @@ antiPattern: "Alarm Flood"
 interface:
   component: alert-triage
 
+# Moved here from the demo's own "Control room · simplified illustration,
+# not plant data" line, so the caveat sits where every other demo's does.
+demoNote: "Simplified illustration, not plant data."
+
 cautionaryTale:
   title: "Three Mile Island Unit 2"
   date: "March 28, 1979"
@@ -104,6 +108,13 @@ sources:
     url: "https://ocw.mit.edu/courses/16-422-human-supervisory-control-of-automated-systems-spring-2004/8d934ba66f80b2ca1f6f82cb0ee3e4bf_040804alertsys_1.pdf"
     type: talk
     note: "Observed. Course material on alerting design, and the source for the 777 EICAS checklist icon that links a message to the procedure it needs."
+
+review:
+  - "Demo replaced 2026-12-02 with the zip version (calibrate-demos.zip, demos/alert-triage.html), the first one built on the paired demo shell (one shared control, both panels). Alarm names, procedures and the single-alarm case are the zip's copy, unchanged. Waiting on your check."
+  - "Demo: half-staged rather than invented outright, against DEMOS.md. The scene is Three Mile Island in all but name: a stuck relief valve, reactor coolant and pressurizer alarms, a 04:00:37 first alarm. None of the alarm names, the times or the act-now procedure (“Close the block valve. Confirm pressurizer level before reducing injection.”) is from a source on this page. Either stage TMI from the Commission's report, or move the scene somewhere nobody could take for the record."
+  - "Demo: the left panel shows 30 alarms; the Commission says more than 100 in the first few minutes. Fine for an illustration labelled as such, but a reader who has just read the tale may count."
+  - "Demo: the old version made the reader search the flood for the one alarm that mattered and told them how many lines they read. The new one opens on its end state and the reader switches events instead. Worth deciding whether the search was the stronger argument."
+  - "Demo: sound is in the mechanism (step 03) and in the design considerations, and the demo makes none. If it should, it has to be opt-in."
 
 openQuestions:
   - "The process industry's alarm management standard, ISA-18.2, is closer to a warehouse or plant control room than a flight deck, and it's where alarm rationalization and grouping are actually specified. It hasn't been pulled yet."

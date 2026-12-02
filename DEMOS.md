@@ -555,6 +555,42 @@ on the site, after Operator-to-Operator Handover and Provenance Log, and
 carries the same caveat: `.fc-line` is a fixed monospace stack, so the
 character can fall back if a font in it lacks the glyph.
 
+### 14 Alert Triage — `alert-triage`
+
+The first demo on the **paired shell** from `calibrate-demos.zip`: one shared
+control above both panels, on black glass with reticle corners, rather than
+a printed display per side. The frame is `components/demo/DemoFrame.tsx` and
+its styles are `app/demo-shell.css`, everything prefixed `dm-` because the
+site already owns `.panel`, `--ink` and `--rule`. Theming is one
+`data-theme` attribute on the rig; the zip's Phosphor/Mono switch is not on
+the page. `Comparison` gives a paired demo the full width instead of calling
+it once per side, and the With caption sits under the frame.
+
+The control is the event: "Stuck relief valve" (one fault, thirty alarms) or
+"Low lube oil" (one fault, one alarm).
+
+- **Without:** thirty alarms in arrival order, all in the alarm colour, in a
+  scrolling list. The cause is the twelfth line and looks exactly like its
+  consequences.
+- **With:** the same thirty events, ranked. Act now: the cause, with its
+  procedure. Act soon: two. Then "27 consequences of the stuck valve" as a
+  disclosure; open it and every one is there with the same time it carries
+  on the left. Grouped, not deleted.
+
+Switching to the single alarm makes the panels nearly agree, which is the
+point: ranking earns its keep under load.
+
+Times are stamped by arrival position, one per event, shared by both panels.
+The zip stamped the cause out of sequence and restarted the clock in the
+grouped list; that was fixed in the port. The scrolling lists are focusable
+so they scroll from the keyboard, and their scrollbars are drawn in the
+panel's own colours. A `role="status"` line restates the panels when the
+event changes. There is no reset: the event control is the reset.
+
+The scene is half-staged rather than invented outright, which the section
+above rules against, and the pattern's `review:` list says so. It carries
+`demoNote: "Simplified illustration, not plant data."`
+
 ## To build
 
 Concepts go here as they are decided. Until a pattern has one, its `review:`
