@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [warehouse, aviation, driving, industrial]
 
 status: draft
-updated: "2026-11-07"
+updated: "2026-12-04"
 
 steps:
   - title: "Human has control"
@@ -44,9 +44,8 @@ antiPattern: "Resumes on Its Own"
 interface:
   component: return-of-control
 
-# The demo is now an invented top-down aisle rather than an invented pitch
-# display: the forklift, the aisle, the two-second auto-resume and the hold
-# wording are written for this page.
+# The demo is an invented aisle rather than an invented pitch display: the
+# forklift, the aisle and the hold wording are written for this page.
 demoNote: "Simplified illustration."
 
 cautionaryTale:

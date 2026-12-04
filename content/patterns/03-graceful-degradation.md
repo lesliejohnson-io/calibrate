@@ -14,7 +14,7 @@ autonomy: [3, 5]
 domains: [maritime, aviation, driving]
 
 status: draft
-updated: "2026-11-06"
+updated: "2026-12-04"
 
 steps:
   - title: "Full capability"

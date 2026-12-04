@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [driving]
 
 status: reviewed
-updated: "2026-11-09"
+updated: "2026-12-04"
 
 steps:
   - title: "Declare the envelope"

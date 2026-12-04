@@ -14,7 +14,7 @@ autonomy: [1, 5]
 domains: [clinical, aviation]
 
 status: reviewed
-updated: "2026-11-07"
+updated: "2026-12-04"
 
 steps:
   - title: "Intent"

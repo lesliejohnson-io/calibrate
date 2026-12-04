@@ -14,7 +14,7 @@ autonomy: [2, 4]
 domains: [defense]
 
 status: reviewed
-updated: "2026-11-07"
+updated: "2026-12-04"
 
 steps:
   - title: "Inputs"
@@ -46,8 +46,9 @@ antiPattern: "Verdict Without Reasons"
 interface:
   component: glass-box
 
-# The demo is a warehouse forklift, not a Patriot battery: invented readouts
-# standing in for a real incident, so it says so.
+# The demo is an autonomous truck in a warehouse bay, not a Patriot battery:
+# invented readouts standing in for a real incident, so it says so. The
+# cage's unanswered tag stands in for the Tornado's IFF.
 demoNote: "Simplified illustration."
 
 cautionaryTale:

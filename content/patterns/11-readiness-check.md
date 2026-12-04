@@ -14,7 +14,7 @@ autonomy: [2, 3]
 domains: [surgical, driving]
 
 status: draft
-updated: "2026-11-09"
+updated: "2026-12-04"
 
 steps:
   - title: "Supervision assumed"

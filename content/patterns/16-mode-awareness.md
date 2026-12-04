@@ -13,7 +13,7 @@ autonomy: [1, 4]
 domains: [aviation]
 
 status: draft
-updated: "2026-11-21"
+updated: "2026-12-04"
 
 steps:
   - title: "Mode changes"

@@ -15,7 +15,7 @@ autonomy: [2, 5]
 domains: [aviation, warehouse]
 
 status: reviewed
-updated: "2026-10-28"
+updated: "2026-12-04"
 
 steps:
   - title: "Plan staged"

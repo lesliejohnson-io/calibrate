@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [industrial, clinical]
 
 status: reviewed
-updated: "2026-11-07"
+updated: "2026-12-04"
 
 steps:
   - title: "Shift ends"
