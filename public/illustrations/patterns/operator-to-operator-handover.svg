@@ -1,9 +1,8 @@
 <svg width="173" height="98" viewBox="0 0 173 98" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="173" height="98" rx="8" fill="#1C1C1C"/>
-<rect x="60" y="50.75" width="13" height="13" rx="6.5" stroke="#F5F5F5"/>
-<rect x="100" y="50.75" width="13" height="13" rx="6.5" stroke="#F5F5F5"/>
-<path d="M78.875 56.75C78.5989 56.75 78.375 56.9739 78.375 57.25C78.375 57.5261 78.5989 57.75 78.875 57.75V57.25V56.75ZM78.875 57.25V57.75H90.25V57.25V56.75H78.875V57.25ZM94.75 57.25L89.75 54.3632V60.1368L94.75 57.25Z" fill="#F5F5F5"/>
-<path d="M71.2623 52.4313L85.0625 36.3873" stroke-linecap="round" stroke="#F5F5F5"/>
-<path d="M101.738 52.4313L89.0625 36.3873" stroke-linecap="round" stroke="#F5F5F5"/>
-<rect x="80" y="22.8873" width="13" height="13" fill="#F5F5F5" stroke="#F5F5F5"/>
+<rect width="173" height="98" fill="#1C1C1C"/>
+<rect x="55" y="42.5" width="13" height="13" rx="6.5" fill="white" stroke="white"/>
+<rect x="105" y="42.5" width="13" height="13" rx="6.5" stroke="white"/>
+<rect x="80" y="42.5" width="13" height="13" fill="white" stroke="white"/>
+<path d="M111.562 36.5V36.25H111.812V36.5H111.562ZM62.5 36.5H62.25V36.25H62.5V36.5ZM111.562 36.5V36.75H62.5V36.5V36.25H111.562V36.5ZM62.5 36.5H62.75V42H62.5H62.25V36.5H62.5ZM111.562 39.75H111.312V36.5H111.562H111.812V39.75H111.562ZM111.562 42L110.119 39.5H113.006L111.562 42Z" fill="white"/>
+<line x1="67.0558" y1="49" x2="104.493" y2="48.5" stroke="white"/>
 </svg>
