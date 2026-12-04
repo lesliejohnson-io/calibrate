@@ -22,13 +22,16 @@ export function PatternCard({ pattern }: { pattern: PatternCardData }) {
             two pictures of one idea on a card. Both are dark tiles in the
             same slot, so a row of cards reads the same either way. Patterns
             nobody has drawn keep the generated tile. */}
-        {pattern.illustration ? (
-          <span className="card-art">
+        {/* A short dark band with the picture centred and cropped to it.
+            The hand-drawn illustration wins where one exists; patterns
+            nobody has drawn keep the generated tile. */}
+        <span className="card-band">
+          {pattern.illustration ? (
             <PatternIllustration illustration={pattern.illustration} />
-          </span>
-        ) : (
-          <PatternThumb id={pattern.thumbnail} size="card" className="card-thumb" />
-        )}
+          ) : (
+            <PatternThumb id={pattern.thumbnail} size="card" className="card-thumb" />
+          )}
+        </span>
         <span className="card-body">
           <span className="card-meta">
             <span className="label card-num">{pad(pattern.number)}</span>

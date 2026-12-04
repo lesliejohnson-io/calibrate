@@ -293,7 +293,7 @@ export function MechanismDiagram({ diagram }: { diagram: Diagram }) {
           {lines.map((line, i) => (
             <g key={i}>
               <path d={line.d} />
-              {line.arrow && <path d={line.arrow} />}
+              {line.arrow && <path className="dg-arrow" d={line.arrow} />}
             </g>
           ))}
         </svg>
@@ -351,7 +351,7 @@ function route(edge: Edge, axis: "x" | "y", rect: (key: string) => Rect | null):
     : [[from.r, cell.t + 9], [gutter, cell.t + 9], [gutter, to.cy], [to.l, to.cy]];
 }
 
-/** An orthogonal polyline with rounded elbows, and an open arrowhead at its end. */
+/** An orthogonal polyline with rounded elbows, and a filled triangle arrowhead at its end. */
 function draw(raw: Point[], radius: number): Line {
   // Drop zero-length segments and straight-through points: an elbow of zero
   // length would otherwise draw a stray curve.
@@ -393,5 +393,5 @@ function draw(raw: Point[], radius: number): Line {
   const back: Point = [end[0] - u[0] * size, end[1] - u[1] * size];
   const left: Point = [back[0] - u[1] * size * 0.8, back[1] + u[0] * size * 0.8];
   const right: Point = [back[0] + u[1] * size * 0.8, back[1] - u[0] * size * 0.8];
-  return { d, arrow: `M${fmt(left)} L${fmt(end)} L${fmt(right)}` };
+  return { d, arrow: `M${fmt(left)} L${fmt(end)} L${fmt(right)} Z` };
 }

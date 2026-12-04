@@ -81,21 +81,18 @@
 
   --gap: 40px;
   --wrap: 1360px;
+  /* The pattern page's reading width: body text and the Open questions box
+     share it, so their right edges line up. */
+  --measure: 45.5rem;
   --pad: 40px;
   /*
-   * Ruled boxes, not soft cards — but the corner now matches the 8px the
-   * Figma illustrations are drawn with, so a panel in a drawing and the
-   * same panel on the page round the same amount.
-   *
-   * Three steps, nested: --radius-lg is the outer corner (cards, panels,
-   * the mechanism strip, example figures, demo frames), --radius is what
-   * sits inside one, and --radius-sm is the smallest things inside that.
-   * An inner corner is always tighter than the one around it, which is
-   * what stops a nested box reading as a sticker on top of its container.
+   * Square corners everywhere. The three steps are kept so a box can be
+   * given a corner again in one place, but all three are 0. Circles (status
+   * marks, dots) use 50% and are not boxes.
    */
-  --radius-sm: 2px;
-  --radius: 4px;
-  --radius-lg: 8px;
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 0;
 
   /* ---------- Type scale ----------
    *
@@ -383,25 +380,29 @@ code {
   text-decoration: none;
 }
 
-/* Changelog sits a step below the primary links, with a hairline pipe
-   marking the break. The pipe is decorative, so the gap around it is
-   tightened rather than carrying the full nav rhythm. */
-.site-nav-sep {
-  color: var(--loop);
-  font-size: var(--fs-base-sm);
-  margin: 0 -14px;
-  user-select: none;
-}
-
-.site-nav-link-sm {
-  font-size: var(--fs-sm);
-  color: var(--muted);
+/* Changelog is an outlined button: the same size of text as the other links,
+   set apart by the outline rather than by a separator. Square, like every
+   other box on the site. The vertical padding is taken back by the negative
+   margin so the button doesn't make the header taller. */
+.site-nav-button {
+  padding: 5px 12px;
+  margin: -6px 0;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  line-height: 1.4;
 }
 
 .site-nav-link:hover {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* The button fills in on hover instead of underlining. */
+.site-nav-button:hover {
+  color: var(--surface);
+  background: var(--ink);
+  text-decoration: none;
 }
 
 /* ---------- Mobile header and navigation drawer ---------- */
@@ -1226,7 +1227,7 @@ a.station-body:hover .station-count {
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1310,11 +1311,50 @@ a.station-body:hover .station-count {
   scroll-margin-top: 24px;
 }
 
+/* The heading over all five sections. One step up from a section name, so
+   the five read as parts of it. */
+.sections-head {
+  margin: 0 0 40px;
+}
+
+.sections-title {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-display-sm);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sections-sub {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The key to the thumbnail shapes, under the line above, in the site's
+   black. The drawing is in currentColor, so this one colour sets both the
+   shapes and the words. */
+.shape-legend {
+  margin: 14px 0 0;
+  color: var(--ink);
+}
+
+.shape-legend svg {
+  display: block;
+}
+
+.shape-legend text {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* A section's head is three lines at three type levels: the name, then the
+   question it answers, then what its patterns do. Stacked, never run
+   together on one line. */
 .group-head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 16px;
   margin-bottom: 20px;
 }
 
@@ -1329,8 +1369,20 @@ a.station-body:hover .station-count {
 }
 
 .group-question {
-  margin: 0;
-  font-size: var(--fs-md);
+  margin: 8px 0 0;
+  max-width: 62ch;
+  font-family: var(--font-serif), Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: var(--fs-4xl);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.group-descriptor {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  font-size: var(--fs-base);
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -1363,19 +1415,19 @@ a.station-body:hover .station-count {
  * the trust-job labels along the bottom line up however long the intents run.
  */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   background: var(--surface);
-  border: 1px solid var(--border);
+  /* The border is drawn by ::after, with the reticle corners. */
   border-radius: var(--radius-lg);
-  overflow: hidden;
   text-decoration: none;
   color: inherit;
 }
 
-.card:hover {
+.card:hover::after {
   border-color: var(--muted);
 }
 
@@ -1384,8 +1436,28 @@ a.station-body:hover .station-count {
   outline-offset: 2px;
 }
 
-.card-thumb {
+/* The picture band: a third as tall as the card is wide, the drawing
+   centred and cropped to it. At 76% of the card's width, the visible slice
+   of the 98-unit drawing runs from about 11 to 87, which keeps the tallest
+   drawings (Learning Loop's marks run 17 to 81) whole with a margin. A
+   shorter band crops them. The drawings bring their own #1C1C1C card, so
+   the band is painted the same colour and the seam doesn't show. The
+   generated tile is given the same background through --thumb-bg. */
+.card-band {
+  --thumb-bg: #1C1C1C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  background: #1C1C1C;
+}
+
+.card-band > .pattern-illustration,
+.card-band > .thumb {
+  flex: none;
+  width: 76%;
 }
 
 .card-body {
@@ -1408,7 +1480,31 @@ a.station-body:hover .station-count {
 }
 
 .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   white-space: nowrap;
+}
+
+/* Reviewed: a bare check. Draft has no mark, only the word. */
+.status-mark {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+/* The About page's key to the marks. */
+.status-def {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-def-mark {
+  flex: none;
+  width: 16px;
 }
 
 .card-name {
@@ -1565,29 +1661,23 @@ a.station-body:hover .station-count {
  * the solid accent, so which side is the recommendation reads before either
  * heading does.
  */
+/* "Anti-pattern" and "Pattern": an eyebrow over each heading, in the
+   accent colour, with no box behind it. */
 .duo-pill {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  margin: 0 0 12px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--muted);
+  display: block;
+  margin: 0 0 8px;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.01em;
-  color: var(--ink);
+  font-size: var(--fs-2xs);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-/* "On this page" jumps to the heading; leave room for the pill above it. */
+/* "On this page" jumps to the heading; leave room for the eyebrow above it. */
 .duo-col > .section-head {
-  scroll-margin-top: calc(24px + 30px + 12px);
-}
-
-.duo-pill-pattern {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  scroll-margin-top: calc(24px + 16px + 8px);
 }
 
 /* A pattern with no named anti-pattern leaves one column; it should take the
@@ -1642,7 +1732,7 @@ a.station-body:hover .station-count {
   line-height: 16px;
   letter-spacing: 0.01em;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--border-strong);
   color: var(--muted);
 }
@@ -1715,10 +1805,10 @@ a.station-body:hover .station-count {
    measures the panel. */
 .mechanism {
   container-type: inline-size;
-  padding: 22px 24px 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  padding: 22px 0 24px;
+  /* No fill and no side walls: a thin rule above and below. */
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .mechanism-head {
@@ -1879,7 +1969,10 @@ a.station-body:hover .station-count {
   /* One face for the whole diagram: numbers, titles, notes and labels. */
   font-family: var(--font-sans), system-ui, sans-serif;
   grid-template-rows: auto auto auto;
-  justify-content: start;
+  /* Centred in the panel. "safe" falls back to the left edge when the
+     diagram is wider than the panel, so the scroll area doesn't cut off
+     its start. */
+  justify-content: safe center;
   row-gap: 18px;
   padding: 2px 2px 4px;
 }
@@ -1894,6 +1987,12 @@ a.station-body:hover .station-count {
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Arrowheads are closed triangles, filled in the line colour. The stroke
+   stays on, so the triangle keeps the line's rounded joins. */
+.dg-lines .dg-arrow {
+  fill: var(--dg-line);
 }
 
 /* The event: a dot with its label beside it, never inside anything. */
@@ -2232,7 +2331,7 @@ a.station-body:hover .station-count {
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: 0;
   text-decoration: none;
 }
 
@@ -2418,18 +2517,57 @@ a.station-body:hover .station-count {
 }
 
 .relation-card {
-  display: flex;
-  gap: 14px;
+  position: relative;
+  display: block;
   height: 100%;
-  padding: 14px;
+  padding: 14px 16px 16px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  /* The border is drawn by ::after, with the reticle corners. */
+  border-radius: 0;
   text-decoration: none;
   color: inherit;
 }
 
-.relation-card:hover {
+/* The border and the reticle corners of the related cards and the home
+   page cards, as two layers laid over the card at exactly the same place:
+   ::after is the 1px border, ::before is a 2px border masked down to a short
+   L at each corner.
+
+   Both are borders on boxes with the same edges, so they round to device
+   pixels the same way and the corners sit flush with the border's outer
+   edge. When the corners were offset 1px outside the card's own border,
+   they overhung it on screens that scale by a fraction: at 150%, a 1px
+   border is drawn one device pixel (0.67px) wide, and the extra third of a
+   pixel showed past it. */
+.relation-card::after,
+.card::after,
+.relation-card::before,
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.relation-card::after,
+.card::after {
+  border: 1px solid var(--border);
+}
+
+.relation-card::before,
+.card::before {
+  --tick: 10px;
+  z-index: 1;
+  border: 2px solid var(--muted);
+  -webkit-mask:
+    conic-gradient(at var(--tick) var(--tick), #0000 75%, #000 0)
+    0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+  mask:
+    conic-gradient(at var(--tick) var(--tick), #0000 75%, #000 0)
+    0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+}
+
+.relation-card:hover::after {
   border-color: var(--muted);
 }
 
@@ -2438,36 +2576,12 @@ a.station-body:hover .station-count {
   outline-offset: 2px;
 }
 
-/* The picture runs the full height of the card, however long the note
-   beside it is. The generated tile stretches with it: the mark stays centred
-   at its own size and `.thumb`'s background fills the rest. */
-.relation-thumb {
-  flex: none;
-  align-self: stretch;
-  width: 88px;
-  height: auto;
-  min-height: 48px;
-  border-radius: var(--radius-sm);
-}
-
-/* The same slot, filled by the drawing instead of the generated tile. The
-   drawing brings its own rounded dark card (#1C1C1C, 173x98), so the slot is
-   painted the same colour and the drawing sits centred in it: the seam
-   between the two doesn't show, and the slot can be as tall as the card. */
-.relation-art {
+/* The relationship and number on the left, the status mark on the right. */
+.relation-meta {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  flex: none;
-  align-self: stretch;
-  width: 88px;
-  background: #1C1C1C;
-  border-radius: 8px;
-}
-
-.relation-art .pattern-illustration {
-  display: block;
-  width: 100%;
-  height: auto;
+  gap: 8px;
 }
 
 .relation-body {
@@ -2497,11 +2611,6 @@ a.station-body:hover .station-count {
   color: var(--text-3);
 }
 
-/* On its own line: beside the relationship it wraps the longer labels. */
-.relation-body .status-badge {
-  display: block;
-  margin-top: 6px;
-}
 
 /* ---------- Sources ---------- */
 /* The notes paragraph carries the superscript citations into the list. */
@@ -2649,14 +2758,14 @@ a.station-body:hover .station-count {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-left: 2px solid var(--line);
+  border-left: 1.5px solid var(--line);
 }
 
 .toc-link {
   display: block;
   padding: 5px 0 5px 14px;
-  margin-left: -2px;
-  border-left: 2px solid transparent;
+  margin-left: -1.5px;
+  border-left: 1.5px solid transparent;
   font-size: var(--fs-base);
   line-height: 21px;
   color: var(--muted);
@@ -2914,9 +3023,9 @@ a.station-body:hover .station-count {
   color: var(--status-caution);
 }
 
-/* "Still figuring out" — the learning surface. */
+/* "Open questions" — the learning surface. */
 .fieldnote {
-  max-width: 68ch;
+  max-width: var(--measure);
   padding: 24px 28px;
   border: 1px dashed var(--edge);
   border-radius: var(--radius-lg);
@@ -3529,7 +3638,7 @@ a.station-body:hover .station-count {
   padding: 0;
   background: var(--surface);
   border: 0;
-  border-radius: 99px;
+  border-radius: 0;
   color: var(--ink);
   cursor: pointer;
   /* A held control, so the browser must not take the gesture for a scroll,
@@ -3653,7 +3762,7 @@ a.station-body:hover .station-count {
 .tale-story {
   margin: 14px 0 0;
   max-width: 55ch;
-  font-size: var(--fs-prose);
+  font-size: var(--fs-4xl); /* the same size as the lede under the headline */
   line-height: var(--lh-prose);
   color: var(--ink);
 }
@@ -4755,12 +4864,6 @@ a.station-body:hover .station-count {
   aspect-ratio: 173 / 98;
 }
 
-/* The same slot .card-thumb fills: a dark tile across the top of the card,
-   edge to edge, with the drawing's own backdrop standing in for the tile. */
-.card-art {
-  display: block;
-}
-
 /* ---------- Capability Disclosure, Readiness Check, Provenance Log ----------
  *
  * Three demos added together, inside .console-crt, so they inherit the green
@@ -4958,4 +5061,17 @@ a.station-body:hover .station-count {
 .ma-reject {
   flex-basis: 100%;
   margin: 0;
+}
+
+/* ---------- Pattern page reading width ----------
+   Every text block in the article runs to the same right edge as the Open
+   questions box. This goes last so it wins over each block's own ch cap,
+   which was set in a different font size from the others. */
+.pattern .lede,
+.pattern .prose,
+.pattern .prose-lead,
+.pattern .tale-story,
+.pattern .therefore,
+.pattern .consideration-body {
+  max-width: var(--measure);
 }

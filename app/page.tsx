@@ -26,16 +26,16 @@ export default function Home() {
 
   return (
     <div className="wrap">
-      <PatternBrowser cards={cards}>
+      <PatternBrowser cards={cards} showSearch={false}>
         <header className="hero">
           {/* The name alone. What the library is belongs in the paragraph
               below and in the page title, not in a second heading. */}
           <h1 className="display hero-name">Calibrate</h1>
           <p className="lede">
             Design patterns for human–machine trust. For autonomous systems that move, lift, cut
-            and fly. Each pattern begins with a failure incident, names the anti-pattern, and gives
-            a structure that works differently in a cockpit than in a warehouse. Blueprints, not
-            components.
+            and fly. Each pattern starts with a documented failure and names the anti-pattern
+            behind it. The structure travels; the implementation doesn&apos;t, because a cockpit is
+            not a warehouse. Blueprints, not components.
           </p>
           <p className="label hero-meta">
             {published.length} {published.length === 1 ? "pattern" : "patterns"}

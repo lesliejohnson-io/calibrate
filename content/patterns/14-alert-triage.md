@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [industrial, aviation]
 
 status: reviewed
-updated: "2026-11-06"
+updated: "2026-12-02"
 
 steps:
   - title: "Condition detected"

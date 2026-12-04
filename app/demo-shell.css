@@ -269,11 +269,6 @@
   color: var(--dm-alarm);
 }
 
-/* The With caption, under the frame rather than inside the glass. */
-.dm-caption {
-  max-width: 64ch;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dm-rig *,
   .dm-rig *::before,

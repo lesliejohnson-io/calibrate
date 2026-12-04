@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MOMENTS } from "@/lib/schema";
+import { MOMENTS, MOMENT_SECTIONS } from "@/lib/schema";
 import { SOCIAL_LINKS, SocialIcon } from "./SocialLinks";
 
 /**
@@ -19,18 +19,9 @@ import { SOCIAL_LINKS, SocialIcon } from "./SocialLinks";
  * closed drawer takes no focus, answers no click and is invisible to a screen
  * reader, so the only thing left in the page is markup nobody can reach.
  *
- * Short labels, by the brief: the moment named "After and over time"
- * everywhere else on the site is "After" in here.
+ * The home page's sections are listed by their one-word names, the same as
+ * the home page's "On this page" menu, and link to the same anchors.
  */
-
-/** The moments, in loop order, with the names the drawer uses. */
-const MOMENT_SHORT: Record<(typeof MOMENTS)[number], string> = {
-  before: "Before",
-  during: "During",
-  transition: "Transition",
-  failure: "Failure",
-  after: "After",
-};
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -96,7 +87,7 @@ export function NavDrawer() {
 
   const current = (href: string) =>
     href === "/"
-      ? pathname === "/" || pathname.startsWith("/patterns") || pathname.startsWith("/moments")
+      ? pathname === "/" || pathname.startsWith("/patterns")
       : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -173,8 +164,12 @@ export function NavDrawer() {
             <ul className="drawer-moments">
               {MOMENTS.map((moment) => (
                 <li key={moment}>
-                  <Link href={`/#moment-${moment}`} className="drawer-moment" onClick={close}>
-                    {MOMENT_SHORT[moment]}
+                  <Link
+                    href={`/#${MOMENT_SECTIONS[moment].id}`}
+                    className="drawer-moment"
+                    onClick={close}
+                  >
+                    {MOMENT_SECTIONS[moment].name}
                   </Link>
                 </li>
               ))}

@@ -1,8 +1,7 @@
 import {
   DOMAINS,
   MOMENTS,
-  MOMENT_LABELS,
-  MOMENT_QUESTIONS,
+  MOMENT_SECTIONS,
   type Domain,
   type Moment,
   type Status,
@@ -126,7 +125,10 @@ export type CardGroup = {
   key: string;
   /** The heading as it is written. */
   name: string;
+  /** The question the section answers, on its own line under the name. */
   purpose: string;
+  /** What the patterns in it do, on a third line under the question. */
+  descriptor: string;
   anchor: string;
   cards: PatternCardData[];
 };
@@ -140,9 +142,10 @@ export type CardGroup = {
 export function groupCards(cards: PatternCardData[]): CardGroup[] {
   return MOMENTS.map((moment) => ({
     key: moment,
-    name: MOMENT_LABELS[moment],
-    purpose: MOMENT_QUESTIONS[moment],
-    anchor: `moment-${moment}`,
+    name: MOMENT_SECTIONS[moment].name,
+    purpose: MOMENT_SECTIONS[moment].question,
+    descriptor: MOMENT_SECTIONS[moment].descriptor,
+    anchor: MOMENT_SECTIONS[moment].id,
     cards: cards.filter((c) => c.moment === moment),
   })).filter((g) => g.cards.length > 0);
 }

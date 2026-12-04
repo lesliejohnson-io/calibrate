@@ -6,10 +6,9 @@ import {
   getMomentNeighbors,
   getPattern,
   getRelations,
-  momentHref,
-  momentLabel,
   pad,
 } from "@/lib/patterns";
+import { MOMENT_SECTIONS } from "@/lib/schema";
 import { MechanismFlow } from "@/components/MechanismFlow";
 import { Comparison } from "@/components/Comparison";
 import { Considerations } from "@/components/Considerations";
@@ -49,13 +48,34 @@ export default async function PatternPage({ params }: Props) {
   const body = p.body;
   const drafts = p.drafts ?? {};
 
-  const momentName = momentLabel(p.moment);
+  /* The home page section this pattern sits in. The breadcrumb links to it
+     there: the sections have no pages of their own. */
+  const section = MOMENT_SECTIONS[p.moment];
+  const momentName = section.name;
   const whenToUse = p.whenToUse ?? body.whenToUse;
   // An empty Sources section says less than no section; keep it in dev only.
   const showSources = p.sources.length > 0 || process.env.NODE_ENV !== "production";
   const showQuestions = p.showOpenQuestions && p.openQuestions.length > 0;
-  /* Everything below the mechanism, in reading order. */
-  const sections: TocItem[] = [
+  const tale = p.cautionaryTale;
+  const demo = p.interface?.component;
+  // null for a pattern nobody has drawn yet, which the component renders as
+  // nothing rather than as a gap or a broken image.
+
+  /*
+   * "On this page" uses the same labels on every pattern. These are names
+   * for the kind of section, not its title: "Incident," not the tale's
+   * headline. The reader learns the page's shape once and finds it again on
+   * every pattern. A section the page doesn't have is left out rather than
+   * linked to nothing. Problem, When to use and Elsewhere aren't in the
+   * standard set, but a page that has one keeps its link in reading order.
+   */
+  const toc: TocItem[] = [
+    tale ? { id: "tale", label: "Incident" } : null,
+    p.antiPattern
+      ? { id: "anti-pattern", label: "Anti-pattern / Pattern" }
+      : { id: "solution", label: "Pattern" },
+    demo ? { id: "demo", label: "Demo" } : null,
+    { id: "mechanism", label: "The mechanism" },
     body.problem ? { id: "problem", label: "Problem" } : null,
     whenToUse ? { id: "when", label: "When to use" } : null,
     p.considerations.length > 0 || body.considerations
@@ -65,20 +85,7 @@ export default async function PatternPage({ params }: Props) {
     relations.length > 0 ? { id: "related", label: "Related patterns" } : null,
     p.crossReferences.length > 0 ? { id: "elsewhere", label: "Elsewhere" } : null,
     showSources ? { id: "sources", label: "Sources" } : null,
-    showQuestions ? { id: "open-questions", label: "Still figuring out" } : null,
-  ].filter((item): item is TocItem => item !== null);
-
-  const tale = p.cautionaryTale;
-  const demo = p.interface?.component;
-  // null for a pattern nobody has drawn yet, which the component renders as
-  // nothing rather than as a gap or a broken image.
-
-  const toc: TocItem[] = [
-    tale ? { id: "tale", label: tale.title } : null,
-    p.antiPattern ? { id: "anti-pattern", label: p.antiPattern } : null,
-    { id: "solution", label: p.name },
-    { id: "mechanism", label: "The mechanism" },
-    ...sections,
+    showQuestions ? { id: "open-questions", label: "Open questions" } : null,
   ].filter((item): item is TocItem => item !== null);
 
   return (
@@ -91,12 +98,12 @@ export default async function PatternPage({ params }: Props) {
                 <Link href="/">All patterns</Link>
               </li>
               <li>
-                <Link href={momentHref(p.moment)}>{momentName}</Link>
+                <Link href={`/#${section.id}`}>{momentName}</Link>
               </li>
               <li aria-current="page">Pattern {pad(p.number)}</li>
             </ol>
           </nav>
-          <StatusBadge status={p.status} />
+          <StatusBadge status={p.status} showLabel />
         </div>
 
         <header className="pattern-head">
@@ -161,7 +168,7 @@ export default async function PatternPage({ params }: Props) {
             above already states the failure in a sentence, so on a pattern
             with no demo yet the boxes were restating it inside a border. */}
         {demo && (
-          <section className="section section-demo" aria-label={`${p.name}: without and with`}>
+          <section id="demo" className="section section-demo" aria-label={`${p.name}: without and with`}>
             {/* The demo has no heading of its own to hang a tag beside — the
                 section is labelled rather than titled — so the note line
                 above it carries one, and exists for the tag alone on a
@@ -295,7 +302,7 @@ export default async function PatternPage({ params }: Props) {
         {showQuestions && (
           <aside className="section fieldnote" aria-labelledby="open-questions">
             <h2 id="open-questions" className="section-head">
-              Still figuring out
+              Open questions
             </h2>
             <ul className="fieldnote-list">
               {p.openQuestions.map((q) => (

@@ -290,7 +290,7 @@ function WithScreen() {
     setSpeed(a.speed);
     setStatus(
       `${entry.time}. ${a.logged} changed max speed from ${entry.from} to ${entry.to} ` +
-        `kilometres per hour. Software ${SOFTWARE}.`,
+        `kilometers per hour. Software ${SOFTWARE}.`,
     );
     if (next.length === ACTORS.length) {
       setStage("asking");
@@ -327,7 +327,7 @@ function WithScreen() {
         setStage("done");
         setStatus(
           `You answered ${actor(id).spoken}. ${entry.time}, ${ANSWER.logged} set ` +
-            `${ASKED_SPEED} kilometres per hour, software ${SOFTWARE}. ` +
+            `${ASKED_SPEED} kilometers per hour, software ${SOFTWARE}. ` +
             (right ? "You read it off the log." : "The log says otherwise."),
         );
         sendFocus(resetRef);
