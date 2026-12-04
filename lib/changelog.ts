@@ -3,7 +3,6 @@ import { execFileSync } from "node:child_process";
 export type Commit = {
   hash: string;
   date: string;
-  subject: string;
   /** Slugs of the patterns this commit touched. */
   patterns: string[];
 };
@@ -27,7 +26,7 @@ function readCommits(): Commit[] {
       [
         "log",
         "--date=short",
-        `--pretty=format:${RECORD}%h${FIELD}%ad${FIELD}%s`,
+        `--pretty=format:${RECORD}%h${FIELD}%ad`,
         "--name-only",
         "--no-merges",
         "-n",
@@ -44,13 +43,13 @@ function readCommits(): Commit[] {
     .filter((block) => block.trim() !== "")
     .map((block) => {
       const [header, ...fileLines] = block.split("\n");
-      const [hash, date, subject] = header.split(FIELD);
+      const [hash, date] = header.split(FIELD);
       const patterns = fileLines
         .map((line) => line.trim())
         .filter((line) => /^content\/patterns\/.+\.md$/.test(line) && !line.includes("/_"))
         .map((line) => line.replace(/^content\/patterns\/\d*-?/, "").replace(/\.md$/, ""));
 
-      return { hash, date, subject, patterns: [...new Set(patterns)] };
+      return { hash, date, patterns: [...new Set(patterns)] };
     })
     .filter((c) => Boolean(c.hash && c.date));
 }
@@ -66,28 +65,35 @@ export function getCommits(): Commit[] {
 
 export type ChangelogDay = {
   date: string;
-  commits: Commit[];
-  /** Patterns whose frontmatter records this date as their last update. */
-  updated: string[];
+  /** Slugs of the patterns that changed this day, each once. */
+  patterns: string[];
 };
 
-/** One entry per date, newest first, merging both sources. */
+/**
+ * One entry per date, newest first: the patterns that changed that day.
+ *
+ * A pattern counts as changed on a date if a commit that day touched its
+ * file, or if its frontmatter `updated` field records that date. The second
+ * source keeps the page right where history is missing (a shallow clone, or
+ * a change not yet committed). The page lists names only, so a commit's
+ * message and hash are not carried.
+ */
 export function buildChangelog(
   commits: Commit[],
   patterns: { slug: string; updated: string }[],
 ): ChangelogDay[] {
-  const days = new Map<string, ChangelogDay>();
+  const days = new Map<string, Set<string>>();
 
-  const day = (date: string): ChangelogDay => {
-    const existing = days.get(date);
-    if (existing) return existing;
-    const created = { date, commits: [], updated: [] };
-    days.set(date, created);
-    return created;
+  const add = (date: string, slug: string) => {
+    const day = days.get(date) ?? new Set<string>();
+    day.add(slug);
+    days.set(date, day);
   };
 
-  for (const commit of commits) day(commit.date).commits.push(commit);
-  for (const p of patterns) day(p.updated).updated.push(p.slug);
+  for (const commit of commits) for (const slug of commit.patterns) add(commit.date, slug);
+  for (const p of patterns) add(p.updated, p.slug);
 
-  return [...days.values()].sort((a, b) => b.date.localeCompare(a.date));
+  return [...days.entries()]
+    .map(([date, slugs]) => ({ date, patterns: [...slugs] }))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }

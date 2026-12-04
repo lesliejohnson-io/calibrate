@@ -3298,24 +3298,14 @@ a.station-body:hover .station-count {
   padding-top: 2px;
 }
 
-.changelog-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.changelog-updated {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-}
-
 .changelog-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .changelog-pattern {
@@ -3328,39 +3318,6 @@ a.station-body:hover .station-count {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-.changelog-commits {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.changelog-commit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  font-size: var(--fs-base);
-  color: var(--ink);
-}
-
-.changelog-hash {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-
-.changelog-subject {
-  min-width: 0;
-}
-
-.changelog-touched {
-  text-transform: none;
-  letter-spacing: 0.04em;
-  font-size: var(--fs-2xs);
 }
 
 @media (max-width: 640px) {

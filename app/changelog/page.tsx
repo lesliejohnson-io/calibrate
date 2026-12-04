@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildChangelog, getCommits } from "@/lib/changelog";
-import { getAllPatterns, pad } from "@/lib/patterns";
+import { getAllPatterns } from "@/lib/patterns";
 
 export const metadata: Metadata = {
   title: "Changelog",
-  description: "What changed in the library, and when. Dated from the patterns and the git history.",
+  description: "Which patterns changed, and when.",
 };
 
 export default function ChangelogPage() {
@@ -13,21 +13,25 @@ export default function ChangelogPage() {
   const bySlug = new Map(patterns.map((p) => [p.slug, p]));
   const commits = getCommits();
   /**
-   * Only changes to patterns belong on this page. A commit that touched no
-   * file under content/patterns — tooling, the stylesheet, an illustration,
-   * a copy fix on the about page — is repository history rather than library
-   * change, and listing it told the reader nothing about the library.
+   * Only changes to patterns belong on this page, and only their names: no
+   * commit messages, hashes or numbers. Each date lists the patterns that
+   * changed that day, in library order.
    *
-   * The filter is here rather than in `getCommits`, so the "history was not
-   * available" note below still answers the question it is asking: whether
-   * git could be read at all, not whether anything it said was about a
-   * pattern.
+   * A slug from history that no longer names a pattern (a file since renamed
+   * or removed) is dropped, and a date left with nothing on it goes with it.
    */
-  const patternCommits = commits.filter((c) => c.patterns.length > 0);
   const days = buildChangelog(
-    patternCommits,
+    commits,
     patterns.map((p) => ({ slug: p.slug, updated: p.updated })),
-  );
+  )
+    .map((day) => ({
+      date: day.date,
+      patterns: day.patterns
+        .map((slug) => bySlug.get(slug))
+        .filter((p) => p !== undefined)
+        .sort((a, b) => a.number - b.number),
+    }))
+    .filter((day) => day.patterns.length > 0);
 
   return (
     <div className="wrap">
@@ -43,11 +47,7 @@ export default function ChangelogPage() {
 
         <header className="pattern-head">
           <h1 className="display">What changed, and when</h1>
-          <p className="lede">
-            Built from the <code>updated</code> date on each pattern and from the commit history.
-            It doubles as a learning record: the shape of the library over time, including the
-            parts that were rewritten. Only changes to patterns are listed.
-          </p>
+          <p className="lede">Each date lists the patterns that changed that day.</p>
         </header>
 
         {commits.length === 0 && (
@@ -61,36 +61,15 @@ export default function ChangelogPage() {
           {days.map((day) => (
             <li key={day.date} className="changelog-day">
               <h2 className="changelog-date">{day.date}</h2>
-              <div className="changelog-body">
-                {day.updated.length > 0 && (
-                  <p className="changelog-updated">
-                    <span className="ui-label">Patterns dated this day</span>
-                    <span className="changelog-links">
-                      {day.updated.map((slug) => {
-                        const p = bySlug.get(slug);
-                        return p ? (
-                          <Link key={slug} href={`/patterns/${slug}`} className="changelog-pattern">
-                            {pad(p.number)} {p.name}
-                          </Link>
-                        ) : null;
-                      })}
-                    </span>
-                  </p>
-                )}
-                {day.commits.length > 0 && (
-                  <ul className="changelog-commits">
-                    {day.commits.map((commit) => (
-                      <li key={commit.hash} className="changelog-commit">
-                        <code className="changelog-hash">{commit.hash}</code>
-                        <span className="changelog-subject">{commit.subject}</span>
-                        <span className="changelog-touched label">
-                          touched {commit.patterns.join(", ")}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+              <ul className="changelog-links">
+                {day.patterns.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/patterns/${p.slug}`} className="changelog-pattern">
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
