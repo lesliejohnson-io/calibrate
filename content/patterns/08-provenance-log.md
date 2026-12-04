@@ -62,10 +62,10 @@ cautionaryTale:
   timeline:
     - at: "−5.6 s"
       label: "First detection"
-      detail: "Classified as a vehicle, by radar. 44.1 mph."
+      detail: "Classified as a vehicle, by radar. 44.3 mph."
     - at: "−5.6 to −1.2 s"
       label: "Classification keeps changing"
-      detail: "Vehicle, bicycle, other. Each label comes with a new predicted path."
+      detail: "Vehicle, other, bicycle. Each label comes with a new predicted path."
     - at: "−1.2 s"
       label: "Action suppression begins"
       detail: "Bicycle, by lidar. Stopping now needs more braking than the system is allowed."
