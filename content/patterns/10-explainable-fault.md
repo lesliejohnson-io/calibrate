@@ -29,6 +29,18 @@ steps:
   - title: "Record it"
     detail: "So maintenance inherits the diagnosis"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Fault occurs", note: "A sensor, link or subsystem fails" }
+    - { type: box, id: "02", title: "Diagnose it" }
+    - type: group
+      items:
+        - { id: "03", title: "Name it in the operator's terms", key: true }
+        - { id: "04", title: "Point at the response" }
+    - { type: box, id: "05", title: "Record it" }
+
 antiPattern: "Symptoms Without a Cause"
 
 interface:

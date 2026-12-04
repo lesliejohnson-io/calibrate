@@ -31,6 +31,18 @@ steps:
     detail: "Or escalate via a Handoff"
     note: "Restore capability when it comes back, and hand control to the human when it doesn't."
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Full capability", note: "All systems nominal" }
+    - { type: box, id: "02", title: "Fault detected" }
+    - type: group
+      items:
+        - { id: "03", title: "Step down", key: true, note: "Fallbacks are designed in advance as a ladder: full, then reduced, then minimal-safe, then stop." }
+        - { id: "04", title: "Signal limits" }
+    - { type: box, id: "05", title: "Restore", note: "Restore capability when it comes back, and hand control to the human when it doesn't." }
+
 antiPattern: "Silent Step-Down"
 
 interface:

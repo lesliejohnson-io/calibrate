@@ -29,6 +29,16 @@ steps:
   - title: "The loop closes visibly"
     detail: "Reporters can see what their report changed"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Operator notices", note: "An oddity, a near-miss, a workaround" }
+    - { type: box, id: "02", title: "Reporting is easy" }
+    - { type: box, id: "03", title: "It reaches who can change it", key: true }
+    - { type: box, id: "04", title: "Something changes" }
+    - { type: box, id: "05", title: "The loop closes visibly" }
+
 antiPattern: "Reported and Forgotten"
 
 interface:

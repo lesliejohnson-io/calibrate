@@ -29,6 +29,20 @@ steps:
   - title: "Link to the response"
     detail: "The alert carries its procedure"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Condition detected", note: "Something the operator may need to act on" }
+    - { type: box, id: "02", title: "Rank it by urgency", key: true }
+    - type: group
+      items:
+        - { id: "03", title: "Encode the rank" }
+        - { id: "05", title: "Link to the response" }
+    - type: branch
+      condition: "Effects of a fault, not new faults"
+      item: { id: "04", title: "Group consequences under their cause" }
+
 antiPattern: "Alarm Flood"
 
 interface:

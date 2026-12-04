@@ -30,6 +30,16 @@ steps:
   - title: "An operator releases it"
     detail: "Deliberately, at the point it was triggered"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Machine is running", note: "In any mode, attended or not" }
+    - { type: box, id: "02", title: "Someone needs it stopped" }
+    - { type: box, id: "03", title: "One control, always live", key: true }
+    - { type: box, id: "04", title: "The stop latches" }
+    - { type: box, id: "05", title: "An operator releases it" }
+
 antiPattern: "No Brakes for Bystanders"
 
 interface:

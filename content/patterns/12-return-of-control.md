@@ -29,6 +29,16 @@ steps:
   - title: "Machine resumes"
     detail: "Announced, once, not repeatedly"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Human has control", note: "They have taken over, or never left" }
+    - { type: box, id: "02", title: "Machine stands back" }
+    - { type: box, id: "03", title: "Conditions are met" }
+    - { type: box, id: "04", title: "Human confirms", key: true }
+    - { type: box, id: "05", title: "Machine resumes" }
+
 antiPattern: "Resumes on Its Own"
 
 interface:
