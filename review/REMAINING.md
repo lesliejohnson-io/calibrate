@@ -24,7 +24,7 @@ To move a page to `reviewed`, finish its list and change its `status`.
 | 1.17 | Read CIAF for the signalling layout, the exact "useless signal" wording, its injured figure, and why the final kilometres were ASFA-only. CIAF wins wherever its wording differs. See the Shultz coverage map below. |
 | ~~1.2 follow-up~~ | ~~Confirm the figure CIAF prints.~~ Closed on 2026-11-22: the page now says 80, from CIAF p. 25. |
 | No audit item | `irj-etcs-santiago` has no URL. The ETCS entry's acknowledgement window needs the figure from SUBSET-026, per the VERIFY comment that sat beside it (see `3608cd0`). |
-| ~~1.7, 8.12~~ | ~~`about 40 mph`.~~ The sentence left the page when the Tempe tale was replaced. Provenance Log's 44.1 mph is correct. |
+| ~~1.7, 8.12~~ | ~~`about 40 mph`.~~ The sentence left the page when the Tempe tale was replaced. ~~Provenance Log's 44.1 mph is correct.~~ It was not: 44.1 mph is the table's −5.8 s speed, and first detection at −5.6 s records 44.3 mph. Corrected on 2026-12-04; see `review-fixes-2026-11-21.md`, Group D. |
 | ~~1.8, 1.9, 1.11~~ | ~~The alert claim in the Tempe entry and source note.~~ Corrected. |
 | ~~1.2~~ | ~~Death toll and footnote.~~ Closed as directed: the ruling's note no longer claims the figure. See the follow-up above. |
 

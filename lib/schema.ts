@@ -503,6 +503,18 @@ const cautionaryTaleSchema = z.object({
     .min(2, "a timeline needs at least two markers")
     .optional(),
   /**
+   * The header line over the timeline: on the left, where the readings come
+   * from; on the right, where and when. Optional — a timeline without it is
+   * drawn with no header, and the closing line is built from the entry count
+   * either way. Written in sentence case; the page sets it in capitals.
+   */
+  timelineMeta: z
+    .object({
+      source: z.string().min(1),
+      stamp: z.string().min(1),
+    })
+    .optional(),
+  /**
    * One line after the timeline, set as a pull quote: the sentence the story
    * was told for. Optional — a tale that ends on its own last sentence does
    * not need one, and a kicker that restates the story is worse than none.

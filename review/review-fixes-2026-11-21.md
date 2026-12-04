@@ -29,6 +29,12 @@ detection.
 Item 8.12 on Provenance Log flags this same sentence from the other side. Fixing it here
 closes both.
 
+**Correction, 2026-12-04:** the 44.1 mph above is a misreading of the HAR-19/03 table
+(p. 15), and audit items 1.7, 8.2 and 8.12 carry the same misreading. In the table, 44.1 mph
+belongs to the −5.8 s row ("Vehicle reaches 44 mph"). The −5.6 s row, the radar's first
+detection, records 44.3 mph. The 45 mph approach figure and A1's own fix are unaffected.
+See D, Provenance Log speed and order.
+
 ### A2 · `content/patterns/02-glass-box.md` — audit 2.1
 
 Tale heading. Neither source puts the engagement on the border.
@@ -255,6 +261,7 @@ Listed so you can strike them without re-reading the file.
 | 11.7–11.9 | All say **Rewritten** or now-sourced. Done. |
 | 6.1 | **corrected** — the page, tale and demo all say miles. Done. |
 | 15.1 | **changed against the DMV order.** Done. |
+| 8.2, Provenance Log speed and order (2026-12-04) | **Corrected against the HAR-19/03 table, pp. 15–16.** The timeline put 44.1 mph at first detection (−5.6 s). In the table that is the −5.8 s speed; first detection records 44.3 mph, and the page now says 44.3. The reclassification line was "Vehicle, bicycle, other." It is now `VEHICLE → OTHER → BICYCLE …`, which follows the table's order: vehicle (radar), then other, vehicle, alternating vehicle/other, bicycle, other at −1.5 s, bicycle at −1.2 s. The arrows claim an order, so the order has to be the table's. Done. |
 
 One survivor from 10.4 worth checking by eye: the sources say only "Boeing 737 MAX," not
 "a new Boeing 737 MAX 8." If that phrase is still in the surviving sentence, trim it to
