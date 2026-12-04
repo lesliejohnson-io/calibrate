@@ -1,17 +1,17 @@
 import type { Contrast, InterfaceComponent } from "@/lib/patterns";
 import { AlertTriage } from "./illustrations/AlertTriage";
+import { AppropriateFriction } from "./illustrations/AppropriateFriction";
 import { CapabilityDisclosure } from "./illustrations/CapabilityDisclosure";
-import { Autothrottle } from "./illustrations/Autothrottle";
-import { DroneRelease } from "./illustrations/DroneRelease";
 import { ExplainableFault } from "./illustrations/ExplainableFault";
-import { FlightComputer } from "./illustrations/FlightComputer";
 import { GlassBox } from "./illustrations/GlassBox";
 import { GracefulDegradation } from "./illustrations/GracefulDegradation";
 import { Handoff } from "./illustrations/Handoff";
+import { IntentPreview } from "./illustrations/IntentPreview";
 import { LearningLoop } from "./illustrations/LearningLoop";
 import { ModeAwareness } from "./illustrations/ModeAwareness";
 import { ProvenanceLog } from "./illustrations/ProvenanceLog";
 import { ReadinessCheck } from "./illustrations/ReadinessCheck";
+import { SharedMentalModel } from "./illustrations/SharedMentalModel";
 import { ReturnOfControl } from "./illustrations/ReturnOfControl";
 import { ShiftHandover } from "./illustrations/ShiftHandover";
 import { StopAnywhere } from "./illustrations/StopAnywhere";
@@ -20,9 +20,20 @@ import { StopAnywhere } from "./illustrations/StopAnywhere";
  * Demos built on the paired shell (components/demo/DemoFrame.tsx). These
  * render both panels themselves under one shared control, so Comparison
  * gives them the full width instead of calling them once per side.
+ *
+ * Three keys predate the zip demos and are kept so the pattern files need no
+ * edit: drone-release is 04 Appropriate Friction, autothrottle is 05 Shared
+ * Mental Model, flight-computer is 06 Intent Preview.
  */
 const PAIRED = {
   "alert-triage": AlertTriage,
+  "drone-release": AppropriateFriction,
+  autothrottle: SharedMentalModel,
+  "flight-computer": IntentPreview,
+  "graceful-degradation": GracefulDegradation,
+  "capability-disclosure": CapabilityDisclosure,
+  "readiness-check": ReadinessCheck,
+  "mode-awareness": ModeAwareness,
 } satisfies Partial<Record<InterfaceComponent, () => React.ReactElement>>;
 type PairedComponent = keyof typeof PAIRED;
 
@@ -34,21 +45,14 @@ const ILLUSTRATIONS: Record<
   Exclude<InterfaceComponent, PairedComponent>,
   (props: { variant: "without" | "with" }) => React.ReactElement
 > = {
-  "drone-release": DroneRelease,
-  "flight-computer": FlightComputer,
   "explainable-fault": ExplainableFault,
-  autothrottle: Autothrottle,
   "stop-anywhere": StopAnywhere,
-  "graceful-degradation": GracefulDegradation,
   "glass-box": GlassBox,
   handoff: Handoff,
   "return-of-control": ReturnOfControl,
   "shift-handover": ShiftHandover,
-  "capability-disclosure": CapabilityDisclosure,
-  "readiness-check": ReadinessCheck,
   "provenance-log": ProvenanceLog,
   "learning-loop": LearningLoop,
-  "mode-awareness": ModeAwareness,
 };
 
 /**

@@ -519,3 +519,452 @@
   color: var(--dm-ink-dim);
   opacity: 0.75;
 }
+
+/* ==========================================================================
+ * Shared bits the zip demos use beyond the condition rows.
+ * ========================================================================== */
+.dm-cond dd[data-faint] {
+  color: var(--dm-ink-faint);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+ * 03 Graceful Degradation, 11 Readiness Check: the ladder.
+ * ========================================================================== */
+.gd-ladder,
+.rc-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2px;
+  border-left: 1px solid var(--dm-ink-faint);
+}
+
+.gd-ladder li,
+.rc-ladder li {
+  position: relative;
+  padding: 5px 0 5px 20px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dm-ink-faint);
+}
+
+.gd-ladder li::before,
+.rc-ladder li::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  margin-top: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--dm-bg);
+  border: 1px solid var(--dm-ink-faint);
+}
+
+.gd-ladder li em,
+.rc-ladder li em {
+  margin-left: 8px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--dm-ink-mid);
+}
+
+.gd-ladder li[data-at] {
+  color: var(--dm-ink);
+}
+
+.gd-ladder li[data-at]::before {
+  background: var(--dm-ink);
+  border-color: var(--dm-ink);
+}
+
+.gd-ladder li[data-at][data-alarm] {
+  color: var(--dm-alarm);
+}
+
+.gd-ladder li[data-at][data-alarm]::before {
+  background: var(--dm-alarm);
+  border-color: var(--dm-alarm);
+}
+
+.rc-ladder li[data-past] {
+  color: var(--dm-ink-dim);
+}
+
+.rc-ladder li[data-past]::before {
+  background: var(--dm-ink-dim);
+  border-color: var(--dm-ink-dim);
+}
+
+.rc-ladder li[data-at] {
+  color: var(--dm-alarm);
+}
+
+.rc-ladder li[data-at]::before {
+  background: var(--dm-alarm);
+  border-color: var(--dm-alarm);
+}
+
+/* Blinks only while the rung is calling for attention, faster at each step,
+ * capped near 2 Hz. The Stop rung holds steady. */
+.rc-ladder li[data-at][data-blink]::before {
+  animation: rc-blink var(--rate, 1.2s) steps(1) infinite;
+}
+
+@keyframes rc-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-ladder li[data-at][data-blink]::before {
+    outline: 2px solid var(--dm-alarm);
+    outline-offset: 2px;
+  }
+}
+
+.gd-outcome,
+.rc-outcome,
+.ma-outcome,
+.sm-outcome {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+ * 04 Appropriate Friction: the hold.
+ * ========================================================================== */
+.dm-rig button.af-key {
+  position: relative;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.dm-rig button.af-key[data-hazard] {
+  border-color: var(--dm-alarm);
+  color: var(--dm-alarm);
+}
+
+.dm-rig button.af-key[data-hazard]:hover:not(:disabled) {
+  background: var(--dm-alarm);
+  color: var(--dm-bg);
+}
+
+.dm-rig button.af-key:disabled {
+  opacity: 1;
+  border-color: var(--dm-ink-faint);
+  color: var(--dm-ink-faint);
+}
+
+.af-key span {
+  position: relative;
+  z-index: 2;
+}
+
+.af-key i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  background: var(--dm-alarm);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.af-hold-note {
+  margin: 7px 0 0;
+  font-size: var(--fs-xs);
+  color: var(--dm-ink-dim);
+}
+
+.af-track {
+  height: 3px;
+  margin-top: 7px;
+  background: var(--dm-ink-faint);
+}
+
+.af-track u {
+  display: block;
+  height: 100%;
+  background: var(--dm-alarm);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+ * 05 Shared Mental Model: the speed tape.
+ * ========================================================================== */
+.sm-tape {
+  position: relative;
+  height: 46px;
+  border: 1px solid var(--dm-ink-faint);
+}
+
+.sm-target {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--dm-ink-dim);
+}
+
+.sm-target::after,
+.sm-proj::after {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.sm-target::after {
+  content: "TGT";
+  color: var(--dm-ink-dim);
+}
+
+.sm-proj {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px dashed var(--dm-alarm);
+}
+
+.sm-proj::after {
+  content: attr(data-lab);
+  color: var(--dm-alarm);
+}
+
+.sm-now {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: var(--dm-ink);
+}
+
+.sm-now[data-alarm] {
+  background: var(--dm-alarm);
+}
+
+.sm-val {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--dm-ink);
+}
+
+.sm-val[data-alarm] {
+  color: var(--dm-alarm);
+}
+
+.sm-ends {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--dm-ink-faint);
+}
+
+/* ==========================================================================
+ * 06 Intent Preview: the bearing arc and the choice.
+ * ========================================================================== */
+.ip-arc {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ip-face {
+  fill: none;
+  stroke: var(--dm-ink-faint);
+}
+
+.ip-tick {
+  stroke: var(--dm-ink-faint);
+}
+
+.ip-tick.is-major {
+  stroke: var(--dm-ink-dim);
+}
+
+.ip-cap {
+  fill: var(--dm-ink-dim);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ip-ship {
+  fill: var(--dm-ink);
+}
+
+.ip-leg {
+  fill: none;
+  stroke: var(--dm-ink);
+  stroke-width: 1.5;
+}
+
+.ip-leg.is-alt {
+  stroke: var(--dm-alarm);
+  stroke-dasharray: 4 3;
+}
+
+.ip-leg.is-bad {
+  stroke: var(--dm-alarm);
+}
+
+.ip-fix {
+  fill: var(--dm-bg);
+  stroke: var(--dm-ink);
+  stroke-width: 1.5;
+}
+
+.ip-fix.is-bad {
+  stroke: var(--dm-alarm);
+}
+
+.ip-tag {
+  fill: var(--dm-ink);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ip-tag.is-bad {
+  fill: var(--dm-alarm);
+}
+
+.ip-terr {
+  stroke: var(--dm-alarm);
+  opacity: 0.6;
+}
+
+.ip-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dm-rig .ip-choice button {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 12px;
+  background: transparent;
+  border: 1px solid var(--dm-ink);
+  font: inherit;
+  text-align: left;
+  color: var(--dm-ink);
+  cursor: pointer;
+}
+
+.dm-rig .ip-choice button[data-hazard] {
+  border-color: var(--dm-alarm);
+}
+
+.dm-rig .ip-choice button:hover {
+  background: var(--dm-ink);
+  color: var(--dm-bg);
+}
+
+.dm-rig .ip-choice button:hover span,
+.dm-rig .ip-choice button:hover em {
+  color: var(--dm-bg);
+}
+
+.dm-rig .ip-choice button:focus-visible {
+  outline: 1px solid var(--dm-ink);
+  outline-offset: 2px;
+}
+
+.ip-choice b {
+  min-width: 5.4em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ip-choice span {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--dm-ink-mid);
+}
+
+.ip-choice em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dm-alarm);
+}
+
+/* ==========================================================================
+ * 16 Mode Awareness: one knob, one window.
+ * ========================================================================== */
+.ma-win {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--dm-ink-faint);
+}
+
+.ma-num {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--dm-ink);
+}
+
+/* The anti-pattern's own measurement: the label about a third the digit height. */
+.ma-mode {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+/* The pattern: the unit is part of the value, at the value's weight. */
+.ma-unit {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--dm-ink);
+}
+
+.ma-num[data-alarm],
+.ma-unit[data-alarm] {
+  color: var(--dm-alarm);
+}
+
+.ma-tag {
+  align-self: flex-start;
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
