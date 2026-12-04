@@ -30,6 +30,16 @@ steps:
   - title: "Act"
     detail: "The machine flies the plan that was seen"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Plan staged", note: "The change is held, not applied" }
+    - { type: box, id: "02", title: "Show the path", key: true }
+    - { type: box, id: "03", title: "Human checks" }
+    - { type: box, id: "04", title: "Commit or discard" }
+    - { type: box, id: "05", title: "Act", via: "Explicit execute" }
+
 interface:
   component: "flight-computer"
 

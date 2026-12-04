@@ -30,6 +30,18 @@ steps:
   - title: "Re-check while running"
     detail: "Withdraw when the envelope ends"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Declare the envelope", note: "Name conditions the operator can recognize from the seat (this road, this load, this weather), not a sensor specification." }
+    - { type: box, id: "02", title: "Check the conditions" }
+    - { type: box, id: "03", title: "Offer or withhold", key: true }
+    - type: branch
+      condition: "Outside the envelope"
+      item: { id: "04", title: "Name the blocker" }
+    - { type: box, id: "05", title: "Re-check while running" }
+
 antiPattern: "Fine Print Limits"
 
 interface:

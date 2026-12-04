@@ -32,6 +32,18 @@ steps:
   - title: "Resync"
     detail: "Correct, then confirm alignment"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Machine state", note: "Mode, intent, next move" }
+    - { type: box, id: "02", title: "Externalize", note: "Show intent before motion: where the machine will go next, not only where it is now." }
+    - { type: box, id: "03", title: "Human belief" }
+    - { type: box, id: "04", title: "Detect drift", key: true, note: "Drift is caught both ways: the machine also models what the human expects it to do." }
+    - type: branch
+      condition: "Belief ≠ actual state"
+      item: { id: "05", title: "Resync" }
+
 antiPattern: "Divergent Models"
 
 interface:

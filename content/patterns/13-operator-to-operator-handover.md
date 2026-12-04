@@ -29,6 +29,18 @@ steps:
   - title: "Responsibility moves"
     detail: "Recorded, with both parties named"
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Shift ends", note: "Responsibility is about to move" }
+    - type: group
+      items:
+        - { id: "02", title: "Machine states its own condition" }
+        - { id: "03", title: "Structured, not freeform" }
+    - { type: box, id: "04", title: "Receiver restates it", key: true }
+    - { type: box, id: "05", title: "Responsibility moves" }
+
 antiPattern: "Lost at Shift Change"
 
 interface:

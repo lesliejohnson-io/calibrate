@@ -42,7 +42,7 @@ export function MechanismFlow({
   return (
     <div className="mechanism">
       <div className="mechanism-head">
-        <h2 id="mechanism" className="mono-label">
+        <h2 id="mechanism" className="section-head">
           The mechanism
         </h2>
         {!diagram && first && last && (

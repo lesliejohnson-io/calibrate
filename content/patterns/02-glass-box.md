@@ -31,6 +31,16 @@ steps:
     detail: "With the reasons behind it"
     note: "Overrides feed back, so disagreement becomes signal instead of noise."
 
+# The mechanism's real shape (lib/diagram.ts). It replaces the row of
+# steps on the page, notes included; `steps` above is no longer shown here.
+diagram:
+  elements:
+    - { type: event, id: "01", title: "Inputs", note: "Sensors, history, thresholds" }
+    - { type: box, id: "02", title: "Inference" }
+    - { type: box, id: "03", title: "Recommend + why", key: true, note: "Surface the drivers: sensor confidence, historical match, and which threshold was breached." }
+    - { type: box, id: "04", title: "Operator judges" }
+    - { type: box, id: "05", title: "Decision logged", note: "Overrides feed back, so disagreement becomes signal instead of noise." }
+
 antiPattern: "Verdict Without Reasons"
 
 interface:
