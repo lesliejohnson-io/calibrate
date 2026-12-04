@@ -23,7 +23,7 @@ import {
  *    it is a column or a row.
  *  - The connectors are an absolutely positioned SVG layer over that grid.
  *    After layout, the component measures where the boxes landed and routes
- *    orthogonal lines between them, with elbows rounded to the box radius.
+ *    orthogonal lines between them, with square elbows.
  *    It reads the orientation back from the `--dg-axis` custom property, so
  *    the routing follows whatever the CSS decided rather than guessing at the
  *    breakpoint itself.
@@ -243,7 +243,10 @@ export function MechanismDiagram({ diagram }: { diagram: Diagram }) {
       const base = el.getBoundingClientRect();
       const style = getComputedStyle(el);
       const axis = style.getPropertyValue("--dg-axis").trim() === "y" ? "y" : "x";
-      const radius = parseFloat(style.getPropertyValue("--dg-elbow")) || 4;
+      // 0 is a real value (square elbows), so only a missing or unparseable
+      // property falls back; `|| 4` would turn 0px back into a curve.
+      const elbow = parseFloat(style.getPropertyValue("--dg-elbow"));
+      const radius = Number.isNaN(elbow) ? 4 : elbow;
 
       const rect = (key: string) => {
         const node = el.querySelector<HTMLElement>(`[data-node="${key}"]`);
@@ -351,7 +354,7 @@ function route(edge: Edge, axis: "x" | "y", rect: (key: string) => Rect | null):
     : [[from.r, cell.t + 9], [gutter, cell.t + 9], [gutter, to.cy], [to.l, to.cy]];
 }
 
-/** An orthogonal polyline with rounded elbows, and a filled triangle arrowhead at its end. */
+/** An orthogonal polyline with square elbows, and an open chevron arrowhead at its end. */
 function draw(raw: Point[], radius: number): Line {
   // Drop zero-length segments and straight-through points: an elbow of zero
   // length would otherwise draw a stray curve.
@@ -380,7 +383,9 @@ function draw(raw: Point[], radius: number): Line {
   for (let i = 1; i < pts.length - 1; i++) {
     const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]];
     const r = Math.min(radius, dist(a, b) / 2, dist(b, c) / 2);
-    d += ` L${fmt(toward(b, a, r))} Q${fmt(b)} ${fmt(toward(b, c, r))}`;
+    // A square elbow is a plain corner. A zero-length curve here would give
+    // the miter join no direction to work from.
+    d += r > 0 ? ` L${fmt(toward(b, a, r))} Q${fmt(b)} ${fmt(toward(b, c, r))}` : ` L${fmt(b)}`;
   }
   const end = pts.at(-1)!;
   d += ` L${fmt(end)}`;
@@ -393,5 +398,7 @@ function draw(raw: Point[], radius: number): Line {
   const back: Point = [end[0] - u[0] * size, end[1] - u[1] * size];
   const left: Point = [back[0] - u[1] * size * 0.8, back[1] + u[0] * size * 0.8];
   const right: Point = [back[0] + u[1] * size * 0.8, back[1] - u[0] * size * 0.8];
-  return { d, arrow: `M${fmt(left)} L${fmt(end)} L${fmt(right)} Z` };
+  // Left open on purpose: unclosed, the stylesheet strokes it as a chevron.
+  // Closing it would make a triangle, which only reads right when filled.
+  return { d, arrow: `M${fmt(left)} L${fmt(end)} L${fmt(right)}` };
 }

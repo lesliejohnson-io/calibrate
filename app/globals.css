@@ -1955,12 +1955,68 @@ a.station-body:hover .station-count {
  */
 .dg-wrap {
   overflow-x: auto;
+
+  /*
+   * The sheet the mechanism is drawn on: light graph paper, ruled in the
+   * repo's own line colours. Minor lines every 16px, a major line every
+   * fifth at 80px.
+   *
+   * Both rules are mixed down toward the paper rather than set to a new
+   * colour, so the ruling stays on --line and gets fainter by dilution:
+   * the minor at a fifth strength, the major at half. --line at full
+   * strength competes with the connectors, which are --muted hairlines of
+   * the same width, and the drawing stops reading as the figure.
+   *
+   * The paper is --ground and the boxes stay --surface, so the white boxes
+   * lift off the warm paper and knock the grid out behind them, the way an
+   * opaque label does on a real drawing. Setting --dg-paper to var(--surface)
+   * instead puts the drawing on white paper, where the boxes merge into the
+   * sheet and only their hairlines show -- closer to a true engineering
+   * drawing, and flatter. One line either way.
+   */
+  --dg-paper: var(--ground);
+  --dg-rule: color-mix(in srgb, var(--line) 20%, var(--dg-paper));
+  --dg-rule-major: color-mix(in srgb, var(--line) 50%, var(--dg-paper));
+  --dg-grid: 16px;
+
+  padding: 20px;
+  border: 1px solid var(--border);
+  background-color: var(--dg-paper);
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--dg-rule) 0 1px,
+      transparent 1px var(--dg-grid)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--dg-rule) 0 1px,
+      transparent 1px var(--dg-grid)
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--dg-rule-major) 0 1px,
+      transparent 1px calc(var(--dg-grid) * 5)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--dg-rule-major) 0 1px,
+      transparent 1px calc(var(--dg-grid) * 5)
+    );
+}
+
+/* The paper is decoration. At high contrast the ruling is noise between the
+   boxes and the lines that matter, so it goes. */
+@media (prefers-contrast: more) {
+  .dg-wrap {
+    background-image: none;
+  }
 }
 
 .dg {
   --dg-axis: x;
-  /* Elbows on the connectors round to the same radius as the boxes. */
-  --dg-elbow: 4px;
+  /* Square elbows, to match --radius: the drawing has no curves in it. */
+  --dg-elbow: 0px;
   --dg-line: var(--muted);
 
   position: relative;
@@ -1984,15 +2040,17 @@ a.station-body:hover .station-count {
   pointer-events: none;
   fill: none;
   stroke: var(--dg-line);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: 1;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
 }
 
-/* Arrowheads are closed triangles, filled in the line colour. The stroke
-   stays on, so the triangle keeps the line's rounded joins. */
+/* Arrowheads are open chevrons: two strokes meeting at the line's end,
+   drawn from an unclosed path (see `draw` in MechanismDiagram). Filled
+   triangles read as a diagram about a process; a chevron reads as a
+   direction on a drawing. */
 .dg-lines .dg-arrow {
-  fill: var(--dg-line);
+  fill: none;
 }
 
 /* The event: a dot with its label beside it, never inside anything. */
@@ -2010,8 +2068,12 @@ a.station-body:hover .station-count {
   height: 12px;
   /* Level with the title, not the number above it. */
   margin-top: 23px;
-  border-radius: 50%;
   background: var(--ink);
+  /* A diamond, not a dot: in the library's mark grammar a circle is a human
+     and a diamond is a neutral point -- a state, a signal, an outcome. The
+     event is sometimes the machine reaching a boundary and sometimes a
+     person acting, so it takes the neutral mark. */
+  transform: rotate(45deg);
 }
 
 .dg-event-text {
@@ -2052,8 +2114,11 @@ a.station-body:hover .station-count {
 .dg-label {
   display: block;
   max-width: 150px;
-  font-size: var(--fs-sm);
-  line-height: 17px;
+  /* Mono, but not uppercase: the conditions are sentences, and the longest
+     runs 34 characters. */
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-2xs);
+  line-height: 15px;
   color: var(--text-3);
 }
 
@@ -2062,18 +2127,22 @@ a.station-body:hover .station-count {
 .dg-gitem {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   /* Never narrower than the longest word: a squeezed box spills its text
      over its own border. */
   min-width: min-content;
-  max-width: 150px;
+  /* Wider than the old 150px: mono uppercase runs wider than Inter at the
+     same character count, and the longest title word is "Responsibility". */
+  max-width: 170px;
   padding: 10px 12px 12px;
-  text-align: center;
+  /* Left-aligned, like a label on a drawing. Centred titles over centred
+     notes read as a presentation slide. */
+  text-align: left;
   background: var(--surface);
 }
 
 .dg-box {
-  border: 1.5px solid var(--dg-line);
+  border: 1px solid var(--dg-line);
   border-radius: var(--radius);
 }
 
@@ -2085,7 +2154,7 @@ a.station-body:hover .station-count {
 /* A group: boxes edge to edge in one outer border. They hold together. */
 .dg-group {
   display: flex;
-  border: 1.5px solid var(--dg-line);
+  border: 1px solid var(--dg-line);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
@@ -2096,10 +2165,11 @@ a.station-body:hover .station-count {
 }
 
 .dg-gitem + .dg-gitem {
-  border-left: 1.5px solid var(--dg-line);
+  border-left: 1px solid var(--dg-line);
 }
 
 .dg-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-2xs);
   line-height: 16px;
@@ -2108,10 +2178,15 @@ a.station-body:hover .station-count {
 
 .dg-title {
   margin-top: 2px;
-  font-weight: 600;
-  font-size: var(--fs-base);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  /* Smaller than the old 15px sans: mono at 13 sets to about the same
+     width per line, and uppercase needs the tracking opened rather than
+     closed. */
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--ink);
 }
 
