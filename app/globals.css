@@ -1492,7 +1492,7 @@ a.station-body:hover .station-count {
   display: block;
   width: 16px;
   height: 16px;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 /* The About page's key to the marks. */
