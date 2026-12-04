@@ -68,25 +68,18 @@ setting, never the shape of the failure.
 
 ## Built
 
-Eight of these are **printed displays**: a fixed-width readout that prints one
-line per 120ms, all at once under `prefers-reduced-motion`, in green on black
-to read as a flight deck instrument rather than as part of the page. They
-share one engine, `components/illustrations/printout.tsx`.
+Every demo is built on the **paired shell**: one shared control above two
+panels, Without and With, on black glass. The frame is
+`components/demo/DemoFrame.tsx` and its styles are `app/demo-shell.css`, where
+each demo keeps its own rules under its own heading. Eight came from
+`calibrate-demos.zip`; the other eight were printed displays and were rebuilt
+on the shell on 2026-12-04, keeping their scenes and wording. The Glass Box
+was rebuilt from `glass-box.html` instead, which changed its scene.
 
-Their lines never wrap. `.fc-line` is `white-space: pre` and the type is a
-fixed 14px mono with no responsive step, so a line wider than the column runs
-off the screen instead of folding. How wide the column is depends on the
-layout: 437px at a viewport narrow enough to drop the sidebar rail, 367px at
-a wider one with the rail showing. Write to the narrower figure, and leave
-room under it — a line at 90% of the column is a line that overflows on the
-next layout change.
-
-Sentences are therefore split by hand across several lines, with continuations
-indented two spaces, and the `role="status"` text puts each sentence back
-together so a screen reader hears it whole. To check a screen, print its
-longest line into a hidden `.fc-line` inside a `.console-crt` and measure it
-with a `Range`: a block element's own `scrollWidth` is floored at the column
-width, so it cannot tell you a line fits, only that it does not.
+A paired demo opens on its end state, so a reader who never clicks still sees
+the comparison. The control sets the situation once and both panels answer
+it; a key inside a panel is the reader's own act on that side. Every colour
+comes from a `--dm-` token.
 
 Most carry no "not real data" disclaimer. The demos stage real accidents, so
 the standing rule above — never invent data, and take every figure from the
@@ -97,8 +90,8 @@ The exception is a demo a reader could take for a record of what happened.
 Four carry a note. Explainable Fault and Return of Control both stage real
 accidents with readouts written for the page, so both say "Simplified
 illustration, not real flight data." The Glass Box and The Handoff invent
-their scenes outright — a forklift, a motorway lane closure — and say the
-shorter "Simplified illustration." A demo opts in with `demoNote` in its
+their scenes outright — a warehouse truck, a motorway lane closure — and say
+the shorter "Simplified illustration." A demo opts in with `demoNote` in its
 pattern's frontmatter; the field is deliberately per-pattern, because a
 disclaimer on every demo is small print nobody reads.
 
@@ -106,7 +99,7 @@ Where exactly the line falls is not settled. Appropriate Friction invents its
 scene as plainly as The Glass Box does — a drone, a zone B, an altitude, none
 of them in the Therac-25 investigation — and carries no note, on the grounds
 that nobody could mistake it for the accident. The same argument covers a
-forklift standing in for a missile battery. Decide the rule once and apply it
+warehouse truck standing in for a missile battery. Decide the rule once and apply it
 to both.
 
 ### 06 Intent Preview — `flight-computer`
@@ -129,31 +122,25 @@ pattern's `review:` list.
 
 ### 10 Explainable Fault — `explainable-fault`
 
-A printed display, titled `Ground control station · Console 2`. The reader
-triggers the fault on each side. Rethemed from a 737 flight deck to the
-Nogales ground control station when the pattern's opening story changed; the
-component, the controls and the shape of both screens are unchanged.
+Ground control station, console 2. Both panels show the same three true
+readings: altitude falling, airspeed falling, engine —. The shared control is
+the reader's guess at the cause: Fuel, Data link, Engine or Generator.
 
-- **Without:** prints `ALT FALLING`, `AIRSPEED FALLING`, `ENGINE —` one after
-  another, with no cause. Then it asks "What's wrong?" and offers Fuel, Data
-  link, Engine, Generator. Every answer prints the same verdict: "You're
-  guessing. So was the pilot." Fuel is listed first because it is the right
-  answer and still unreachable from this screen — the demonstration is that a
-  competent guess has nothing to settle it against.
-- **With:** the same three readings print underneath the condition that
-  produced them — `ENGINE FUEL CUTOFF`, with the lever named and the action to
-  take — then `LOGGED · SENT TO MAINTENANCE`.
+- **Without:** the cause row reads "Not given", and every guess gets the same
+  verdict: "You're guessing. So was the pilot." Fuel is listed first because
+  it is the right answer and still unreachable from this screen.
+- **With:** the cause row reads `Engine fuel cutoff`, and the outcome names the
+  lever and the action: "Condition lever on this console is at CUTOFF. Move to
+  RUN." then "Logged · sent to maintenance". It is the same whatever the
+  guess, which is the point.
+
+The control is a guess rather than the lever itself on purpose: moving the
+lever to cutoff is the accident, and a demo may put a reader in the
+operator's position but not make them the instrument.
 
 Nothing is added to what the station knew: the lever position was already
-readable by the machine. The only difference is that the display says so.
-
-The brief asked for the named alert to lead with `■`. It leads with the `⚠`
-the printed displays already use for a fault line (`.fc-line.is-fault`),
-because `■` is the facet vocabulary's fault shape and these displays have
-their own. Worth settling which one a demo uses.
-
-The readouts are written for the page rather than taken from the brief of
-accident, and the accident is real, so this demo carries
+readable by the machine. The readouts are written for the page and the
+accident is real, so it carries
 `demoNote: "Simplified illustration, not real ground station data."`
 
 ### 05 Shared Mental Model — `autothrottle`
@@ -176,34 +163,26 @@ result is announced on both.
 
 ### 15 Stop Anywhere — `stop-anywhere`
 
-A warehouse robot crossing an aisle, with two stop controls on the device:
-"Stop (operator)" and "Stop (someone nearby)". Both are drawn red on yellow,
-because that combination is the pattern's first design consideration and a
-demo of an emergency stop that invents its own colours would be arguing
-against itself. Press Start, then try either one.
+A warehouse robot crossing aisle 4. The shared control is the stop itself:
+"Stop (operator)" or "Stop (someone nearby)", in the rig's phosphor like
+every other demo's control. The printed version drew both red on yellow, after
+the pattern's first design consideration; that was dropped on 2026-12-04 by
+your call, so the demo no longer shows the colours the pattern asks for.
 
-- **Without:** the operator's stop prints `STOPPING…` and the robot halts —
-  then, with nobody asking, `RESUMING: COMPLETING SAFE-PARK MANEUVER` prints
-  and it moves off again. Pressing the same control now prints
-  `⚠ STOP UNAVAILABLE DURING MANEUVER`. The bystander's control is wired to
-  nothing and prints `⚠ NO EXTERNAL STOP`.
-- **With:** either control halts the robot at once and prints
-  `STOPPED. HOLDING UNTIL RELEASED.` and `SAFE-PARK MANEUVER · SUSPENDED`.
-  Pressing a stop that is already in prints `ALREADY STOPPED · HOLDING`
-  rather than doing nothing. Moving again takes a two-second hold on
-  "Release", which is deliberately *not* red on yellow — releasing is not an
-  emergency control, and reserving those colours only works if nothing else
-  wears them. Letting go early cancels.
+- **Without:** the operator's stop is a pause. The robot resumes on its own,
+  "Resuming: completing safe-park maneuver", and `⚠ Stop unavailable during
+  maneuver`. The bystander's stop is wired to nothing: `⚠ No external stop.
+  The robot keeps moving.`
+- **With:** either stop halts it at once: "Stopped. Holding until released.
+  Safe-park maneuver · suspended." Moving again takes a two-second hold on
+  "Release (hold 2s)", built on the same hold as Appropriate Friction's. Letting go early cancels. The hold is
+  timed by the clock, and works from a pointer or by holding Enter or Space.
 
-Under `prefers-reduced-motion` the travelling block is replaced by the same
-position written out — `AISLE 4 · 42% ACROSS · MOVING` — so progress is
-reported in text and nothing on screen moves.
-
-No figure in this demo comes from the pattern's sources, because none of them
-describe a robot: the aisle, the robot and the timings are invented. What is
-taken from the sources is the behaviour — a machine that treats its own stop
-as a pause and completes a planned maneuver anyway, and a stop that latches
-until an intentional human action releases it.
+No figure here comes from the pattern's sources, none of which describe a
+robot: the aisle, the robot and the timings are invented. What is taken from
+them is the behaviour, a machine that treats its own stop as a pause and
+completes a planned maneuver anyway, and a stop that latches until an
+intentional human action releases it.
 
 ### 04 Appropriate Friction — `drone-release`
 
@@ -244,145 +223,104 @@ the emergency stops in Stop Anywhere.
 
 ### 02 The Glass Box — `glass-box`
 
-A printed display. An autonomous forklift reports on aisle 7, and both sides
-are wrong about it in the same way: a worker is kneeling behind a pallet,
-where the camera cannot see. Both sides let the reader proceed. What differs
-is whether there was anything on the display to check the verdict against.
+Ported from `glass-box.html` (shell v0.7), with its copy unchanged. An
+autonomous truck in bay 7 proposes a lift, and the operator accepts it or
+doesn't. The shared control is what is really in the bay: a pallet, or a
+wheeled cage. Both sit on a 1200 × 800 footprint, which is what lets the
+truck's criteria swallow the cage, and the cage's tag does not answer, as the
+Tornado's IFF did not.
 
-- **Without:** prints `AISLE 7: CLEAR` and asks "Proceed?". Nothing stands
-  behind the line. Either choice then reveals the worker, and proceeding adds
-  "The system was sure. You had nothing to check it against." Holding is
-  allowed, but the hint says what it was worth — "You held, but nothing on the
-  display told you to. Next time you won't."
-- **With:** the same verdict, `AISLE 7: CLEAR, because:`, over the three
-  reasons that produced it, each carrying how sure the machine is: lidar
-  high, camera low because a pallet is partly blocking the view, and when a
-  person was last seen in the aisle. The low-confidence line is the one that
-  matters, and a blocked camera is something a person in the aisle can reason
-  about.
+- **Without:** the readings, the recommendation ("Pallet · Lift and move to
+  staging") and one Accept key. With the cage, accepting prints "Forks went
+  into a cage. Nothing in the recommendation said it might not be a pallet."
+- **With:** the same readings and recommendation, then the reasons, few and
+  checkable: the footprint, the tag reply, and what else fits. With the cage,
+  "No tag reply" and "Also fits: wheeled cage, wrapped crate" are in the alarm
+  colour. Two keys, Accept and Override, because the pattern is agree,
+  question or override and one button can only agree. Overriding logs that
+  you disagreed, and with the cage, which reason.
 
-Proceeding stays available on the With side, and the demo says so — "The
-difference is that this time it was a judgement." A glass box is not a veto,
-and a demo that punished the reader for proceeding would be arguing for a
-different pattern.
-
-Both sides announce the outcome through a `role="status"` line, which carries
-each hand-split sentence whole, and move focus to Reset once the aisle is
-revealed.
-
-No figure here comes from the pattern's sources, which describe a Patriot
-missile battery rather than a warehouse: the aisle, the two sensors and the
-40 seconds are written for this page. What is taken from the sources is the
-shape of the failure — a confident classification whose basis the operator
-cannot inspect. Because the readouts are invented, it carries
+The readings are identical on both sides because the truck had them either
+way; only what it says about them differs. Nothing here comes from the
+pattern's sources beyond the shape of the failure, a confident classification
+whose basis the operator cannot inspect. It carries
 `demoNote: "Simplified illustration."`
 
 ### 01 The Handoff — `handoff`
 
-A printed display. The car is driving; on both sides it is about to stop.
-What differs is how much warning there is, and whether anything explains the
-situation before the reader owns it.
+One shared control: what the driver does when the car hands over, "Takes
+the wheel" or "Doesn't respond". Both panels are the same car at 62 mph, about
+to stop driving.
 
-- **Without:** prints `AUTOPILOT · 62 mph`, then `TAKE OVER NOW` with no
-  notice and a two-second countdown. Press "I have control" in time and it
-  prints "You have control. / You don't know why." Miss it and it prints
-  "Too late." Winning the race is the point: what the reader gets is the car
-  and no idea what it was about to meet.
-- **With:** the same transfer announced fifteen seconds out, with the three
-  things the reader needs — why (construction zone, lane closes in 400 m),
-  now (62 mph, lane clear) and next (you'll need to merge left). Control
-  moves only when they press "I have control". If nobody answers, the car
-  does not drop the wheel: it prints "No response. / Slowing to a stop on the
-  shoulder."
+- **Without:** two seconds' notice, `Take over now`, and the reason given as
+  "Not given". Taking the wheel: "You have control. You don't know why."
+  Not responding: "Too late."
+- **With:** `Handoff in 15 s`, with why (construction zone ahead, lane closes
+  in 400 m), now (62 mph, lane clear) and next (you'll need to merge left).
+  Taking the wheel: control moves on your word. Not responding: "No
+  response. Slowing to a stop on the shoulder."
 
-The countdown runs in real time on both sides, including under
-`prefers-reduced-motion`. A number changing once a second is the content
-here, not decoration — the whole demo is about how much time there is — and
-nothing flashes or moves. It is not a live region either, because a tick a
-second is noise in a screen reader; the `role="status"` line announces the
-start and the outcome instead.
+The printed version ran both countdowns in real time. Here the notice is a
+reading on each panel, which keeps the comparison, two seconds against
+fifteen, without making the reader race a clock to see it.
 
 No figure here comes from the pattern's source, which describes a 2018 crash
-in Tempe rather than a motorway lane closure: the speeds, the construction
-zone and both countdowns are written for this page. What is taken from the
-source is the shape of the failure — a design that depends on a person taking
-over, with nothing useful reaching them before the moment it needs them. It
-carries `demoNote: "Simplified illustration."`
+in Tempe rather than a motorway lane closure: the speed, the construction zone
+and both notice times are written for this page. What is taken from the
+source is the shape of the failure, a design that depends on a person taking
+over with nothing useful reaching them first. It carries
+`demoNote: "Simplified illustration."`
 
 ### 12 Return of Control — `return-of-control`
 
-A printed display, titled `Driverless forklift · Aisle 4`, with a top-down
-aisle under it: fifteen slots, the forklift a `▣` and the person a `●`, with a
-legend line naming both shapes. Rethemed from a pitch gauge when the pattern's
-opening story changed; the panel style, Play and Reset, and the captions are
-unchanged.
+A driverless forklift working aisle 4. The shared control is the person:
+"Step into the aisle" or "Step out". Both forklifts stop when someone steps
+in.
 
-The aisle is drawn in characters inside the display rather than as positioned
-elements, so it needs no animation and no stylesheet of its own. Both sides
-have a Play button and one control that toggles between "Step into the aisle"
-and "Step out".
+- **Without:** stepping out, it moves off by itself: `⚠ Moving again ·
+  nobody asked. nobody checked.` Clearing its sensors was all the permission
+  it needed.
+- **With:** stepping in, `⚠ Hold · person in path`. Stepping out, "Path clear ·
+  resume at the vehicle", and it stays held. A Resume key is present
+  throughout and unavailable while anyone is in the path; pressing it once the
+  path is clear resumes at your request.
 
-- **Without:** the forklift stops when the person steps in. When they step
-  out, it waits two seconds and moves off by itself, printing
-  `⚠ MOVING AGAIN / nobody asked. nobody checked.` Clearing its sensors was
-  all the permission it needed.
-- **With:** stepping in prints `⚠ HOLD · person in path` and the forklift
-  latches. Stepping out prints `Path clear · resume at the vehicle` and the
-  forklift stays held. A "Resume" button is present throughout and unavailable
-  while anyone is in the path — being unable to press it is the difference
-  from the other screen, which a hidden button could not show.
-
-The aisle is not a live region. The forklift moves far more often than a
-screen reader could follow, so the announcements are made at the moments that
-matter through the `role="status"` line each screen owns; the aisle itself
-carries a `role="img"` label with the forklift's slot and whether anyone is in
-it.
+The printed version drew the aisle in characters and moved the forklift along
+it. Here the forklift's state is a reading, which keeps the comparison
+without an animation to follow.
 
 No figure here comes from the pattern's source, which describes a water
-bottling plant rather than this aisle: the fifteen slots, the two-second delay
-and the wording are written for this page. What is taken from it is the shape
-of the failure — a machine that treats a stop as a pause and starts again on
-its own once its sensors clear. It carries
-`demoNote: "Simplified illustration."`
+bottling plant rather than this aisle: the slot and the wording are written
+for this page. What is taken from it is the shape of the failure, a machine
+that treats a stop as a pause and starts again on its own once its sensors
+clear. It carries `demoNote: "Simplified illustration."`
 
 ### 13 Operator-to-Operator Handover — `shift-handover`
 
-A printed display on both sides, showing a console with two condensate pumps
-at the moment a day shift hands over to a night shift. The reader plays the
-incoming night-shift operator. Both sides end with the other pump tripping
-and the obvious move being to start the first one.
+Two condensate pumps at the moment a day shift hands over to a night shift.
+The reader is the incoming operator. The shared control is Pump B, Running or
+Tripped; tripped makes starting Pump A the obvious move on both sides.
 
-- **Without:** the handover is a free-text note. "Pump A: maintenance today. /
-  All good otherwise." Every word of it is true. Then `PUMP B TRIPPED. / Start
-  Pump A?` and a "Start Pump A" button. Pressing it prints "Pump A started. /
-  Its safety valve had been removed."
-- **With:** the same state arrives in fixed fields, with `DISABLED` first and
-  most prominent — "Pump A · safety valve removed / do not start" — then
-  `IN PROGRESS` and `NORMAL`. Nothing is handed over until the reader says
-  back what is switched off, by choosing Pump A from the equipment on the
-  console; Pump B prints "Not accepted. / Read the DISABLED section." and lets
-  them try again. Choosing Pump A prints "Handover accepted · / day shift →
-  night shift", then the trip, then "Pump A disabled: / safety valve removed."
-  The "Start Pump A" button appears and is unavailable.
+- **Without:** the handover is a free-text note, "Pump A: maintenance today.
+  All good otherwise." Every word of it is true. With Pump B tripped, Start
+  Pump A is live, and pressing it: "Pump A started. Its safety valve had been
+  removed."
+- **With:** the same state in fixed fields, `Disabled` first and in the alarm
+  colour: "Pump A · safety valve removed · do not start", then In progress and
+  Normal. Nothing is handed over until the reader says back what is disabled:
+  Pump B is "Not accepted. Read the DISABLED section." Once accepted, Start
+  Pump A is present and unavailable, and focus moves to the outcome that
+  replaces the say-back.
 
-The say-back is a real gate rather than a checkbox: the demo will not proceed
-on the wrong answer. The refusal is a control rather than a sentence — the
-button is present and disabled — because being unable to press it is the
-whole difference from the other screen.
-
-`PANEL_LINES` is a floor, not a cap: the structured handover is four lines
-longer than the note, which is the point, so the With panel ends taller.
-
-The arrow in "day shift → night shift" is the only one inside a printed
-display on the site. `.fc-line` is a fixed monospace stack, so that one
-character can fall back if a font in the stack lacks U+2192.
+The say-back is a real gate rather than a checkbox, and the refusal is a
+control rather than a sentence, because being unable to press it is the whole
+difference from the other side.
 
 Nothing here comes from the pattern's sources, which describe a platform
-control room in 1988: the two-pump console, the field names, the wording and
-the equipment list are written for this page. What is taken from them is the
-shape of the failure — two true facts held apart, and a handover that
-depended on one person joining them up. It carries
-`demoNote: "Simplified illustration."`
+control room in 1988: the two-pump console, the field names and the wording
+are written for this page. What is taken from them is the shape of the
+failure, two true facts held apart and a handover that depended on one person
+joining them up. It carries `demoNote: "Simplified illustration."`
 
 ### 07 Capability Disclosure — `capability-disclosure`
 
@@ -439,66 +377,53 @@ is Super Cruise's. It carries `demoNote: "Simplified illustration."`
 
 ### 08 Provenance Log — `provenance-log`
 
-A warehouse robot's speed setting, changed by three parties. The reader makes
-each change: "You change it", "Remote fleet team changes it", "Robot
-auto-adjusts". Each party has its own value, so after all three the panel can
-ask "Who set the speed to 12 km/h?" and the question has one answer whatever
-order they were pressed in.
+A warehouse robot's speed setting, changed three times by three parties:
+the operator (8 → 10 km/h at 09:14), the remote fleet team (10 → 12 at
+09:17) and the robot adjusting itself (12 → 9 at 09:21). The shared control
+is the question, "Who set the speed to …", for each value. Each party set a
+different value, so every question has one answer.
 
-- **Without:** two cells, Max speed and "Last changed: 2 min ago". Both true,
-  neither an answer. Any answer to the question prints "⚠ No record of who.
-  It's your word against the system."
-- **With:** the same three changes are an append-only log — time, actor, old →
-  new value, software version — printed as the reader makes them. Every entry
-  carries an "Edit" control that is wired up and refuses: "Entries can't be
-  changed. Add a correction instead." The answer is already on screen, so
-  answering reads it back off the log rather than revealing it.
+- **Without:** max speed and "Last changed: 2 min ago", both true and neither
+  an answer, whichever value is asked about. "No record of who. It's your
+  word against the system."
+- **With:** the same changes as an append-only log, with time, actor, old →
+  new value and `sw 4.21.3`. The asked entry is outlined and the answer is
+  read off it. The Edit key on that entry is wired up and refuses: "Entries
+  can't be changed. Add a correction instead."
 
 Nothing here comes from the pattern's sources, which describe a Tesla, a Tempe
 crash and a UK accounting system rather than a warehouse: the robot, the
-speeds, the 09:14–09:21 clock and the `sw 4.21.3` version string are written
-for this page. What is taken from the sources is the shape of the entry —
-actor, timestamp and software version, which is what UN R157 paragraph 8.3
-requires — and the property that makes it worth keeping, that the party to a
-dispute cannot revise it. It carries `demoNote: "Simplified illustration."`
-
-The `→` in a log entry is the second arrow inside a printed display on the
-site, after the one in Operator-to-Operator Handover, and carries the same
-caveat: `.fc-line` is a fixed monospace stack, so the character can fall back
-if a font in the stack lacks U+2192.
+speeds, the clock and the version string are written for this page. What is
+taken from them is the shape of the entry (actor, timestamp and software
+version, which is what UN R157 paragraph 8.3 requires) and the property that
+makes it worth keeping, that the party to a dispute cannot revise it. It
+carries `demoNote: "Simplified illustration."`
 
 ### 09 Learning Loop — `learning-loop`
 
-A printed display titled `Bow doors`, with a bridge status card above the
-readout — `Ferry · Bridge`, a sailing counter and a door status row — and, on
-the patterned side, the report's status track below it. Both sides have
-"Report it" and "Next sailing". The reader plays a master who finds the bow
-doors open after departure.
+A ferry master finds the bow doors open after departure and reports it,
+every sailing. The shared control is the sailing, 1 to 4.
 
-- **Without:** the door row reads "no indicator". "Report it" adds
-  `Request: fit a door indicator on the bridge · Filed` to a Reports list and
-  nothing else changes; it can be pressed again and again, and each press adds
-  another identical record. "Next sailing" meets the same event. After three
-  sailings the display says what it has been doing: "Three reports. Still no
-  indicator. Nobody who could fit one saw them."
-- **With:** reporting is one tap, labelled "no blame", and the report then has
-  a status track — ○ Received, ○ Routed to the fleet's technical team,
-  ○ Change made. Each "Next sailing" advances it one stage: "Routed · 3 other
-  masters reported this", then "Change made · door indicators fitted on the
-  bridge". On the sailing after that the door row reads `● CLOSED` before
-  departure and the reader is told "Fitted because of your report."
+- **Without:** the door row reads "No indicator" on every sailing, and each
+  report is added to a list as `Request: fit a door indicator on the bridge ·
+  Filed`. From the third sailing the panel says what it has been doing:
+  "Three reports. Still no indicator. Nobody who could fit one saw them."
+- **With:** the report has a status track that moves one stage per sailing:
+  ● Received · no blame, then Routed to the fleet's technical team ("3 other
+  masters reported this"), then Change made ("Door indicators fitted on the
+  bridge"). On sailing 4 the door row reads `● Closed` before departure:
+  "Fitted because of your report."
 
-The track's stages carry ● done and ○ pending plus the words, with "done" and
-"pending" written out for a screen reader, so a stage never rests on colour or
-on position. Nothing in the demo animates: the bridge card, the track and the
-Reports list are state, and only the line-by-line printing is staggered, which
-`usePrinter` already drops under `prefers-reduced-motion`.
+The track carries ● done and ○ pending plus the words, with "done" and
+"pending" written out for a screen reader, so a stage never rests on colour
+or on position. The printed version had a Report key; here every sailing is
+reported, so the comparison is the same report going nowhere or somewhere.
 
 Nothing here comes from the Sheen Report, which describes a ferry rather than
-this console: the sailing counter, the three sailings and the "3 other
-masters" figure are written for this page. What is taken from it is the shape
-of the failure — a report filed in writing, with the fix named in it, that
-stopped at management. It carries `demoNote: "Simplified illustration."`
+this console: the sailing count, the stages and the "3 other masters" figure
+are written for this page. What is taken from it is the shape of the
+failure, a report filed in writing with the fix named in it, that stopped at
+management. It carries `demoNote: "Simplified illustration."`
 
 ### 16 Mode Awareness — `mode-awareness`
 

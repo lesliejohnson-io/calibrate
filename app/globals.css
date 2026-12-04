@@ -1955,12 +1955,68 @@ a.station-body:hover .station-count {
  */
 .dg-wrap {
   overflow-x: auto;
+
+  /*
+   * The sheet the mechanism is drawn on: light graph paper, ruled in the
+   * repo's own line colours. Minor lines every 16px, a major line every
+   * fifth at 80px.
+   *
+   * Both rules are mixed down toward the paper rather than set to a new
+   * colour, so the ruling stays on --line and gets fainter by dilution:
+   * the minor at a fifth strength, the major at half. --line at full
+   * strength competes with the connectors, which are --muted hairlines of
+   * the same width, and the drawing stops reading as the figure.
+   *
+   * The paper is --ground and the boxes stay --surface, so the white boxes
+   * lift off the warm paper and knock the grid out behind them, the way an
+   * opaque label does on a real drawing. Setting --dg-paper to var(--surface)
+   * instead puts the drawing on white paper, where the boxes merge into the
+   * sheet and only their hairlines show -- closer to a true engineering
+   * drawing, and flatter. One line either way.
+   */
+  --dg-paper: var(--ground);
+  --dg-rule: color-mix(in srgb, var(--line) 20%, var(--dg-paper));
+  --dg-rule-major: color-mix(in srgb, var(--line) 50%, var(--dg-paper));
+  --dg-grid: 16px;
+
+  padding: 20px;
+  border: 1px solid var(--border);
+  background-color: var(--dg-paper);
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--dg-rule) 0 1px,
+      transparent 1px var(--dg-grid)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--dg-rule) 0 1px,
+      transparent 1px var(--dg-grid)
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--dg-rule-major) 0 1px,
+      transparent 1px calc(var(--dg-grid) * 5)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--dg-rule-major) 0 1px,
+      transparent 1px calc(var(--dg-grid) * 5)
+    );
+}
+
+/* The paper is decoration. At high contrast the ruling is noise between the
+   boxes and the lines that matter, so it goes. */
+@media (prefers-contrast: more) {
+  .dg-wrap {
+    background-image: none;
+  }
 }
 
 .dg {
   --dg-axis: x;
-  /* Elbows on the connectors round to the same radius as the boxes. */
-  --dg-elbow: 4px;
+  /* Square elbows, to match --radius: the drawing has no curves in it. */
+  --dg-elbow: 0px;
   --dg-line: var(--muted);
 
   position: relative;
@@ -1984,15 +2040,17 @@ a.station-body:hover .station-count {
   pointer-events: none;
   fill: none;
   stroke: var(--dg-line);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: 1;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
 }
 
-/* Arrowheads are closed triangles, filled in the line colour. The stroke
-   stays on, so the triangle keeps the line's rounded joins. */
+/* Arrowheads are open chevrons: two strokes meeting at the line's end,
+   drawn from an unclosed path (see `draw` in MechanismDiagram). Filled
+   triangles read as a diagram about a process; a chevron reads as a
+   direction on a drawing. */
 .dg-lines .dg-arrow {
-  fill: var(--dg-line);
+  fill: none;
 }
 
 /* The event: a dot with its label beside it, never inside anything. */
@@ -2010,8 +2068,12 @@ a.station-body:hover .station-count {
   height: 12px;
   /* Level with the title, not the number above it. */
   margin-top: 23px;
-  border-radius: 50%;
   background: var(--ink);
+  /* A diamond, not a dot: in the library's mark grammar a circle is a human
+     and a diamond is a neutral point -- a state, a signal, an outcome. The
+     event is sometimes the machine reaching a boundary and sometimes a
+     person acting, so it takes the neutral mark. */
+  transform: rotate(45deg);
 }
 
 .dg-event-text {
@@ -2052,8 +2114,11 @@ a.station-body:hover .station-count {
 .dg-label {
   display: block;
   max-width: 150px;
-  font-size: var(--fs-sm);
-  line-height: 17px;
+  /* Mono, but not uppercase: the conditions are sentences, and the longest
+     runs 34 characters. */
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--fs-2xs);
+  line-height: 15px;
   color: var(--text-3);
 }
 
@@ -2062,18 +2127,22 @@ a.station-body:hover .station-count {
 .dg-gitem {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   /* Never narrower than the longest word: a squeezed box spills its text
      over its own border. */
   min-width: min-content;
-  max-width: 150px;
+  /* Wider than the old 150px: mono uppercase runs wider than Inter at the
+     same character count, and the longest title word is "Responsibility". */
+  max-width: 170px;
   padding: 10px 12px 12px;
-  text-align: center;
+  /* Left-aligned, like a label on a drawing. Centred titles over centred
+     notes read as a presentation slide. */
+  text-align: left;
   background: var(--surface);
 }
 
 .dg-box {
-  border: 1.5px solid var(--dg-line);
+  border: 1px solid var(--dg-line);
   border-radius: var(--radius);
 }
 
@@ -2085,7 +2154,7 @@ a.station-body:hover .station-count {
 /* A group: boxes edge to edge in one outer border. They hold together. */
 .dg-group {
   display: flex;
-  border: 1.5px solid var(--dg-line);
+  border: 1px solid var(--dg-line);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
@@ -2096,10 +2165,11 @@ a.station-body:hover .station-count {
 }
 
 .dg-gitem + .dg-gitem {
-  border-left: 1.5px solid var(--dg-line);
+  border-left: 1px solid var(--dg-line);
 }
 
 .dg-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-2xs);
   line-height: 16px;
@@ -2108,10 +2178,15 @@ a.station-body:hover .station-count {
 
 .dg-title {
   margin-top: 2px;
-  font-weight: 600;
-  font-size: var(--fs-base);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 500;
+  /* Smaller than the old 15px sans: mono at 13 sets to about the same
+     width per line, and uppercase needs the tracking opened rather than
+     closed. */
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--ink);
 }
 
@@ -3223,24 +3298,14 @@ a.station-body:hover .station-count {
   padding-top: 2px;
 }
 
-.changelog-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.changelog-updated {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-}
-
 .changelog-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .changelog-pattern {
@@ -3253,39 +3318,6 @@ a.station-body:hover .station-count {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-.changelog-commits {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.changelog-commit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
-  font-size: var(--fs-base);
-  color: var(--ink);
-}
-
-.changelog-hash {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-
-.changelog-subject {
-  min-width: 0;
-}
-
-.changelog-touched {
-  text-transform: none;
-  letter-spacing: 0.04em;
-  font-size: var(--fs-2xs);
 }
 
 @media (max-width: 640px) {
@@ -3359,111 +3391,6 @@ a.station-body:hover .station-count {
   font-size: var(--fs-base-sm);
   line-height: 1.6;
   color: var(--ink);
-}
-
-/* ---------- Interface illustrations ---------- */
-/*
- * A bezel in --panel around a screen, ruled the way the readout is. The bezel
- * follows the theme; what sits inside it may not — a screen that carries
- * .console-crt is black glass in both themes, which is what keeps these
- * reading as devices on the page rather than holes cut in it.
- */
-.compare-interface .panel {
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.console {
-  padding: 10px;
-  background: var(--panel);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-lg);
-}
-
-.console-title {
-  margin: 0 0 8px;
-  padding-left: 2px;
-  font-family: var(--font-condensed), var(--font-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.console-screen {
-  padding: 14px;
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-sm);
-}
-
-.console-readout {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0 0 14px;
-  background: var(--edge);
-  border: 1px solid var(--edge);
-}
-
-.console-cell {
-  padding: 7px 9px;
-  background: var(--panel);
-}
-
-.console-cell dt {
-  font-family: var(--font-condensed), var(--font-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.console-cell dd {
-  margin: 2px 0 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  color: var(--ink);
-}
-
-/* Elapsed hold time, drawn behind the label. */
-.console-fill {
-  position: absolute;
-  inset: 0;
-  transform-origin: left center;
-  background: var(--ink);
-  opacity: 0.35;
-}
-
-.console-button-text,
-.console-shape {
-  position: relative; /* above the fill */
-}
-
-.console-hint {
-  margin: 10px 0 0;
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-  color: var(--muted);
-}
-
-.console-reset {
-  margin-top: 12px;
-  padding: 6px 12px;
-  background: none;
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-size: var(--fs-sm);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.console-reset:hover {
-  background: var(--panel);
 }
 
 /* ---------- Notes (markdown body) ---------- */
@@ -3968,908 +3895,6 @@ p.tale-record-bar {
   max-width: none;
 }
 
-/* ---------- Learning Loop: the bow doors demo ----------
- *
- * Two pieces that are not printed lines: the bridge status card above the
- * readout, and the report's status track below it. Both sit inside the
- * console, so they borrow the display's own monospace and green rather than
- * the page's type — but neither is a line the machine printed, so neither is
- * drawn as one.
- *
- * The track's stage shapes are ● done and ○ pending, each with the word
- * carried for a screen reader, so the stage a report has reached never rests
- * on colour or on position.
- */
-.ll-bridge {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-  margin: 0 0 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-}
-
-.ll-cell {
-  min-width: 0;
-}
-
-.ll-bridge dt,
-.ll-bridge dd {
-  margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-xs);
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-}
-
-.ll-bridge dt {
-  text-transform: uppercase;
-  opacity: 0.65;
-}
-
-.ll-bridge dd {
-  font-size: var(--fs-base-sm);
-}
-
-.ll-track {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-}
-
-.ll-stage {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  line-height: 1.5;
-  opacity: 0.6;
-}
-
-.ll-stage.is-done {
-  opacity: 1;
-}
-
-.ll-mark {
-  flex: none;
-}
-
-.ll-stage-label {
-  min-width: 0;
-}
-
-.ll-reports {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* ---------- Flight computer printout (Intent Preview, Explainable Fault) ----
- *
- * A machine printing to a fixed-width display, one line at a time. The
- * typographic job is to keep three kinds of line apart without relying on
- * colour: live text is full-strength, a proposal or a spent line is dimmed,
- * and a state change is a rule of em dashes. A fault line carries the ⚠ as
- * well as its colour, so it survives greyscale and both themes.
- *
- * Lines never move once printed — `is-gone` fades them in place rather than
- * collapsing the box, because a display that reflows while it prints is
- * impossible to read and, for the anti-pattern, would hide the very thing
- * the demo is about: the route leaving the screen.
- */
-.fc-log {
-  min-height: 132px;
-  margin: 0 0 14px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  line-height: 1.5;
-}
-
-/* The type is on the line, not only on the log around it. It used to be set
-   on `.fc-log` alone, so a printed line rendered anywhere else inside a
-   display — a gauge, a status track, a list under the readout — silently fell
-   back to the page's proportional face, which also breaks the alignment of
-   anything drawn in columns. The values are the ones `.fc-log` already set,
-   so nothing inside a log changes. */
-.fc-line {
-  margin: 0;
-  white-space: pre;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  line-height: 1.5;
-  color: var(--ink);
-  transition: opacity 240ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fc-line {
-    transition: none;
-  }
-}
-
-.fc-line.is-dim {
-  color: var(--muted);
-}
-
-.fc-line.is-fault {
-  color: var(--status-fault);
-}
-
-.fc-line.is-rule {
-  color: var(--muted);
-  letter-spacing: 0.04em;
-}
-
-/* Printed, then superseded: still on the display, no longer in force. */
-.fc-line.is-gone {
-  opacity: 0.22;
-  text-decoration: line-through;
-}
-
-.fc-warn {
-  margin-right: 6px;
-}
-
-/* The query field: label, monospace input, and the same action as Enter. */
-.fc-entry {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.fc-entry-label {
-  padding: 0;
-  font-family: var(--font-condensed), var(--font-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.fc-input {
-  width: 5.5em;
-  padding: 6px 8px;
-  background: var(--panel);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.fc-go,
-.fc-approve,
-.fc-discard,
-.fc-guess {
-  padding: 6px 12px;
-  background: none;
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-size: var(--fs-sm);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.fc-approve {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--surface);
-}
-
-.fc-go:disabled,
-.fc-approve:disabled,
-.fc-discard:disabled,
-.fc-guess:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.fc-go:hover:not(:disabled),
-.fc-discard:hover:not(:disabled),
-.fc-guess:hover:not(:disabled) {
-  background: var(--panel);
-}
-
-/* ---------- Graceful Degradation demo ---------- */
-/*
- * The ladder sits above the readout and stays there: the point of the
- * pattern is that the fallback states exist before the fault, so they have
- * to be on screen before the reader injects one. The current rung carries a
- * marker and the word "now" as well as its weight, so the state is never
- * held by brightness alone.
- */
-.gd-ladder {
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.gd-rung {
-  white-space: pre;
-}
-
-.gd-rung.is-passed {
-  opacity: 0.45;
-  text-decoration: line-through;
-}
-
-.gd-rung.is-here {
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.gd-marker {
-  display: inline-block;
-  width: 1.2em;
-}
-
-/*
- * "Still works: ..." is a sentence, and the log's default `pre` would run it
- * off the right-hand edge of the screen. Wrapped, with the continuation
- * indented under the first word so a two-line entry still reads as one.
- */
-.gd-screen .fc-line {
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
-  padding-left: 1.2em;
-  text-indent: -1.2em;
-}
-
-.gd-faults {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.console-crt .gd-ladder {
-  color: var(--crt-mid);
-}
-
-.console-crt .gd-rung.is-here {
-  color: #b9ffc6;
-}
-
-/* The choice the anti-pattern never offered. */
-.fc-choices {
-  margin: 0 0 12px;
-  padding: 0;
-  border: 0;
-}
-
-.fc-choice {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: baseline;
-  gap: 4px 10px;
-  padding: 7px 8px;
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  cursor: pointer;
-}
-
-.fc-choice + .fc-choice {
-  margin-top: 6px;
-}
-
-.fc-choice input {
-  grid-column: 1;
-  margin: 0;
-}
-
-.fc-choice-name {
-  grid-column: 2;
-  color: var(--ink);
-}
-
-.fc-choice-dist {
-  grid-column: 3;
-  color: var(--muted);
-}
-
-.fc-choice-note {
-  grid-column: 2 / -1;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--fs-xs);
-  color: var(--muted);
-}
-
-.fc-choice.is-fault {
-  border-color: var(--status-fault);
-}
-
-.fc-choice.is-fault .fc-choice-name,
-.fc-choice.is-fault .fc-choice-note {
-  color: var(--status-fault);
-}
-
-/* Dashed, because a route that has only been proposed must never read as
-   the route being flown. The label says the same thing in words. */
-.fc-proposal {
-  margin: 0 0 12px;
-  padding: 8px 10px;
-  border: 1px dashed var(--edge);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-}
-
-.fc-proposal-label {
-  margin: 0 0 4px;
-  font-family: var(--font-condensed), var(--font-sans), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.fc-actions,
-.fc-guesses {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* The question the anti-pattern display leaves to the operator. */
-.fc-ask {
-  margin: 0 0 10px;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: var(--fs-md);
-  color: var(--ink);
-}
-
-
-/* ---------- CRT screen (the printed flight displays) ----------
- *
- * Black glass, phosphor green: the printed demos are meant to read as a
- * flight deck readout rather than as part of the page, so the screen stops
- * following the theme and is the same in light and dark. The bezel around it
- * still does follow, which is what keeps it looking like a device sitting on
- * the page rather than a hole cut in it.
- *
- * The colours are fixed hex rather than tokens for that reason — a token
- * would re-theme the one element whose whole point is that it does not. Green
- * on black is roughly 15:1, and every state that matters still carries a
- * glyph or a word (⚠, "Off approach", "not active"), so nothing here is
- * holding meaning in hue alone.
- */
-.console-crt {
-  --crt-green: #3cff5e;
-  --crt-mid: #1f9c38;
-  --crt-dim: #12642a;
-  --crt-black: #050705;
-
-  background: var(--crt-black);
-  border-color: #000;
-  color: var(--crt-green);
-  font-variant-ligatures: none;
-}
-
-.console-crt .fc-line {
-  color: var(--crt-green);
-}
-
-.console-crt .fc-line.is-dim {
-  color: var(--crt-mid);
-}
-
-/* Brighter than the body text, not a different hue: on a monochrome display
-   a fault announces itself by intensity, and the ⚠ carries the rest. */
-.console-crt .fc-line.is-fault {
-  color: #b9ffc6;
-  font-weight: 700;
-}
-
-.console-crt .fc-line.is-rule {
-  color: var(--crt-mid);
-}
-
-.console-crt .fc-line.is-gone {
-  opacity: 0.3;
-}
-
-.console-crt .fc-entry-label,
-.console-crt .fc-proposal-label,
-.console-crt .console-hint,
-.console-crt .fc-choice-dist,
-.console-crt .fc-choice-note {
-  color: var(--crt-mid);
-}
-
-.console-crt .fc-ask {
-  color: var(--crt-green);
-}
-
-.console-crt .fc-input {
-  background: #0c120d;
-  border-color: var(--crt-dim);
-  color: var(--crt-green);
-  caret-color: var(--crt-green);
-}
-
-.console-crt .fc-go,
-.console-crt .fc-discard,
-.console-crt .fc-guess,
-.console-crt .console-reset {
-  background: none;
-  border-color: var(--crt-dim);
-  color: var(--crt-green);
-}
-
-.console-crt .fc-go:hover:not(:disabled),
-.console-crt .fc-discard:hover:not(:disabled),
-.console-crt .fc-guess:hover:not(:disabled),
-.console-crt .console-reset:hover {
-  background: #0f2415;
-  border-color: var(--crt-mid);
-}
-
-.console-crt .fc-approve {
-  background: var(--crt-green);
-  border-color: var(--crt-green);
-  color: var(--crt-black);
-}
-
-.console-crt .fc-approve:hover:not(:disabled) {
-  background: #7cff94;
-}
-
-.console-crt .fc-choice {
-  border-color: var(--crt-dim);
-  color: var(--crt-green);
-}
-
-.console-crt .fc-choice input {
-  accent-color: var(--crt-green);
-}
-
-.console-crt .fc-choice-name {
-  color: var(--crt-green);
-}
-
-.console-crt .fc-choice.is-fault {
-  border-color: var(--crt-mid);
-}
-
-.console-crt .fc-choice.is-fault .fc-choice-name,
-.console-crt .fc-choice.is-fault .fc-choice-note {
-  color: #b9ffc6;
-}
-
-.console-crt .fc-proposal {
-  border-color: var(--crt-dim);
-}
-
-.console-crt .fc-proposal .fc-line.is-dim {
-  color: var(--crt-mid);
-}
-
-/* The focus ring has to clear black glass, not the page background. */
-.console-crt :focus-visible {
-  outline: 2px solid var(--crt-green);
-  outline-offset: 2px;
-}
-
-
-/* ---------- Autothrottle (Shared Mental Model) ----------
- *
- * Lives inside .console-crt, so it inherits the green-on-black display. What
- * is specific here is the pairing of a number the reader must choose to look
- * at with a task that keeps pulling them away from it.
- */
-.at-readouts {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px 20px;
-  margin-bottom: 14px;
-}
-
-.at-cell-label,
-.at-cell-sub {
-  margin: 0;
-  font-family: var(--font-condensed), var(--font-sans), system-ui, sans-serif;
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--crt-mid);
-}
-
-.at-cell-sub {
-  margin-top: 2px;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.at-speed {
-  margin: 2px 0 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-7xl);
-  line-height: 1.1;
-  color: var(--crt-green);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Amber is the aviation convention for a caution, but it is never the only
-   carrier: the word "falling" and the ▼ say the same thing. */
-.at-speed.is-low {
-  color: #ffc14d;
-}
-
-.at-trend {
-  margin-left: 10px;
-  font-family: var(--font-condensed), var(--font-sans), system-ui, sans-serif;
-  font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.at-mode {
-  margin: 2px 0 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  color: var(--crt-mid);
-}
-
-/* The whole difference between the two sides, in one rule: the patterned
-   display spends its contrast budget on the mode that just took the speed
-   away from the machine. */
-.at-mode.is-meaning {
-  padding: 4px 8px;
-  background: #ffc14d;
-  color: #140d00;
-  font-weight: 700;
-}
-
-/* Once, not a loop: a cue that keeps moving becomes wallpaper, and a reader
-   who looks away during the loop has missed it either way. */
-.at-mode.is-new {
-  animation: at-flare 900ms ease-out 1;
-}
-
-@keyframes at-flare {
-  0% {
-    transform: scale(0.98);
-    box-shadow: 0 0 0 0 rgba(255, 193, 77, 0.9);
-  }
-  40% {
-    box-shadow: 0 0 0 7px rgba(255, 193, 77, 0);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 193, 77, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .at-mode.is-new {
-    animation: none;
-  }
-}
-
-.at-warn {
-  margin: 0 0 12px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  color: #ffc14d;
-}
-
-.at-task {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.at-path {
-  position: relative;
-  flex: 1;
-  height: 92px;
-  border: 1px solid var(--crt-dim);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.at-path:focus-visible {
-  outline: 2px solid var(--crt-green);
-  outline-offset: 2px;
-}
-
-.at-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  border-top: 1px dashed var(--crt-mid);
-}
-
-.at-dot {
-  position: absolute;
-  left: 50%;
-  width: 11px;
-  height: 11px;
-  margin: -5.5px 0 0 -5.5px;
-  border-radius: 50%;
-  background: var(--crt-green);
-}
-
-.at-nudges {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.at-debrief {
-  margin: 10px 0 0;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-  color: var(--crt-mid);
-}
-
-/* ---------- Stop Anywhere ----------
- *
- * Also inside .console-crt, so the readout and the aisle are the same green
- * glass as the other demos. The two stop controls are the exception: they are
- * drawn red on yellow, because that combination is the pattern's first design
- * consideration and a demo of an emergency stop that invents its own colours
- * would be arguing against itself. They are physical controls shown on the
- * device, not screen elements, which is why they do not take the phosphor.
- *
- * Red on yellow here is #B3241C on #F2C500 — about 4.9:1 — and the ■ glyph
- * and the word "Stop" carry the meaning in any case.
- */
-.sa-aisle {
-  position: relative;
-  height: 46px;
-  margin: 4px 0 14px;
-  border: 1px solid var(--crt-dim);
-  border-radius: var(--radius-sm);
-}
-
-/* The aisle floor the robot runs along. */
-.sa-rail {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 50%;
-  border-top: 1px dashed var(--crt-mid);
-}
-
-.sa-bot {
-  position: absolute;
-  top: 50%;
-  width: 16px;
-  height: 16px;
-  margin: -8px 0 0 -8px;
-  background: var(--crt-green);
-}
-
-/* A moving machine reads as moving even in a still frame. */
-.sa-bot.is-moving {
-  box-shadow: -10px 0 0 -5px rgba(60, 255, 94, 0.45), -18px 0 0 -6px rgba(60, 255, 94, 0.2);
-}
-
-.sa-end {
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--crt-mid);
-}
-
-/* The same information with nothing on screen moving. */
-.sa-aisle-text {
-  margin: 4px 0 14px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  white-space: pre;
-  color: var(--crt-green);
-}
-
-.sa-stops {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.sa-stop {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 12px;
-  background: #f2c500;
-  border: 2px solid #b3241c;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-condensed), var(--font-sans), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: var(--fs-base-sm);
-  line-height: 1.2;
-  color: #b3241c;
-  cursor: pointer;
-}
-
-.sa-stop-shape {
-  font-size: var(--fs-base);
-}
-
-.sa-stop:hover:not(:disabled) {
-  background: #ffd829;
-}
-
-/* Not dimmed: fading red on yellow against black glass turns it olive, and a
-   muddy emergency control is the wrong first impression for this pattern. An
-   inactive control is drawn as the display draws everything else that is not
-   live yet, and takes its colours back the moment it can be pressed. */
-.sa-stop:disabled {
-  background: none;
-  border-color: var(--crt-dim);
-  color: var(--crt-dim);
-  cursor: default;
-}
-
-/* Deliberately not red on yellow: releasing is not an emergency control, and
-   the whole point of reserving those colours is that nothing else wears them. */
-.sa-release {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 9px 14px;
-  background: none;
-  border: 1px solid var(--crt-mid);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-size: var(--fs-sm);
-  color: var(--crt-green);
-  cursor: pointer;
-  touch-action: none; /* a hold must not become a scroll */
-  user-select: none;
-}
-
-.console-crt .sa-release .console-fill {
-  background: var(--crt-green);
-  opacity: 0.3;
-}
-
-
-/* ---------- Appropriate Friction (the payload console) ----------
- *
- * The same black glass and phosphor green as the printed displays, so the
- * two Before patterns read as one family of instruments rather than two
- * unrelated widgets. Everything here takes the --crt-* tokens defined on
- * .console-crt; no new green is introduced.
- *
- * Nothing here is red. On these displays a fault is brighter green with more
- * weight and a glyph beside it (.fc-line.is-fault), and red on yellow belongs
- * to the emergency stops in Stop Anywhere, which only works as a reservation
- * while nothing else wears it.
- *
- * Scoped to .af-screen rather than to .console-crt because Graceful
- * Degradation shares .console-readout and is not being restyled here.
- */
-
-/* The readout, re-drawn for black glass: gridlines in the dim green instead
-   of the page's --edge, and unfilled cells, since there is no panel behind
-   the glass for them to be a lighter shade of. */
-.af-screen .console-readout {
-  background: var(--crt-dim);
-  border-color: var(--crt-dim);
-}
-
-.af-screen .console-cell {
-  background: var(--crt-black);
-}
-
-.af-screen .console-cell dt {
-  color: var(--crt-mid);
-}
-
-.af-screen .console-cell dd {
-  color: var(--crt-green);
-}
-
-/* The outcome, in the display's own voice: the monospace, size and leading of
-   a line on the flight computer, at the brightness this family gives a state
-   that matters. */
-.af-outcome {
-  margin: 0 0 12px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  font-weight: 700;
-  line-height: 1.5;
-  color: #b9ffc6;
-}
-
-/*
- * The release control, built on .sa-release's shape: outlined at rest, green
- * under the hand. The same control on both screens — what differs is how long
- * the hand has to stay on it.
- */
-.af-release {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 11px 14px;
-  overflow: hidden;
-  background: none;
-  border: 1px solid var(--crt-mid);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-size: var(--fs-sm);
-  text-align: center;
-  color: var(--crt-green);
-  cursor: pointer;
-}
-
-.af-release:hover:not(:disabled) {
-  background: #0f2415;
-  border-color: var(--crt-green);
-}
-
-/*
- * Pressed, on the tap side: filled solid, because there is no elapsed time to
- * report and the press is the entire interaction. The hold side cannot fill
- * solid on contact without destroying the one thing it has to show, so it
- * brightens its outline and lets the sweep below do the filling.
- */
-.af-tap:active:not(:disabled) {
-  background: var(--crt-green);
-  border-color: var(--crt-green);
-  color: var(--crt-black);
-}
-
-.af-hold {
-  touch-action: none; /* a hold must not become a scroll */
-  user-select: none;
-}
-
-.af-hold.is-holding {
-  border-color: var(--crt-green);
-}
-
-/* Elapsed hold time, swept behind the label. Kept at the opacity Stop
-   Anywhere uses, which is as solid as the fill can be while green text stays
-   legible over the part of the label it has already passed. */
-.af-screen .af-release .console-fill {
-  background: var(--crt-green);
-  opacity: 0.3;
-}
-
-/*
- * Spent. Drawn the way these displays draw anything that is not live, rather
- * than dimmed to a muddier green — and the fill goes with it, since a full
- * bar on a dead control reads as still running.
- */
-.af-release:disabled {
-  background: none;
-  border-color: var(--crt-dim);
-  color: var(--crt-dim);
-  cursor: default;
-}
-
-.af-release:disabled .console-fill {
-  display: none;
-}
-
-
 /* ---------- Hand-drawn pattern illustrations ----------
  *
  * Served straight from public/illustrations/patterns/<slug>.svg through an
@@ -4883,205 +3908,6 @@ p.tale-record-bar {
   width: 100%;
   height: auto;
   aspect-ratio: 173 / 98;
-}
-
-/* ---------- Capability Disclosure, Readiness Check, Provenance Log ----------
- *
- * Three demos added together, inside .console-crt, so they inherit the green
- * on black display and introduce no colour of their own. What is specific
- * here is layout: a row of toggles, a ladder that sits above the readout, and
- * a log whose rows each carry a control.
- */
-
-/* Readiness Check: the two things the reader sets, side by side above the
-   readout, so the state of the driver is visible while the panel talks. */
-.rc-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px 16px;
-  margin: 0 0 14px;
-}
-
-.rc-eyes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  margin: 0;
-}
-
-/* A toggle is one word next to its control, not a full-width row like the
-   route choices these borrow their type from. */
-.rc-toggle {
-  grid-template-columns: auto auto;
-  gap: 8px;
-  padding: 5px 9px;
-  margin: 0;
-}
-
-.rc-toggle + .rc-toggle {
-  margin-top: 0;
-}
-
-.rc-ladder {
-  margin: 0 0 12px;
-}
-
-/* Provenance Log: two cells rather than the readout's default three, because
-   there are only two facts on the anti-pattern panel and a blank third cell
-   would read as a reading that is missing. */
-.pl-readout {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.pl-log {
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  line-height: 1.5;
-}
-
-/* The entry's two printed lines, with its Edit control on the same row: the
-   refusal belongs to the entry, so the control has to sit on it. */
-.pl-entry {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.pl-entry + .pl-entry {
-  margin-top: 6px;
-}
-
-.pl-entry-lines {
-  display: block;
-  min-width: 0;
-}
-
-.pl-entry-lines .fc-line {
-  display: block;
-}
-
-.pl-edit {
-  flex: none;
-  padding: 2px 8px;
-  font-size: var(--fs-xs);
-}
-
-.pl-changers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-/* ---------- Mode Awareness: the speed window ----------
- *
- * The one element the demo turns on. Both screens show the same two digits;
- * what differs is whether the mode and the unit are set at the value's own
- * weight or beside it as a small word.
- *
- * The unpaired window sets the value at three times the mode label's height.
- * That proportion is not a style choice: 22.335 of the commission's report
- * describes the selected value on the A320's FCU as "beaucoup plus lisible
- * (hauteur triple)" than the mode indication next to it, and the anti-pattern
- * is unreadable at any other ratio — at equal weight the reader simply sees
- * the mode and the demo has nothing to demonstrate.
- *
- * Inside .console-crt, so it takes the display's green on black and
- * introduces no colour of its own. Nothing here animates: the window is
- * state, and the only staggering on these screens is the printing, which
- * usePrinter already drops under prefers-reduced-motion.
- */
-.ma-window {
-  margin: 0 0 14px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid var(--edge);
-}
-
-.console-crt .ma-window {
-  border-bottom-color: var(--crt-dim);
-}
-
-.ma-face {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  line-height: 1.1;
-  white-space: pre;
-}
-
-/* Three times the mode's height, per the report. */
-.ma-value {
-  font-size: calc(var(--fs-2xs) * 3);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.ma-mode {
-  font-size: var(--fs-2xs);
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.console-crt .ma-mode {
-  color: var(--crt-mid);
-}
-
-/* Paired: the mode and the unit are the value's own size and sit on its line,
-   so the figure cannot be read without them. The mode also stops being dim —
-   it is no longer an annotation on the number, it is part of it. */
-.ma-window.is-paired .ma-mode,
-.ma-window.is-paired .ma-unit {
-  font-size: calc(var(--fs-2xs) * 3);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: inherit;
-}
-
-.console-crt .ma-window.is-paired .ma-mode {
-  color: var(--crt-green);
-}
-
-/* What the value was entered under, once the two have come apart. Dim and
-   small: it is the check on the live reading, not a second reading. */
-.ma-setin {
-  margin: 6px 0 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-base-sm);
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.console-crt .ma-setin {
-  color: var(--crt-mid);
-}
-
-/* The field is a machine's field: two digits, not a sentence. */
-.ma-input {
-  width: 4em;
-  text-transform: none;
-}
-
-/* Keep, or set a transit speed. The two sit on one row where there is room
-   and stack where there is not, because neither is the default. */
-.ma-choices {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-}
-
-/* A rejected entry, on the row with the field that rejected it. */
-.ma-reject {
-  flex-basis: 100%;
-  margin: 0;
 }
 
 /* ---------- Pattern page reading width ----------

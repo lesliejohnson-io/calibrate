@@ -67,16 +67,23 @@
   color: var(--dm-ink-dim);
 }
 
+/* The dividers are 1px gaps over the rule colour rather than borders on the
+   buttons, so when a long set of options wraps on a narrow screen the seam
+   between the rows is drawn too. On one row it looks the same as a border. */
 .dm-seg {
   display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  max-width: 100%;
+  background: var(--dm-rule);
   border: 1px solid var(--dm-rule);
 }
 
 .dm-seg button {
+  flex: 1 1 auto;
   padding: 8px 14px;
-  background: transparent;
+  background: var(--dm-bg);
   border: 0;
-  border-right: 1px solid var(--dm-rule);
   font: inherit;
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -85,10 +92,6 @@
   text-align: left;
   color: var(--dm-ink-mid);
   cursor: pointer;
-}
-
-.dm-seg button:last-child {
-  border-right: 0;
 }
 
 .dm-seg button[aria-pressed="true"] {
@@ -227,6 +230,14 @@
   display: block;
   margin-top: 4px;
   color: var(--dm-ink-mid);
+}
+
+/* A shape inside the heading, such as the ⚠ that says a fault without
+   leaning on colour, stays on the heading's line and in its colour. */
+.dm-outcome b span {
+  display: inline;
+  margin-top: 0;
+  color: inherit;
 }
 
 .dm-outcome[data-alarm],
@@ -637,7 +648,15 @@
 .gd-outcome,
 .rc-outcome,
 .ma-outcome,
-.sm-outcome {
+.sm-outcome,
+.ho-outcome,
+.gb-outcome,
+.pl-outcome,
+.ll-outcome,
+.ef-outcome,
+.roc-outcome,
+.sh-outcome,
+.sa-outcome {
   margin-top: auto;
 }
 
@@ -967,4 +986,171 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dm-ink-dim);
+}
+
+/* ==========================================================================
+ * 02 The Glass Box: the reasons, and agree or override.
+ * Few and checkable: a number the operator can pace out, a signal they can
+ * see is missing, and the alternative the same evidence fits. A reason the
+ * truck is unsure of is drawn in the alarm colour.
+ * ========================================================================== */
+.gb-why {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--dm-rule);
+}
+
+.gb-why li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 7px 1px;
+  border-bottom: 1px solid var(--dm-rule);
+  font-size: var(--fs-sm);
+  color: var(--dm-ink-mid);
+}
+
+.gb-why li::before {
+  content: "\2022";
+  flex: none;
+  color: var(--dm-ink-dim);
+}
+
+.gb-why li[data-alarm],
+.gb-why li[data-alarm]::before {
+  color: var(--dm-alarm);
+}
+
+/* Two keys on one row: the pattern is agree, question or override, and one
+   button can only agree. 13 Operator-to-Operator Handover uses the same row
+   for its say-back. */
+.gb-acts {
+  display: flex;
+  gap: 10px;
+}
+
+.dm-rig .gb-acts button.dm-key {
+  flex: 1 1 0;
+  width: auto;
+}
+
+/* ==========================================================================
+ * 08 Provenance Log: the append-only log.
+ * ========================================================================== */
+.pl-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--dm-rule);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dm-ink-dim);
+}
+
+.pl-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-log li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--dm-ink-faint);
+  font-size: var(--fs-xs);
+  color: var(--dm-ink-mid);
+}
+
+.pl-log time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--dm-ink-dim);
+}
+
+.pl-log small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--dm-ink-dim);
+}
+
+/* The entry the question is about: outlined, and set in full ink. */
+.pl-log li[data-asked] {
+  border-color: var(--dm-ink);
+  color: var(--dm-ink);
+}
+
+/* ==========================================================================
+ * 09 Learning Loop: the reports that go nowhere, and the status track.
+ * ========================================================================== */
+.ll-reports {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-reports li {
+  padding: 3px 0;
+  font-size: var(--fs-xs);
+  color: var(--dm-ink-dim);
+}
+
+.ll-track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll-track li {
+  display: flex;
+  gap: 9px;
+  padding: 4px 0;
+  font-size: var(--fs-sm);
+  color: var(--dm-ink-faint);
+}
+
+.ll-track li[data-done] {
+  color: var(--dm-ink);
+}
+
+.ll-track em {
+  display: block;
+  font-size: var(--fs-xs);
+  font-style: normal;
+  color: var(--dm-ink-mid);
+}
+
+/* ==========================================================================
+ * 13 Operator-to-Operator Handover: the note, and the fields.
+ * ========================================================================== */
+.sh-note {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--dm-ink-faint);
+  font-size: var(--fs-sm);
+  color: var(--dm-ink-mid);
+}
+
+/* DISABLED first and most prominent: it is the field the handover exists to
+   carry across. */
+.sh-fields div[data-alarm] dt {
+  color: var(--dm-alarm);
+}
+
+.sh-ask {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--dm-ink);
+}
+
+.sh-outcome:focus-visible {
+  outline: 1px solid var(--dm-ink);
+  outline-offset: 2px;
 }

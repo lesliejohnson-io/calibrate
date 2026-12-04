@@ -14,7 +14,7 @@ autonomy: [0, 5]
 domains: [driving, software]
 
 status: reviewed
-updated: "2026-11-09"
+updated: "2026-12-04"
 
 steps:
   - title: "Action taken"

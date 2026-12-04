@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [drone, aviation]
 
 status: draft
-updated: "2026-11-07"
+updated: "2026-12-04"
 
 steps:
   - title: "Fault occurs"

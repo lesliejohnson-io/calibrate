@@ -15,7 +15,7 @@ autonomy: [1, 5]
 domains: [driving, industrial]
 
 status: reviewed
-updated: "2026-11-06"
+updated: "2026-12-04"
 
 steps:
   - title: "Machine is running"

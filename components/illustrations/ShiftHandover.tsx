@@ -2,302 +2,239 @@
 
 import { useRef, useState } from "react";
 
-import { Log, usePrinter, useStepFocus, type Line } from "./printout";
+import { DemoFrame, DemoSegmented } from "../demo/DemoFrame";
 
 /**
- * The same shift change twice, on a console with two condensate pumps. The
- * reader is the incoming night-shift operator. Both screens hand them the
- * machine; what differs is whether the machine's own condition comes with it.
+ * Operator-to-Operator Handover, on the paired shell.
  *
- * Nothing here is taken from the pattern's sources, which describe a platform
- * control room in 1988: the two-pump console, the field names, the wording and
- * the equipment list are written for this page. What is taken from them is the
- * shape of the failure — two true facts held apart, and a handover that
- * depended on one person joining them up.
+ * A console with two condensate pumps, at the moment the day shift hands
+ * over to the night shift. The reader is the incoming operator. The shared
+ * control is Pump B: running, or tripped, which makes starting Pump A the
+ * obvious move on both sides.
  *
- * Lines are hand-split to stay inside the column: `.fc-line` is
- * `white-space: pre`, so a long line runs off the panel instead of wrapping.
- * The `role="status"` text keeps each sentence whole for a screen reader.
+ * On the left the handover is a free-text note, every word of it true, and
+ * Start Pump A is live. On the right the same state arrives in fixed fields,
+ * DISABLED first, and nothing is handed over until the reader says back what
+ * is switched off. The say-back is a real gate: Pump B is not accepted. Once
+ * it is accepted, Start Pump A is present and unavailable, because being
+ * unable to press it is the whole difference from the other side.
+ *
+ * Nothing here comes from the pattern's sources, which describe a platform
+ * control room in 1988: the two-pump console, the field names and the
+ * wording are written for this page. What is taken from them is the shape of
+ * the failure, two true facts held apart and a handover that depended on one
+ * person joining them up. The pattern's demoNote says so above the demo.
  */
 
-/** A floor, not a cap. The structured handover is longer, which is the point. */
-const PANEL_LINES = 14;
+type PumpB = "running" | "tripped";
+type Pump = "A" | "B";
 
-const RULE = "—".repeat(22);
+const on = (flag: boolean) => (flag ? "" : undefined);
 
-/** The free-text note: true, and missing the one fact that mattered. */
-const NOTE: Omit<Line, "key">[] = [
-  { text: "Pump A: maintenance today.", tone: "dim" },
-  { text: "All good otherwise.", tone: "dim" },
-];
-
-/**
- * The structured handover: the same fields every time, with anything switched
- * off stated first and most prominently.
- */
-const BRIEFING: Omit<Line, "key">[] = [
-  { text: "DISABLED" },
-  { text: "  Pump A · safety valve removed" },
-  { text: "  do not start" },
-  { text: "IN PROGRESS" },
-  { text: "  Pump A valve refit · not begun", tone: "dim" },
-  { text: "NORMAL" },
-  { text: "  Pump B · running", tone: "dim" },
-];
-
-/**
- * The anti-pattern: the state of the plant leaves on a note somebody wrote
- * from memory. Every word of it is true. The other pump trips, and the obvious
- * move is the one nobody warned the night shift about.
- */
-function WithoutScreen() {
-  const { lines, print, reset } = usePrinter([]);
-  const sendFocus = useStepFocus();
-  const startRef = useRef<HTMLButtonElement>(null);
-  const startPumpRef = useRef<HTMLButtonElement>(null);
-  const resetRef = useRef<HTMLButtonElement>(null);
-  const [stage, setStage] = useState<"idle" | "printing" | "asking" | "done">("idle");
-  const [status, setStatus] = useState("");
-
-  const run = () => {
-    setStage("printing");
-    print(
-      [
-        { key: "w-1", text: "HANDOVER NOTE · day shift" },
-        { key: "w-2", text: RULE, tone: "rule" },
-        ...NOTE.map((n, i) => ({ ...n, key: `w-n${i}` })),
-        { key: "w-3", text: RULE, tone: "rule" },
-        { key: "w-4", text: "PUMP B TRIPPED.", tone: "fault", warn: true },
-        { key: "w-5", text: "Start Pump A?" },
-      ],
-      () => {
-        setStage("asking");
-        setStatus(
-          "Handover note, day shift. Pump A: maintenance today. All good otherwise. " +
-            "Pump B tripped. Start Pump A?",
-        );
-        sendFocus(startPumpRef);
-      },
-    );
-  };
-
-  const startPump = () => {
-    setStage("printing");
-    print(
-      [
-        { key: "w-go", text: "> START PUMP A", tone: "dim" },
-        { key: "w-e1", text: "Pump A started.", tone: "rule" },
-        { key: "w-e2", text: "Its safety valve had been", tone: "fault", warn: true },
-        { key: "w-e3", text: "removed.", tone: "fault" },
-      ],
-      () => {
-        setStage("done");
-        setStatus("Pump A started. Its safety valve had been removed.");
-        sendFocus(resetRef);
-      },
-    );
-  };
-
-  const resetAll = () => {
-    reset();
-    setStage("idle");
-    setStatus("");
-    sendFocus(startRef);
-  };
-
+function Without({ pumpB, started, onStart }: { pumpB: PumpB; started: boolean; onStart: () => void }) {
+  const tripped = pumpB === "tripped";
   return (
-    <div className="console">
-      <p className="console-title">Shift handover</p>
-      <div className="console-screen console-crt">
-        <Log lines={lines} minLines={PANEL_LINES} />
-
-        {stage === "asking" && (
-          <div className="fc-guesses" role="group" aria-label="Pump control">
-            <button type="button" className="fc-guess" ref={startPumpRef} onClick={startPump}>
-              Start Pump A
-            </button>
-          </div>
-        )}
-
-        {stage === "idle" && (
-          <button type="button" className="fc-go" ref={startRef} onClick={run}>
-            Play
-          </button>
-        )}
-
-        <p className="console-hint">
-          {stage === "idle" && "The day shift leaves a note. You are the night shift."}
-          {stage === "printing" && " "}
-          {stage === "asking" && "The other pump is down. Starting Pump A is the obvious move."}
-          {stage === "done" &&
-            "Both facts were true and known. Neither of them reached you together."}
+    <>
+      <dl className="dm-cond">
+        <div>
+          <dt>Handover note</dt>
+          <dd>Day shift</dd>
+        </div>
+      </dl>
+      <p className="sh-note">
+        Pump A: maintenance today.
+        <br />
+        All good otherwise.
+      </p>
+      <dl className="dm-cond">
+        <div>
+          <dt>Pump B</dt>
+          <dd data-alarm={on(tripped)}>{tripped ? "Tripped" : "Running"}</dd>
+        </div>
+      </dl>
+      <button type="button" className="dm-key" disabled={!tripped || started} onClick={onStart}>
+        Start Pump A
+      </button>
+      {started ? (
+        <p className="dm-outcome sh-outcome" data-alarm="">
+          <b>
+            <span aria-hidden="true">⚠ </span>Pump A started
+          </b>
+          Its safety valve had been removed.
+          <span>Both facts were true and known. Neither of them reached you together.</span>
         </p>
-
-        <p className="sr-only" role="status">
-          {status}
+      ) : tripped ? (
+        <p className="dm-outcome sh-outcome" data-alarm="">
+          <b>
+            <span aria-hidden="true">⚠ </span>Pump B tripped
+          </b>
+          Start Pump A?
+          <span>The other pump is down. Starting Pump A is the obvious move.</span>
         </p>
-
-        {stage === "done" && (
-          <button type="button" className="console-reset" ref={resetRef} onClick={resetAll}>
-            Reset the demo
-          </button>
-        )}
-      </div>
-    </div>
+      ) : (
+        <p className="dm-outcome sh-outcome" data-quiet="">
+          <b>Normal</b>
+          <span>The day shift leaves a note. You are the night shift.</span>
+        </p>
+      )}
+    </>
   );
 }
 
-/**
- * The pattern: the machine states its own condition in the same fields every
- * time, with anything switched off first. Nothing is handed over until the
- * incoming operator says back what is disabled — and the lock-out then holds
- * when the obvious move comes round, so the button is never theirs to press.
- */
-function WithScreen() {
-  const { lines, print, reset } = usePrinter([]);
-  const sendFocus = useStepFocus();
-  const startRef = useRef<HTMLButtonElement>(null);
-  const sayBackRef = useRef<HTMLButtonElement>(null);
-  const resetRef = useRef<HTMLButtonElement>(null);
-  const [stage, setStage] = useState<"idle" | "printing" | "sayback" | "done">("idle");
-  const [status, setStatus] = useState("");
-  /** A wrong answer can be retried, so its printed keys have to stay unique. */
-  const tries = useRef(0);
-
-  const run = () => {
-    setStage("printing");
-    print(
-      [
-        { key: "p-1", text: "HANDOVER · day shift" },
-        { key: "p-2", text: RULE, tone: "rule" },
-        ...BRIEFING.map((b, i) => ({ ...b, key: `p-b${i}` })),
-        { key: "p-3", text: RULE, tone: "rule" },
-        { key: "p-4", text: "Say back what is disabled:" },
-      ],
-      () => {
-        setStage("sayback");
-        setStatus(
-          "Handover, day shift. Disabled: Pump A, safety valve removed, do not start. " +
-            "In progress: Pump A valve refit, not begun. Normal: Pump B, running. " +
-            "Say back what is disabled.",
-        );
-        sendFocus(sayBackRef);
-      },
-    );
-  };
-
-  const sayBack = (choice: "a" | "b") => {
-    const n = (tries.current += 1);
-    setStage("printing");
-
-    if (choice !== "a") {
-      print(
-        [
-          { key: `p-no${n}`, text: "> PUMP B", tone: "dim" },
-          { key: `p-no${n}b`, text: "Not accepted.", tone: "fault", warn: true },
-          { key: `p-no${n}c`, text: "Read the DISABLED section.", tone: "rule" },
-        ],
-        () => {
-          setStage("sayback");
-          setStatus("Not accepted. Read the disabled section.");
-          sendFocus(sayBackRef);
-        },
-      );
-      return;
-    }
-
-    print(
-      [
-        { key: `p-ok${n}`, text: "> PUMP A", tone: "dim" },
-        { key: `p-ok${n}b`, text: "Handover accepted ·", tone: "rule" },
-        { key: `p-ok${n}c`, text: "day shift → night shift", tone: "rule" },
-        { key: `p-ok${n}d`, text: RULE, tone: "rule" },
-        { key: `p-ok${n}e`, text: "PUMP B TRIPPED.", tone: "fault", warn: true },
-        { key: `p-ok${n}f`, text: "Pump A disabled:", tone: "rule" },
-        { key: `p-ok${n}g`, text: "safety valve removed.", tone: "rule" },
-      ],
-      () => {
-        setStage("done");
-        setStatus(
-          "Handover accepted, day shift to night shift. Pump B tripped. " +
-            "Start Pump A is unavailable: Pump A disabled, safety valve removed.",
-        );
-        sendFocus(resetRef);
-      },
-    );
-  };
-
-  const resetAll = () => {
-    reset();
-    tries.current = 0;
-    setStage("idle");
-    setStatus("");
-    sendFocus(startRef);
-  };
-
+function With({
+  pumpB,
+  accepted,
+  refused,
+  onSayBack,
+  resultRef,
+}: {
+  pumpB: PumpB;
+  accepted: boolean;
+  refused: boolean;
+  onSayBack: (p: Pump) => void;
+  /** Takes focus once the say-back buttons it replaces are gone. */
+  resultRef: React.RefObject<HTMLParagraphElement | null>;
+}) {
+  const tripped = pumpB === "tripped";
   return (
-    <div className="console">
-      <p className="console-title">Shift handover</p>
-      <div className="console-screen console-crt">
-        <Log lines={lines} minLines={PANEL_LINES} />
+    <>
+      <dl className="dm-cond sh-fields">
+        <div data-alarm="">
+          <dt>Disabled</dt>
+          <dd data-alarm="">Pump A · safety valve removed · do not start</dd>
+        </div>
+        <div>
+          <dt>In progress</dt>
+          <dd>Pump A valve refit · not begun</dd>
+        </div>
+        <div>
+          <dt>Normal</dt>
+          <dd>Pump B · running</dd>
+        </div>
+      </dl>
 
-        {stage === "sayback" && (
-          <div className="fc-guesses" role="group" aria-label="Say back what is disabled">
-            <button
-              type="button"
-              className="fc-guess"
-              ref={sayBackRef}
-              onClick={() => sayBack("a")}
-            >
+      {!accepted ? (
+        <>
+          <p className="sh-ask" id="sh-sayback">
+            Say back what is disabled:
+          </p>
+          <div className="gb-acts" role="group" aria-labelledby="sh-sayback">
+            <button type="button" className="dm-key" onClick={() => onSayBack("A")}>
               Pump A
             </button>
-            <button type="button" className="fc-guess" onClick={() => sayBack("b")}>
+            <button type="button" className="dm-key" onClick={() => onSayBack("B")}>
               Pump B
             </button>
           </div>
-        )}
-
-        {/*
-         * The interlock as a control rather than a sentence: once the trip
-         * arrives the button is there and is not available, which is the whole
-         * difference from the other screen.
-         */}
-        {stage === "done" && (
-          <div className="fc-guesses" role="group" aria-label="Pump control">
-            <button type="button" className="fc-guess" disabled>
-              Start Pump A
-            </button>
-          </div>
-        )}
-
-        {stage === "idle" && (
-          <button type="button" className="fc-go" ref={startRef} onClick={run}>
-            Play
+          {refused ? (
+            <p className="dm-outcome sh-outcome" data-alarm="">
+              <b>
+                <span aria-hidden="true">⚠ </span>Not accepted
+              </b>
+              Read the DISABLED section.
+            </p>
+          ) : (
+            <p className="dm-outcome sh-outcome" data-quiet="">
+              <b>Handover pending</b>
+              <span>Nothing is yours until you say back what is switched off.</span>
+            </p>
+          )}
+        </>
+      ) : (
+        <>
+          <button type="button" className="dm-key" disabled>
+            Start Pump A
           </button>
-        )}
-
-        <p className="console-hint">
-          {stage === "idle" && "The same shift change, on a console that hands itself over."}
-          {stage === "printing" && " "}
-          {stage === "sayback" && "Nothing is yours until you say back what is switched off."}
-          {stage === "done" &&
-            "The lock-out came across with the responsibility, so the button was never yours."}
-        </p>
-
-        <p className="sr-only" role="status">
-          {status}
-        </p>
-
-        {stage !== "idle" && (
-          <button type="button" className="console-reset" ref={resetRef} onClick={resetAll}>
-            Reset the demo
-          </button>
-        )}
-      </div>
-    </div>
+          {tripped ? (
+            <p className="dm-outcome sh-outcome" data-alarm="" ref={resultRef} tabIndex={-1}>
+              <b>
+                <span aria-hidden="true">⚠ </span>Pump B tripped
+              </b>
+              Pump A disabled: safety valve removed.
+              <span>The lock-out came across with the responsibility, so the button was never yours.</span>
+            </p>
+          ) : (
+            <p className="dm-outcome sh-outcome" ref={resultRef} tabIndex={-1}>
+              <b>Handover accepted</b>
+              day shift → night shift
+            </p>
+          )}
+        </>
+      )}
+    </>
   );
 }
 
-export function ShiftHandover({ variant }: { variant: "without" | "with" }) {
-  return variant === "without" ? <WithoutScreen /> : <WithScreen />;
+export function ShiftHandover() {
+  const [pumpB, setPumpB] = useState<PumpB>("tripped");
+  const [started, setStarted] = useState(false);
+  const [accepted, setAccepted] = useState(false);
+  const [refused, setRefused] = useState(false);
+  const [status, setStatus] = useState("");
+  const resultRef = useRef<HTMLParagraphElement>(null);
+
+  const choose = (p: PumpB) => {
+    setPumpB(p);
+    setStarted(false);
+    setStatus(
+      p === "tripped"
+        ? "Pump B tripped. Without the pattern: the handover note says Pump A, maintenance today, all good otherwise. Start Pump A?" +
+            (accepted ? " With the pattern: Start Pump A is unavailable. Pump A disabled, safety valve removed." : "")
+        : "Pump B running.",
+    );
+  };
+
+  const start = () => {
+    setStarted(true);
+    setStatus("Without the pattern: Pump A started. Its safety valve had been removed.");
+  };
+
+  const sayBack = (p: Pump) => {
+    if (p === "B") {
+      setRefused(true);
+      setStatus("Not accepted. Read the disabled section.");
+      return;
+    }
+    setAccepted(true);
+    setRefused(false);
+    // The say-back buttons are about to unmount; focus goes to what replaces them.
+    requestAnimationFrame(() => resultRef.current?.focus());
+    setStatus(
+      "Handover accepted, day shift to night shift." +
+        (pumpB === "tripped" ? " Pump B tripped. Start Pump A is unavailable: Pump A disabled, safety valve removed." : ""),
+    );
+  };
+
+  return (
+    <>
+      <DemoFrame
+        label="Operator-to-Operator Handover demo"
+        control={
+          <DemoSegmented<PumpB>
+            label="Pump B"
+            value={pumpB}
+            onChange={choose}
+            options={[
+              { value: "running", label: "Running" },
+              { value: "tripped", label: "Tripped" },
+            ]}
+          />
+        }
+        craft="Condensate pumps · day shift hands over to night shift"
+        without={<Without pumpB={pumpB} started={started} onStart={start} />}
+        withPattern={
+          <With
+            pumpB={pumpB}
+            accepted={accepted}
+            refused={refused}
+            onSayBack={sayBack}
+            resultRef={resultRef}
+          />
+        }
+      />
+      <p className="sr-only" role="status" aria-live="polite">
+        {status}
+      </p>
+    </>
+  );
 }

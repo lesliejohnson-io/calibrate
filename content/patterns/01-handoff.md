@@ -14,7 +14,7 @@ autonomy: [2, 4]
 domains: [rail, driving, aviation]
 
 status: draft
-updated: "2026-12-02"
+updated: "2026-12-04"
 
 steps:
   - title: "Machine leads"

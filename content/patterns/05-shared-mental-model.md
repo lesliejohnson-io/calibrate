@@ -15,7 +15,7 @@ autonomy: [2, 5]
 domains: [aviation]
 
 status: reviewed
-updated: "2026-10-23"
+updated: "2026-12-04"
 
 steps:
   - title: "Machine state"
