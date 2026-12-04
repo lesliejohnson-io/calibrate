@@ -94,12 +94,13 @@ export function Comparison({
 }) {
   if (illustration && isPaired(illustration)) {
     const Paired = PAIRED[illustration];
-    // The With caption stays, as it does under every other demo; it sits
-    // under the frame because the frame spans both columns.
+    // No caption under a paired demo. The frame labels its own two panels,
+    // and the anti-pattern and pattern above it have already said in words
+    // what the demo shows. `with.caption` stays in the pattern file, unused
+    // here.
     return (
       <div className="compare-paired">
         <Paired />
-        <p className="panel-caption dm-caption">{withPattern.caption}</p>
       </div>
     );
   }

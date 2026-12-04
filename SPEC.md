@@ -172,7 +172,7 @@ Top to bottom:
 9. **Related patterns.** Cards grouped by relationship type ("Requires", "Complements", "In tension with"…), each with its one-sentence note. Include incoming relationships too: if pattern B lists A, show B on A's page.
 10. **Elsewhere.** Cross-references to other libraries: name, library and note, linking out. Omit the section when it's empty.
 11. **Sources.** A numbered list grouped by type. When there are no sources, render nothing in production and a dev-only reminder in development.
-12. **Open questions.** Rendered when `showOpenQuestions: true`. Style it as a margin-note / field-notebook block labeled "Still figuring out." This is the learning surface, and it shows the work in public.
+12. **Open questions.** Rendered when `showOpenQuestions: true`. Style it as a margin-note / field-notebook block labeled "Open questions." This is the learning surface, and it shows the work in public.
 13. **Pager:** previous/next **within the same Moment**, plus a "Back to {Moment}" link.
 
 ---

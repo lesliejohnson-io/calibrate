@@ -112,10 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/about" className="site-nav-link">
                   About
                 </Link>
-                <span className="site-nav-sep" aria-hidden="true">
-                  |
-                </span>
-                <Link href="/changelog" className="site-nav-link site-nav-link-sm">
+                <Link href="/changelog" className="site-nav-link site-nav-button">
                   Changelog
                 </Link>
               </nav>

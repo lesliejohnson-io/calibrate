@@ -189,6 +189,52 @@ export const MOMENT_QUESTIONS: Record<Moment, string> = {
 };
 
 /**
+ * The home page's five sections, named for the question each pattern answers
+ * rather than for where it sits on a timeline. `id` is the section's anchor
+ * on the home page, used by the right-hand menu and the mobile drawer.
+ *
+ * This is the new naming. The stored value (`moment: before` in a pattern's
+ * frontmatter) still uses the timeline names. The old /moments/<value>
+ * pages are gone; next.config.mjs redirects each to its section here.
+ */
+export const MOMENT_SECTIONS: Record<
+  Moment,
+  { name: string; id: string; question: string; descriptor: string }
+> = {
+  before: {
+    name: "Agreement",
+    id: "agreement",
+    question: "Before the machine acts, does the human agree?",
+    descriptor:
+      "Setting scope, confirming intent, and telling real consent from a dismissed dialog.",
+  },
+  during: {
+    name: "Visibility",
+    id: "visibility",
+    question: "While it runs, can the human see and predict it?",
+    descriptor: "Showing state, intent and confidence, so the next move is never a surprise.",
+  },
+  transition: {
+    name: "Handoff",
+    id: "handoff",
+    question: "When control changes hands, is the human ready?",
+    descriptor: "Giving warning, rebuilding context, and not returning control mid-crisis.",
+  },
+  failure: {
+    name: "Fallback",
+    id: "fallback",
+    question: "When the machine can't do the job, what happens?",
+    descriptor: "Degrading on purpose, and failing in a way a human can take over from.",
+  },
+  after: {
+    name: "Drift",
+    id: "drift",
+    question: "What is this doing to the human over time?",
+    descriptor: "Keeping skills alive, and catching trust that has crept too high or too low.",
+  },
+};
+
+/**
  * The same question cut to one short line, for the loop on the index where a
  * station is a quarter of a column wide. Each one is the operative clause of
  * the full question in MOMENT_QUESTIONS, which pages still use in full.

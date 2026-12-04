@@ -48,8 +48,8 @@ const MODE_NAME: Record<Mode, string> = {
 
 /** Spoken form, so a screen reader hears a unit rather than a pair of letters. */
 const UNIT_SPOKEN: Record<Mode, string> = {
-  precision: "centimetres per second",
-  transit: "kilometres per hour",
+  precision: "centimeters per second",
+  transit: "kilometers per hour",
 };
 
 function parseSpeed(raw: string): number | null {
@@ -265,7 +265,7 @@ function WithoutScreen() {
         setStage("done");
         setBusy(false);
         setStatus(
-          `The forklift moved off at ${speed} kilometres per hour. You set ${speed} centimetres per second. The window read the same both times.`,
+          `The forklift moved off at ${speed} kilometers per hour. You set ${speed} centimeters per second. The window read the same both times.`,
         );
         sendFocus(resetRef);
       },
@@ -372,7 +372,7 @@ function WithScreen() {
       ],
       () => {
         setBusy(false);
-        setStatus(`Approach speed set to ${value} centimetres per second, in precision mode.`);
+        setStatus(`Approach speed set to ${value} centimeters per second, in precision mode.`);
         sendFocus(goRef);
       },
     );
@@ -400,7 +400,7 @@ function WithScreen() {
           () => {
             setBusy(false);
             setStatus(
-              `Mode changed from precision to transit. The speed is yours again: ${speed} now means ${speed} kilometres per hour, not ${speed} centimetres per second. Keep it, or set a transit speed.`,
+              `Mode changed from precision to transit. The speed is yours again: ${speed} now means ${speed} kilometers per hour, not ${speed} centimeters per second. Keep it, or set a transit speed.`,
             );
             sendFocus(keepRef);
           },
@@ -421,7 +421,7 @@ function WithScreen() {
       () => {
         setBusy(false);
         setStatus(
-          `Moving at ${speed} kilometres per hour, as you chose. The display told you; it did not stop you.`,
+          `Moving at ${speed} kilometers per hour, as you chose. The display told you; it did not stop you.`,
         );
         sendFocus(resetRef);
       },
@@ -440,7 +440,7 @@ function WithScreen() {
       ],
       () => {
         setBusy(false);
-        setStatus(`Moving at ${value} kilometres per hour, set for transit.`);
+        setStatus(`Moving at ${value} kilometers per hour, set for transit.`);
         sendFocus(resetRef);
       },
     );

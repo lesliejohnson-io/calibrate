@@ -228,11 +228,6 @@ export function thumbnailId(p: Pick<Pattern, "slug" | "thumbnail">): string {
   return p.thumbnail ?? p.slug;
 }
 
-/** A Moment's own page. */
-export function momentHref(moment: Moment): string {
-  return `/moments/${moment}`;
-}
-
 /** A frontmatter failure in one file, held so the build can report them all at once. */
 class ContentError extends Error {
   constructor(

@@ -31,7 +31,19 @@ const RENAMED = {
  * honest destination. A 308 rather than a 404 because the page was linked
  * from About and may be bookmarked.
  */
-const RETIRED = [{ source: "/matrix", destination: "/", permanent: true }];
+const RETIRED = [
+  { source: "/matrix", destination: "/", permanent: true },
+  /*
+   * The five moment pages. The library is now organised by the question each
+   * pattern answers, and those questions are sections of the home page, so
+   * each old page goes to its section there.
+   */
+  { source: "/moments/before", destination: "/#agreement", permanent: true },
+  { source: "/moments/during", destination: "/#visibility", permanent: true },
+  { source: "/moments/transition", destination: "/#handoff", permanent: true },
+  { source: "/moments/failure", destination: "/#fallback", permanent: true },
+  { source: "/moments/after", destination: "/#drift", permanent: true },
+];
 
 /**
  * Permanent redirects for every URL that is not the canonical one:

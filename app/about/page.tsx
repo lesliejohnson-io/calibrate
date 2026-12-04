@@ -5,6 +5,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { PatternAside } from "@/components/PatternAside";
 import { type TocItem } from "@/components/PatternToc";
 import { TocDisclosure } from "@/components/TocDisclosure";
+import { StatusMark } from "@/components/StatusBadge";
 import {
   EVIDENCE,
   EVIDENCE_DEFINITIONS,
@@ -110,7 +111,7 @@ export default function AboutPage() {
               This library is narrower than most: it covers{" "}
               <strong>autonomy with physical consequences</strong>. Most AI pattern libraries cover
               AI inside software, where a bad output is a bad output. Here the machine moves, cuts,
-              lifts or drives, so a mistake is measured in seconds and metres. That&apos;s why
+              lifts or drives, so a mistake is measured in seconds and meters. That&apos;s why
               every pattern here starts with a real incident, and why friction is sometimes the
               feature.
             </p>
@@ -145,7 +146,12 @@ export default function AboutPage() {
           <dl className="defs">
             {PUBLISHED_STATUSES.map((status) => (
               <div key={status} className="def">
-                <dt>
+                <dt className="status-def">
+                  {/* A fixed slot, so "draft", which has no check, lines up
+                      with the words that do. */}
+                  <span className="status-def-mark">
+                    <StatusMark status={status} />
+                  </span>
                   <span className="status">{status}</span>
                 </dt>
                 <dd>{STATUS_DEFINITIONS[status]}</dd>
@@ -219,7 +225,7 @@ export default function AboutPage() {
               <a href="mailto:leslie@lesliejohnson.io?subject=From%20Calibrate%20site">
                 please let me know
               </a>
-              ! I read every email.
+              , I read every email.
             </p>
           </div>
           <SocialLinks />

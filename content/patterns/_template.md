@@ -150,7 +150,7 @@ examples: []
 #   examples: true
 
 # --- Learning log -----------------------------------------------------------
-# openQuestions renders as the "Still figuring out" block. It shows whenever
+# openQuestions renders as the "Open questions" block. It shows whenever
 # there is at least one question; set showOpenQuestions: false to keep them in
 # the file but off the page.
 openQuestions: []

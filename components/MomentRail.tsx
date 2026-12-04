@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MOMENTS, MOMENT_LABELS, type Moment } from "@/lib/schema";
+import { MOMENTS, MOMENT_SECTIONS, type Moment } from "@/lib/schema";
 
-/** One word per moment. "After and over time" is cut to its first word here. */
-const RAIL_LABELS: Record<Moment, string> = { ...MOMENT_LABELS, after: "After" };
+/** The section's id on the home page, which is also its anchor. */
+const sectionId = (moment: Moment) => MOMENT_SECTIONS[moment].id;
 
 export type RailNode = { moment: Moment; count: number };
 
 /**
- * The index's section navigation. It looks and behaves like "On this page" on
- * the pattern pages: one word per moment on a grey track, with the active
- * moment's segment of the line darkened. It follows the reader down the page.
+ * The index's section navigation. It is the same "On this page" as the
+ * pattern pages: the same title, and one word per section on a grey track,
+ * with the active section's segment of the line darkened. It follows the
+ * reader down the page.
  */
 export function MomentRail({
   nodes,
@@ -47,7 +48,7 @@ export function MomentRail({
   /* The topmost section crossing ~30% down the viewport is the active one. */
   useEffect(() => {
     const sections = nodes
-      .map((n) => document.getElementById(`moment-${n.moment}`))
+      .map((n) => document.getElementById(sectionId(n.moment)))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
@@ -61,7 +62,7 @@ export function MomentRail({
         // Keep tracking what is on screen, but let the click win until its
         // scroll has finished.
         if (pinned.current) return;
-        const first = nodes.find((n) => onScreen.has(`moment-${n.moment}`));
+        const first = nodes.find((n) => onScreen.has(sectionId(n.moment)));
         if (first) setActive(first.moment);
       },
       { rootMargin: "-30% 0px -70% 0px" },
@@ -101,14 +102,15 @@ export function MomentRail({
   if (nodes.length === 0) return null;
 
   return (
-    <nav className="rail toc" aria-label="Moments">
+    <nav className="rail toc" aria-label="On this page">
+      <p className="mono-label toc-title">On this page</p>
       <ul className="toc-list">
         {nodes.map((node) => {
           // A moment the filters emptied has no section to scroll to, so it
           // stays in the list, greyed and unclickable.
           const off = node.count === 0;
           const isActive = !off && node.moment === current;
-          const label = RAIL_LABELS[node.moment];
+          const label = MOMENT_SECTIONS[node.moment].name;
           return (
             <li key={node.moment}>
               {off ? (

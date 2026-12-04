@@ -247,7 +247,7 @@ function WithScreen() {
       () => {
         setStage("asking");
         setStatus(
-          `Handoff in ${plural(WITH_SECONDS)}. Why: construction zone ahead, lane closes in 400 metres. ` +
+          `Handoff in ${plural(WITH_SECONDS)}. Why: construction zone ahead, lane closes in 400 meters. ` +
             "Now: 62 miles per hour, lane clear. Next: you'll need to merge left.",
         );
         start(WITH_SECONDS);

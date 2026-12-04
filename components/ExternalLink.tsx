@@ -1,12 +1,17 @@
 /**
- * An outbound link. Stays in the same tab by choice — the icon tells people
- * they are leaving, and lets them decide how to open it.
+ * An outbound link. It opens in a new tab, and the arrow icon is what says
+ * so. Screen readers get the same warning as hidden text, because the icon
+ * is hidden from them.
+ *
+ * `noopener` stops the opened page from reaching back into this one through
+ * `window.opener`. `noreferrer` also implies it, but both are given so it
+ * still holds if a caller overrides `rel`.
  */
 export function ExternalLink({
   href,
   children,
   className,
-  rel = "noreferrer",
+  rel = "noopener noreferrer",
 }: {
   href: string;
   children: React.ReactNode;
@@ -14,8 +19,9 @@ export function ExternalLink({
   rel?: string;
 }) {
   return (
-    <a href={href} className={className} rel={rel}>
+    <a href={href} className={className} target="_blank" rel={rel}>
       {children}
+      <span className="sr-only"> (opens in a new tab)</span>
       <svg
         className="ext-icon"
         viewBox="0 0 12 12"
