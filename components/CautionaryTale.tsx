@@ -21,13 +21,16 @@ type Tale = NonNullable<Frontmatter["cautionaryTale"]>;
  * exactly as it did before they existed. The timeline is the
  * countdown the story used to carry as a run of clock times in prose, which
  * is the one thing prose is worst at: five readings in one paragraph have to
- * be held in the head to be compared, where five markers on a rule can be
- * read across. It stays static — no animation, no icons, no hover — because
- * it is a readout, and a readout that moves is a dramatization.
+ * be held in the head to be compared, where five rows with their times in one
+ * column can be read down. It is set as a recorder transcript — time, event
+ * code, what was recorded — and stays static, no animation, no icons, no
+ * hover, because it is a readout, and a readout that moves is a
+ * dramatization. The codes are the library's shorthand, not the recorder's;
+ * `timelineMeta.source` is where the figure says what it was drawn from.
  *
- * The last marker is the impact, and it carries a filled square where the
- * rest carry hollow circles. The shape is what says so: the rule above it
- * darkens too, but nothing on the strip depends on seeing that.
+ * The last row is the impact. It ends the record under a heavier rule than
+ * the hairlines between the other rows: weight, not hue, so it reads the same
+ * in greyscale and in print.
  *
  * `draft` puts the DRAFT tag beside the title. An opening incident is the
  * most authoritative-looking prose on a pattern page — a dated, cited
@@ -88,25 +91,29 @@ export function CautionaryTale({
       })}
 
       {tale.timeline && tale.timeline.length > 0 && (
-        <ol
-          className="tale-timeline"
-          aria-label="Countdown to impact"
-          style={{ "--marks": tale.timeline.length } as React.CSSProperties}
-        >
-          {tale.timeline.map((mark, i, marks) => (
-            <li
-              key={`${mark.at} ${mark.label}`}
-              className={`tale-mark${i === marks.length - 1 ? " is-impact" : ""}`}
-            >
-              {/* The time and the label beside it already say which marker
-                  this is, so the mark itself is decoration. */}
-              <span className="tale-mark-dot" aria-hidden="true" />
-              <span className="label tale-mark-at">{mark.at}</span>
-              <span className="tale-mark-label">{mark.label}</span>
-              {mark.detail && <span className="tale-mark-detail">{mark.detail}</span>}
-            </li>
-          ))}
-        </ol>
+        <figure className="tale-record">
+          {tale.timelineMeta && (
+            <figcaption className="tale-record-bar">
+              <span className="mono-label">{tale.timelineMeta.source}</span>
+              <span className="mono-label">{tale.timelineMeta.stamp}</span>
+            </figcaption>
+          )}
+          <ol className="tale-record-list" aria-label="Countdown to impact">
+            {tale.timeline.map((entry, i, entries) => (
+              <li
+                key={`${entry.at} ${entry.label}`}
+                className={`tale-record-entry${i === entries.length - 1 ? " is-impact" : ""}`}
+              >
+                <span className="tale-record-at">{entry.at}</span>
+                <span className="tale-record-code">{entry.label}</span>
+                {entry.detail && <span className="tale-record-detail">{entry.detail}</span>}
+              </li>
+            ))}
+          </ol>
+          <p className="mono-label tale-record-bar">
+            End of record · {tale.timeline.length} entries
+          </p>
+        </figure>
       )}
 
       {tale.kicker && (

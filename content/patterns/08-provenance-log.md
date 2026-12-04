@@ -59,21 +59,24 @@ cautionaryTale:
     written it down. At the NTSB's request, Uber's Advanced Technologies
     Group played the data back, and investigators built the timeline from the
     car's own sensor output.
+  timelineMeta:
+    source: "ADS data · NTSB table"
+    stamp: "Tempe, AZ · 2018-03-18"
   timeline:
     - at: "−5.6 s"
-      label: "First detection"
-      detail: "Classified as a vehicle, by radar. 44.3 mph."
-    - at: "−5.6 to −1.2 s"
-      label: "Classification keeps changing"
-      detail: "Vehicle, other, bicycle. Each label comes with a new predicted path."
+      label: "DETECT"
+      detail: "object classified VEHICLE, radar · 44.3 mph"
+    - at: "−5.6 → −1.2 s"
+      label: "RECLASSIFY ×n"
+      detail: "VEHICLE → OTHER → BICYCLE … · new predicted path each time"
     - at: "−1.2 s"
-      label: "Action suppression begins"
-      detail: "Bicycle, by lidar. Stopping now needs more braking than the system is allowed."
+      label: "SUPPRESS BEGIN"
+      detail: "BICYCLE, lidar · braking required exceeds permitted limit"
     - at: "−0.2 s"
-      label: "Suppression ends"
-      detail: "One second after it began."
-    - at: "0 s"
-      label: "Impact"
+      label: "SUPPRESS END"
+      detail: "1.0 s after onset"
+    - at: "0.0 s"
+      label: "IMPACT"
   sourceId: ntsb-har-19-03
 
 therefore: >-
