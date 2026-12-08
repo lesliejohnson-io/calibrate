@@ -83,7 +83,7 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Calibrate Patterns: Designing for human–machine trust", template: "%s · Calibrate" },
+  title: { default: "Calibrate: A design standard for human–machine trust", template: "%s · Calibrate" },
   description:
     "Named, reusable design patterns for the trust layer between humans and autonomous machines.",
 };

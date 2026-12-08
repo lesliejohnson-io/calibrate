@@ -32,10 +32,18 @@ export default function Home() {
               below and in the page title, not in a second heading. */}
           <h1 className="display hero-name">Calibrate</h1>
           <p className="lede">
-            Design patterns for human–machine trust. For autonomous systems that move, lift, cut
-            and fly. Each pattern starts with a documented failure and names the anti-pattern
-            behind it. The structure travels; the implementation doesn&apos;t, because a cockpit is
-            not a warehouse. Blueprints, not components.
+            A design standard for human–machine trust. Sixteen patterns for autonomous systems that
+            move, lift, cut and fly. Each one opens with a documented failure, names the
+            anti-pattern behind it, and ends with the questions a design has to answer.
+          </p>
+          <p className="lede">
+            The questions are structural. Each pattern carries six checks answerable from a spec or
+            a screen: a design either answers them or it does not. Where a pattern cannot be judged
+            from an artifact, it says so.
+          </p>
+          <p className="lede">
+            This standard finds gaps. It does not score a design, and it does not claim what only
+            testing with real operators can establish.
           </p>
           <p className="label hero-meta">
             {published.length} {published.length === 1 ? "pattern" : "patterns"}
