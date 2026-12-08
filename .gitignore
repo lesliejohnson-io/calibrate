@@ -7,3 +7,7 @@ next-env.d.ts
 .env*.local
 .vercel
 review/sources/
+# diagnose eval: response cache and run output
+.cache.json
+results.csv
+__pycache__/

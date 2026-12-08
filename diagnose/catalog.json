@@ -1,0 +1,43 @@
+{
+  "groups": {
+    "agreement": "Is the human's consent real before the machine acts?",
+    "visibility": "Can the human see and predict what the machine is doing?",
+    "handoff": "Is the human ready when control changes hands?",
+    "fallback": "What happens when the machine can't do the job?",
+    "drift": "What is this doing to the human over time?"
+  },
+  "patterns": [
+    {"slug": "appropriate-friction", "name": "Appropriate Friction", "group": "agreement",
+     "failure_mode": "A high-stakes or irreversible action goes through as easily as a trivial one, so it happens before the operator has actually decided."},
+    {"slug": "intent-preview", "name": "Intent Preview", "group": "agreement",
+     "failure_mode": "The machine acts without showing its proposed plan first, so a wrong plan is only discovered as a wrong action."},
+    {"slug": "capability-disclosure", "name": "Capability Disclosure", "group": "agreement",
+     "failure_mode": "The machine never states its limits, so operators rely on it in conditions it was never built for."},
+    {"slug": "readiness-check", "name": "Readiness Check", "group": "agreement",
+     "failure_mode": "The human is nominally supervising but cannot actually do it right now, and nothing checks or escalates."},
+    {"slug": "glass-box", "name": "The Glass Box", "group": "visibility",
+     "failure_mode": "The machine gives an output with no reasoning, so the operator cannot tell a good recommendation from a bad one."},
+    {"slug": "shared-mental-model", "name": "Shared Mental Model", "group": "visibility",
+     "failure_mode": "The operator's picture of what the machine is doing has drifted away from what it is actually doing."},
+    {"slug": "alert-triage", "name": "Alert Triage", "group": "visibility",
+     "failure_mode": "Alerts are undifferentiated, so the one that needs a human now is buried in ones that don't."},
+    {"slug": "stop-anywhere", "name": "Stop Anywhere", "group": "visibility",
+     "failure_mode": "Stop is unavailable in some states, or the machine resumes on its own after being stopped."},
+    {"slug": "mode-awareness", "name": "Mode Awareness", "group": "visibility",
+     "failure_mode": "The operator acts on the wrong assumption about which mode the machine is in, or misses a mode change."},
+    {"slug": "handoff", "name": "The Handoff", "group": "handoff",
+     "failure_mode": "Control is dumped on the human with no warning or time to orient before they are accountable for it."},
+    {"slug": "return-of-control", "name": "Return of Control", "group": "handoff",
+     "failure_mode": "The machine takes control back invisibly, at the wrong moment, or fights the human for it."},
+    {"slug": "operator-to-operator-handover", "name": "Operator-to-Operator Handover", "group": "handoff",
+     "failure_mode": "The system's true state is lost when responsibility passes from one human to another."},
+    {"slug": "graceful-degradation", "name": "Graceful Degradation", "group": "fallback",
+     "failure_mode": "The machine fails hard and all at once instead of stepping down to a defined, announced fallback."},
+    {"slug": "explainable-fault", "name": "Explainable Fault", "group": "fallback",
+     "failure_mode": "The fault is reported in terms nobody at the console can act on, so recovery becomes guesswork."},
+    {"slug": "provenance-log", "name": "Provenance Log", "group": "drift",
+     "failure_mode": "Nobody can reconstruct who or what made a change, or the record can be quietly altered after the fact."},
+    {"slug": "learning-loop", "name": "Learning Loop", "group": "drift",
+     "failure_mode": "What operators notice in the field never reaches the people who can change the machine, so the same problem recurs."}
+  ]
+}
