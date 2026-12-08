@@ -181,7 +181,7 @@ Top to bottom:
 
 - **`/moments/[moment]`:** the Moment's question, a 2–3 sentence explanation, a mini loop diagram with this Moment highlighted, and the cards for its patterns. Grows into a real page as the count passes ~5 per Moment.
 - **`/about`:** what a "pattern" means here; anatomy of a pattern page (a small annotated diagram); definitions for statuses, the autonomy scale, the trust jobs and the relationship types; how to cite; a note on Observed vs Speculative examples.
-- **`/changelog` (optional, phase 3):** dated entries generated from `updated` fields and git history. Doubles as a learning record.
+- **`/changelog`:** built from the hand-kept `content/changelog.yml`, logged by change rather than by commit. Every entry grouped by date, newest first, with material entries marked. The same file gives each pattern page a Revisions section listing its material entries, and its revision number is the count of those entries. Classes, scopes and rules are in the file's header comment.
 
 ---
 
