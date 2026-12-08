@@ -3298,26 +3298,69 @@ a.station-body:hover .station-count {
   padding-top: 2px;
 }
 
-.changelog-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+.changelog-entries {
+  display: grid;
+  gap: 20px;
   min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.changelog-pattern {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--fs-2xl);
-  text-decoration: none;
+.changelog-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0;
 }
 
-.changelog-pattern:hover {
+.changelog-scope {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.changelog-summary,
+.changelog-consequence {
+  max-width: 68ch;
+  margin: 8px 0 0;
+  font-size: var(--fs-base);
+  line-height: 1.55;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+}
+
+.changelog-consequence {
+  color: var(--text-2);
+}
+
+/* Revision history at the foot of a pattern page: the material entries only. */
+.revision-meta {
+  margin: 0;
+}
+
+.revision-list {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.revision-item {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 16px;
+}
+
+.revision-item .changelog-summary {
+  margin: 6px 0 0;
+}
+
+@media (max-width: 640px) {
+  .revision-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
 }
 
 @media (max-width: 640px) {

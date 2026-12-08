@@ -1,0 +1,144 @@
+# Calibrate changelog: the one entries file both views are built from.
+#
+#   - /changelog lists every entry by date, newest first, material ones marked.
+#   - Each pattern page lists the material entries that touch it, and its
+#     revision number is the count of them. Revisions are computed, never
+#     stored here, so they cannot contradict the log.
+#
+# Rules (review-standard-rollout.md §4 and §6):
+#   - Log changes, not commits. One change across several pages is one entry.
+#   - Every entry names what changed. A summary that could describe a
+#     different change is not an entry.
+#   - Editorial entries are batched: one per date, no per-pattern links.
+#   - A verified entry names the document checked, in the summary.
+#   - consequence is written for material classes and left out otherwise.
+#
+# scope: all     every pattern page
+#        library the standard as a whole; touches every pattern
+#        site    the website only; touches no pattern
+#        list    exactly the patterns named in `patterns` (by slug)
+
+version: "2026.12"
+updated: 2026-12-06
+
+classes:
+  added:          { material: true }
+  retired:        { material: true }
+  checks-changed: { material: true }
+  reframed:       { material: true }
+  status:         { material: false }
+  verified:       { material: false }
+  sourcing:       { material: false }
+  editorial:      { material: false }
+  # Not one of the eight classes in §4. Holds a date the log carries but
+  # cannot describe, so it stays visible until it is named or removed.
+  unaccounted:    { material: false }
+
+entries:
+  - date: 2026-12-06
+    class: editorial
+    scope: all
+    summary: >
+      Phosphor demo treatment and mechanism diagrams completed across the set.
+
+  - date: 2026-12-05
+    class: reframed
+    scope: library
+    summary: >
+      Calibrate reframed from a pattern library into a design review standard.
+      Each pattern gains a block of structural checks converted from its design
+      considerations. Name settled as "Calibrate: A design standard for
+      human-machine trust."
+    consequence: >
+      Patterns are now read as review criteria rather than as reference
+      material, and the standard states what it cannot assess from an artifact.
+
+  - date: 2026-12-04
+    class: reframed
+    scope: all
+    summary: >
+      Patterns regrouped by the question each answers: Agreement, Visibility,
+      Handoff, Fallback, Drift. Replaces the previous grouping by moment:
+      Before, During, Transition, Failure, After and over time.
+    consequence: >
+      Every pattern's group changed, so any citation or review that names a
+      pattern's moment is out of date.
+
+  - date: 2026-12-04
+    class: editorial
+    scope: all
+    summary: >
+      Illustration convention fixed: a circle for the human, a square for the
+      machine.
+
+  - date: 2026-12-02
+    class: unaccounted
+    scope: site
+    summary: >
+      The live changelog carries this date with no recoverable description of
+      what changed. Name it or drop it.
+
+  - date: 2026-11-26
+    class: editorial
+    scope: site
+    summary: >
+      Search removed. Domain labels retained as counts. Filtering by domain is
+      intended but the labels are not yet interactive.
+
+  - date: 2026-11-23
+    class: reframed
+    scope: library
+    summary: >
+      Scope stated: design patterns for autonomous systems that move, lift, cut
+      and fly, not a React component library. Blueprints, not components.
+    consequence: >
+      A pattern is a structure to be adapted per domain, so a cockpit and a
+      warehouse satisfy the same pattern differently. A review cites the
+      pattern, not an implementation.
+
+  - date: 2026-11-22
+    class: added
+    scope: list
+    patterns:
+      - glass-box
+      - appropriate-friction
+      - shared-mental-model
+      - intent-preview
+      - capability-disclosure
+      - provenance-log
+      - operator-to-operator-handover
+      - alert-triage
+      - stop-anywhere
+    summary: >
+      Nine patterns published. Site-wide noindex removed.
+    # consequence: not on record. §5 gives this material entry none, and one
+    # is not written here without a source. The build warns until it is.
+
+  - date: 2026-11-22
+    class: status
+    scope: list
+    patterns:
+      - handoff
+      - graceful-degradation
+      - learning-loop
+      - explainable-fault
+      - readiness-check
+      - return-of-control
+      - mode-awareness
+    summary: >
+      Seven patterns marked draft and left visible, rather than withheld.
+
+  - date: 2026-11-22
+    class: sourcing
+    scope: list
+    # §5 scopes this to "pages with unchecked openings" and confirms only
+    # these four. Add others here once confirmed.
+    patterns:
+      - graceful-degradation
+      - learning-loop
+      - explainable-fault
+      - mode-awareness
+    summary: >
+      Verification notices introduced. A page whose opening story has not been
+      checked against its source carries a visible notice naming the document
+      still needed.

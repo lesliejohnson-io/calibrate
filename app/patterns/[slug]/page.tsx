@@ -23,6 +23,7 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { TocDisclosure } from "@/components/TocDisclosure";
 import type { TocItem } from "@/components/PatternToc";
 import { CautionaryTale } from "@/components/CautionaryTale";
+import { classLabel, getChangelog, patternHistory } from "@/lib/changelog";
 import { Insight } from "@/components/Insight";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -58,6 +59,10 @@ export default async function PatternPage({ params }: Props) {
   const showQuestions = p.showOpenQuestions && p.openQuestions.length > 0;
   const tale = p.cautionaryTale;
   const demo = p.interface?.component;
+  /* Revision history: the material changelog entries touching this pattern.
+     The revision number is their count, computed rather than stored. */
+  const log = getChangelog(getAllPatterns().map((x) => x.slug));
+  const history = patternHistory(log, p.slug);
   // null for a pattern nobody has drawn yet, which the component renders as
   // nothing rather than as a gap or a broken image.
 
@@ -86,6 +91,7 @@ export default async function PatternPage({ params }: Props) {
     p.crossReferences.length > 0 ? { id: "elsewhere", label: "Elsewhere" } : null,
     showSources ? { id: "sources", label: "Sources" } : null,
     showQuestions ? { id: "open-questions", label: "Open questions" } : null,
+    history.length > 0 ? { id: "revisions", label: "Revisions" } : null,
   ].filter((item): item is TocItem => item !== null);
 
   return (
@@ -310,6 +316,34 @@ export default async function PatternPage({ params }: Props) {
               ))}
             </ul>
           </aside>
+        )}
+
+        {history.length > 0 && (
+          <section className="section" aria-labelledby="revisions">
+            <h2 id="revisions" className="section-head">
+              Revisions
+            </h2>
+            {/* What a review cites: the standard's release and this
+                pattern's revision, which moves only on material change. */}
+            <p className="label revision-meta">
+              Calibrate {log.version} · {p.name} rev {history.length}
+            </p>
+            <ol className="revision-list">
+              {history.map((e, i) => (
+                <li key={i} className="revision-item">
+                  <span className="changelog-date">{e.date}</span>
+                  <div>
+                    <span className="tag">{classLabel(e.class)}</span>
+                    <p className="changelog-summary">{e.summary}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="section-note">
+              Material changes only. <Link href="/changelog">The changelog</Link> lists every
+              change.
+            </p>
+          </section>
         )}
 
         <nav className="pager" aria-label={`More ${momentName.toLowerCase()} patterns`}>
