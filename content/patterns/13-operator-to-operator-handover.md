@@ -11,7 +11,7 @@ trustJobs: [know]
 risk: critical
 reversibility: irreversible
 autonomy: [1, 4]
-domains: [industrial, clinical]
+domains: [industrial, clinical, surgical]
 
 status: reviewed
 updated: "2026-12-09"
@@ -99,6 +99,13 @@ openQuestions:
   - "Does saying it back still work in software? I-PASS works partly because one person says it out loud to another. A checkbox that does the same job is exactly the kind of step that gets cleared from habit."
 
 sources:
+  - id: newcastle-coroner-2019
+    title: "Regulation 28 Report to Prevent Future Deaths, ref. 2019-0037"
+    author: "Karen Dilks, Senior Coroner for the City of Newcastle upon Tyne"
+    year: 2019
+    url: "https://www.judiciary.uk/prevention-of-future-death-reports/stephen-pettitt/"
+    type: incident-report
+    note: "Observed. Dated 25 January 2019 and sent to the Royal College of Surgeons of England, after an inquest held from 5 to 8 November 2018; published by the Courts and Tribunals Judiciary. Read in the original scan. Section 3 gives the narrative conclusion and section 4 the circumstances: the surgeon's preparation, the absence of local or national guidelines, including on the role of proctors, the absence of a plan for cross clamp time or conversion, the proctors' engagement and departure, and a cross clamp time in excess of 6 hours."
   - id: jesip-piper-alpha
     title: "Piper Alpha Explosion: Lessons Learnt"
     author: "Joint Emergency Services Interoperability Principles (JESIP)"
@@ -135,17 +142,17 @@ sources:
 
 ## Design considerations
 
-- **Put related facts side by side.** At Piper Alpha the two permits existed but weren't cross-referenced. The handover view should show everything about a piece of equipment in one place.[cite:icheme-lpb261]
-- **Show what's disabled first, and loudest.** Things that are switched off, removed or bypassed are the items most likely to hurt the next person.
-- **Use the same fields every time.** A structured handover can't leave out what a free-text note forgets.
-- **Have the receiver say it back.** Most handover design focuses on the person leaving, which is the easier problem. Checking whether the person arriving has actually built the picture is the harder, more valuable one.[cite:starmer-2014]
-- **Record who handed over to whom.** Who accepted the machine, and in what condition, is exactly the question asked afterwards, which is what [Provenance Log](/patterns/provenance-log) is for.
+- **Illustrative.** **Put related facts side by side.** At Piper Alpha the two permits existed but weren't cross-referenced. The handover view should show everything about a piece of equipment in one place.[cite:icheme-lpb261]
+- **Speculative.** **Show what's disabled first, and loudest.** Things that are switched off, removed or bypassed are the items most likely to hurt the next person.
+- **Speculative.** **Use the same fields every time.** A structured handover can't leave out what a free-text note forgets.
+- **Speculative.** **Have the receiver say it back.** Most handover design focuses on the person leaving, which is the easier problem. Checking whether the person arriving has actually built the picture is the harder, more valuable one.[cite:starmer-2014]
+- **Speculative.** **Record who handed over to whom.** Who accepted the machine, and in what condition, is exactly the question asked afterwards, which is what [Provenance Log](/patterns/provenance-log) is for.
 
 ## In the field
 
-**Observed · Industrial.** [Piper Alpha](#tale): a safety valve had been removed for maintenance, and the leak is believed to have occurred when that pipework was pressurised at start-up.[cite:jesip-piper-alpha]
+**Illustrative · Industrial.** [Piper Alpha](#tale): a safety valve had been removed for maintenance, and the leak is believed to have occurred when that pipework was pressurised at start-up.[cite:jesip-piper-alpha] The permit for the pump and the permit for its safety valve were organised separately, so the operators who restarted the pump would not have known the valve was missing.[cite:icheme-lpb261]
 
-**Illustrative · Industrial.** The permit for the pump and the permit for its safety valve were organised separately, so the operators who restarted the pump would not have known the valve was missing.[cite:icheme-lpb261]
+**Observed · Surgical.** **Freeman Hospital, robotically assisted mitral valve repair, 2015.** A surgical and an anaesthetic proctor, both experienced in robotic heart surgery, were engaged to advise and assist throughout the operation. They departed before it concluded, unplanned and unexpected.[cite:newcastle-coroner-2019] **Speculative.** Responsibility passed by their absence rather than by any handover, and the operation continued with no one establishing who held the expertise the plan depended on.
 
 **Observed · Clinical.** I-PASS, a structured handoff program used across nine hospitals, where medical errors fell 23% and preventable adverse events 30%.[cite:starmer-2014]
 

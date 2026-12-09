@@ -60,29 +60,36 @@ cautionaryTale:
   date: "February 23, 2015"
   place: "Newcastle upon Tyne, England"
   story: >-
-    A patient with severe mitral valve disease was offered a robotically
-    assisted repair and told it would be the first at the Freeman Hospital. It
-    was also the first the Consultant Surgeon had performed. The surgeon had
-    some experience of minimally invasive repair and had observed four robotic
-    repairs in the USA. Before the operation, the surgeon spent what the
-    coroner called an indeterminate period on the robotic equipment, and was
-    “not supervised or guided when doing so.”[cite:newcastle-coroner-2019]
+    **Observed.** On 23 February 2015 a consultant surgeon at the Freeman
+    Hospital in Newcastle performed a robotically assisted mitral valve repair.
+    It was the first such operation at the hospital and the first he had
+    performed. He had some experience of minimally invasive mitral valve repair
+    and had observed four robotic repairs in the United States. Before the
+    operation he spent an indeterminate period operating the robotic equipment
+    to familiarise himself with it, unsupervised and unguided.[cite:newcastle-coroner-2019]
 
-    The Consultant Surgeon personally arranged for proctors to attend. The
-    evidence “clearly established the absence of any local or national
-    guidelines” on the minimum training for a new procedure, on recruiting and
-    using proctors, on what proctors were for, or on what patients should be
-    told before consenting. “No plan was in place setting out maximum cross
-    clamp time and/or circumstances in which conversion to a conventional
-    operation should occur, prior to the
-    operation.”[cite:newcastle-coroner-2019]
+    He personally arranged for proctors to attend: a surgeon and an
+    anaesthetist experienced in robotic heart surgery, engaged to advise and
+    assist throughout. No plan set out a maximum cross clamp time, or the
+    circumstances in which the operation should convert to a conventional
+    one.[cite:newcastle-coroner-2019]
 
-    Complications included misaligned sutures, inability to sight the
-    annuloplasty ring, bleeding, and “the unplanned and unexpected departure of
-    the Proctors” before the operation ended. The cross clamp time ran past six
-    hours. The patient died, and the coroner's narrative conclusion gave the
-    cause as complications of the operation “and in part because the operation
-    was undertaken with Robotic Assistance.”[cite:newcastle-coroner-2019]
+    Complications followed. Suture misalignment. An annuloplasty ring that
+    could not be sighted. Bleeding. And the unplanned, unexpected departure of
+    the proctors before the operation concluded. Cross clamp time exceeded six
+    hours. The patient died.[cite:newcastle-coroner-2019]
+
+    The inquest returned a narrative conclusion: he died of complications of
+    an operation to treat mitral valve disease, and in part because the
+    operation was undertaken with robotic assistance. The evidence established
+    that no local or national guidelines existed on minimum training for new
+    interventional procedures, on recruiting or using proctors, on the role of
+    proctors, or on what patients should be told before consenting to
+    one.[cite:newcastle-coroner-2019]
+
+    **Speculative.** Readiness here was arranged rather than established, and
+    arranged once. Nothing defined what ready meant for this room, and nothing
+    noticed when it stopped being true.
   sourceId: newcastle-coroner-2019
 
 therefore: >-
@@ -128,11 +135,11 @@ openQuestions:
 sources:
   - id: newcastle-coroner-2019
     title: "Regulation 28 Report to Prevent Future Deaths, ref. 2019-0037"
-    author: "Karen Dilks, HM Senior Coroner for the City of Newcastle upon Tyne"
+    author: "Karen Dilks, Senior Coroner for the City of Newcastle upon Tyne"
     year: 2019
-    url: "https://www.judiciary.uk/wp-content/uploads/2019/05/Stephen-Pettitt-2019-0037_Redacted.pdf"
+    url: "https://www.judiciary.uk/prevention-of-future-death-reports/stephen-pettitt/"
     type: incident-report
-    note: "Observed, and the source for the opening story. Dated 25 January 2019, after an inquest held from 5 to 8 November 2018, and published by the Courts and Tribunals Judiciary. Section 3 gives the narrative conclusion and section 4 the circumstances: the surgeon's preparation, the absence of local or national guidelines, including on the role of proctors, the absence of a plan for cross clamp time or conversion, the proctors' engagement and departure, and a cross clamp time in excess of 6 hours."
+    note: "Observed. Dated 25 January 2019 and sent to the Royal College of Surgeons of England, after an inquest held from 5 to 8 November 2018; published by the Courts and Tribunals Judiciary. Read in the original scan. Section 3 gives the narrative conclusion and section 4 the circumstances: the surgeon's preparation, the absence of local or national guidelines, including on the role of proctors, the absence of a plan for cross clamp time or conversion, the proctors' engagement and departure, and a cross clamp time in excess of 6 hours."
   - id: rcs-response-2019
     title: "Response to the Regulation 28 Report, ref. 2019-0037"
     author: "Andrew Reed, Chief Executive, Royal College of Surgeons of England"
@@ -176,11 +183,11 @@ sources:
 
 ## Design considerations
 
-- **Measure attention, not presence.** Hands on the wheel or a body in the seat doesn't mean someone is watching.[cite:ntsb-har-20-01]
+- **Speculative.** **Measure attention, not presence.** **Observed.** Hands on the wheel or a body in the seat doesn't mean someone is watching.[cite:ntsb-har-20-01]
 - **Cited.** **Treat supervision as part of the system.** If a person watching is the safety plan, it has to be verified like any other component. Uber had cameras pointed at its operators and didn't check what they showed.[cite:ntsb-har-19-03]
 - **Observed.** **Escalate in steps.** Start quietly, then insist.[cite:gmc-super-cruise]
 - **Speculative.** **End the ladder somewhere.** Flashing, chiming and speaking are all ways of asking. A system that only asks has no answer for when nobody replies, which is the very case the check exists for. **Observed.** GMC documents Super Cruise as ending its ladder by slowing to a stop.[cite:gmc-super-cruise] **Speculative.** Slowing to a stop is what makes the rest honest.
-- **Keep checking while running.** Attention lapses during the task, not just before it.
+- **Speculative.** **Keep checking while running.** Attention lapses during the task, not just before it.
 
 ## In the field
 

@@ -58,7 +58,7 @@ cautionaryTale:
   date: "July 24, 2013"
   place: "Santiago de Compostela, Spain"
   story: >-
-    On the evening run from Madrid to Ferrol, an Alvia train came off about
+    **Cited.** On the evening run from Madrid to Ferrol, an Alvia train came off about
     eighty kilometres of new high-speed line and onto conventional track on the
     approach to Santiago de Compostela. The high-speed section was signalled
     with the European train control system, which supervises speed
@@ -67,30 +67,29 @@ cautionaryTale:
     The A Grandeira curve, limited to 80 km/h, is the first bend after the
     change.[cite:ciaf-santiago-2014]
 
-    The train's own ERTMS equipment had been switched off since June 2012
+    **Illustrative.** The train's own ERTMS equipment had been switched off since June 2012
     because of compatibility faults. Had it been working, it would have alerted
     the driver as he passed the last balise of the high-speed line, four
     kilometres before the curve.[cite:irj-santiago-2014] What remained was a speed reduction sign 200
     metres out, which the investigator called useless: a train that has not
     already slowed by the time it reaches that sign cannot.[cite:irj-santiago-2014]
 
-    So the entire deceleration, from line speed to 80 km/h, was the driver's to
-    remember, with nothing to prompt him at the moment it mattered. He was
+    **Speculative.** So the entire deceleration, from line speed to 80 km/h, was the driver's to
+    remember, with nothing to prompt him at the moment it mattered. **Cited.** He was
     taking a call from the train's conductor about the route
-    ahead.[cite:ciaf-santiago-2014] The
+    ahead.[cite:ciaf-santiago-2014] **Illustrative.** The
     recorder put the train at 195 km/h 250 metres before the curve and at
     179 km/h when it derailed, more than twice the limit.[cite:shultz-2016]
-    80 people died.[cite:ciaf-santiago-2014]
+    **Observed.** 80 people died.[cite:ciaf-santiago-2014]
 
-    The commission found the driver's loss of attention to be the only cause.
+    **Illustrative.** The commission found the driver's loss of attention to be the only cause.
     It did not count the missing onboard system as
     contributory.[cite:irj-santiago-2014]
   sourceId: [ciaf-santiago-2014, irj-santiago-2014, shultz-2016]
 
-# Evidence labels for the opening story, the anti-pattern and the demo,
-# which have no lead-in of their own to carry one.
+# Evidence label for the anti-pattern. The opening story labels each claim
+# inline instead, because its sources are of different grades.
 evidence:
-  tale: cited
   antiPattern: cited
 
 therefore: >-
@@ -127,7 +126,7 @@ sources:
     author: "Comisión de Investigación de Accidentes Ferroviarios (CIAF)"
     year: 2014
     type: incident-report
-    note: "Observed, and the source for the opening story. FLAGGED, and the reason this entry has no `url`: the CIAF report was not located at a stable public address, so nothing could be linked without inventing a citation. The death toll is 80. CIAF p. 25, section 2.3.1, gives the court's count at the end of August and then a further death: “a finales de agosto, el Juzgado de Instrucción nº 3 de Santiago de Compostela cifraba en 226 las personas afectadas por el accidente, de las que 79 eran víctimas mortales y 147 heridos. Posteriormente, Renfe Operadora informó del fallecimiento de una persona, por lo que el número de víctimas mortales es 80 (dos pertenecientes al personal del tren) y 152 los afectados por el accidente.” Do not mix the denominators: CIAF's 226 is people affected, while shultz-2016 counts 224 occupants. CIAF does not explain its closing figure of 152 against the 226. Apart from the death toll, nothing in the tale or the anti-pattern has been read against either document."
+    note: "Observed, and the source for the opening story. FLAGGED, and the reason this entry has no `url`: the CIAF report was not located at a stable public address, so nothing could be linked without inventing a citation. The death toll is 80. CIAF p. 25, section 2.3.1, gives the court's count at the end of August and then a further death: “a finales de agosto, el Juzgado de Instrucción nº 3 de Santiago de Compostela cifraba en 226 las personas afectadas por el accidente, de las que 79 eran víctimas mortales y 147 heridos. Posteriormente, Renfe Operadora informó del fallecimiento de una persona, por lo que el número de víctimas mortales es 80 (dos pertenecientes al personal del tren) y 152 los afectados por el accidente.” Do not mix the denominators: CIAF's 226 is people affected, while shultz-2016 counts 224 occupants. CIAF does not explain its closing figure of 152 against the 226. Read in part: p. 25, section 2.3.1, which is the part the death toll rests on, so that claim stays Observed. Apart from the death toll, nothing in the tale or the anti-pattern has been read against either document."
   - id: irj-santiago-2014
     title: "Driver error “only cause” of Santiago accident, says report"
     author: "International Railway Journal"
@@ -209,12 +208,12 @@ sources:
 
 ## Design considerations
 
-- **Never depend on someone you can't alert.** If the design assumes a person will take over, the system needs a way to ask them, early.[cite:ntsb-har-19-03]
-- **Trigger at a designed boundary.** Decide in advance which conditions start a handoff, and start it before the machine runs out of options. A handoff that begins at the moment of failure is already late.
-- **Size the window to the human.** Planned takeovers vary widely in how long they take. Base the orientation window on operators who have been out of the loop, not on emergency takeover data.
-- **Brief all three levels.** Tell the human what is happening, what it means, and what happens next. Raw state alone leaves them holding data instead of understanding.
-- **Clear the channel.** Suspend unrelated displays and media once a handoff starts, so the briefing is the only thing competing for attention.
-- **Release only on acknowledgment.** Responsibility moves when the human confirms, not when a timer expires. If nobody confirms, fall back to a safe stop rather than handing control to no one.
+- **Speculative.** **Never depend on someone you can't alert.** If the design assumes a person will take over, the system needs a way to ask them, early.[cite:ntsb-har-19-03]
+- **Speculative.** **Trigger at a designed boundary.** Decide in advance which conditions start a handoff, and start it before the machine runs out of options. A handoff that begins at the moment of failure is already late.[cite:bainbridge-1983]
+- **Size the window to the human.** Planned takeovers vary widely in how long they take.[cite:eriksson-stanton-2017] Base the orientation window on operators who have been out of the loop, not on emergency takeover data.
+- **Speculative.** **Brief all three levels.** Tell the human what is happening, what it means, and what happens next. Raw state alone leaves them holding data instead of understanding.[cite:endsley-jones]
+- **Observed.** **Clear the channel.** Suspend unrelated displays and media once a handoff starts.[cite:un-r157] **Speculative.** That leaves the briefing as the only thing competing for attention.
+- **Speculative.** **Release only on acknowledgment.** Responsibility moves when the human confirms, not when a timer expires. **Observed.** If nobody confirms, fall back to a safe stop rather than handing control to no one.[cite:un-r157]
 
 ## In the field
 

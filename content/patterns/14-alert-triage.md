@@ -11,7 +11,7 @@ trustJobs: [know, intervene]
 risk: critical
 reversibility: costly
 autonomy: [1, 4]
-domains: [industrial, aviation]
+domains: [industrial, aviation, maritime]
 
 status: reviewed
 updated: "2026-12-09"
@@ -90,6 +90,20 @@ related:
     note: "Stepping down produces alerts by design, and each rung has consequences that look like faults. The ladder is only legible if the step-down is one event rather than fifty."
 
 sources:
+  - id: ntsb-a-07-70
+    title: "Safety Recommendation A-07-70 through -86 (to U.S. Customs and Border Protection)"
+    author: "National Transportation Safety Board"
+    year: 2007
+    url: "https://www.ntsb.gov/safety/safety-recs/RecLetters/A07_70_86.pdf"
+    type: incident-report
+    note: "Observed. Letter dated 24 October 2007, from the NTSB's investigation of the 25 April 2006 Predator B accident near Nogales; read in full. The crash site within 100 yards of a house (p. 2). The two nearly identical consoles, and the condition lever that locks the camera iris on PPO-2 and closes the fuel valve once PPO-2 has control (pp. 2–3). The lockup checklist, the transfer without it, and the fuel shutoff commanded on transfer (p. 4). The blank heads-up display, the unprioritised warnings on the heads-down display, the single tone for all fault conditions, the restart that a quick diagnosis should have allowed, and the system's failure to diagnose a lockup (pp. 4–5). The lost-link profile ending in a crash along the route (pp. 5–6). Battery power, the shed satellite link and transponder, and the descent below the TFR (pp. 6–7). Nine lockups in three months, two that day, power cycling, no traced source, and no logged corrective action (p. 9). Recommendations A-07-71 and -72 (p. 13). The accident brief, CHI06MA121, is a separate document and has not been read."
+  - id: ntsb-mar-97-01
+    title: "Grounding of the Panamanian Passenger Ship Royal Majesty on Rose and Crown Shoal near Nantucket, Massachusetts, June 10, 1995"
+    author: "National Transportation Safety Board"
+    year: 1997
+    url: "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR9701.pdf"
+    type: incident-report
+    note: "Observed. NTSB/MAR-97/01, adopted 2 April 1997; read in full. The grounding about 17 miles from where the watch officers thought the vessel was, with 1,509 aboard (abstract). The antenna cable separating about 52 minutes out, the switch to dead reckoning, and the autopilot not programmed to detect the mode change or the invalid status bits (finding 3, p. 45). The receiver in the chart room, the 1-second chime and the very small SOL and DR characters (pp. 37, 43); no external alarm connected (p. 14, footnote 24). The position-fix alarm unable to fire because GPS and autopilot shared gyro and speed inputs, and the single-point, “silent” failure mode (pp. 32, 38). The fathometer alarm at 0 meters, the in-port setting, and the 40 minutes' warning a 3-meter setting might have given (p. 31). On p. 42 the report recounts Air Inter 148, from the French investigation: a secondary account there."
   - id: tmi-commission
     title: "Report of the President's Commission on the Accident at Three Mile Island"
     author: "President's Commission on the Accident at Three Mile Island (Kemeny Commission)"
@@ -145,16 +159,20 @@ openQuestions:
 
 - **Observed.** **Define levels by what the operator must do.** Warning: act now. Caution: act soon. Advisory: be aware.[cite:easa-cs25-1322][cite:nureg-0700-r3] (4.1.3-1)
 - **Observed.** **Code one dimension at a time.** Each coding technique carries exactly one dimension of the classification. If flash rate shows alarm state, it cannot also show urgency. Reserving red and amber is one case of this rule, not the rule itself.[cite:nureg-0700-r3] (4.2.6.1-2, 4.2.6.1-3)
-- **Observed.** **Make urgency redundant across two visual codes.** Anything needing immediate action is coded twice over, by colour and by position. Two senses is a separate rule, and it belongs to state rather than urgency.[cite:nureg-0700-r3] (4.2.6.2-2)
+- **Observed.** **Make urgency redundant.** Anything that needs immediate action is coded twice over, so one missed channel does not lose it. Which two channels depends on the room. Nuclear control-room guidance pairs color with position for urgency, and uses sound to mark new and unacknowledged alarms, with the option to drop it under heavy load for anything that does not need immediate action (NUREG-0700 4.2.6.2-2, 4.2.6.3-1).[cite:nureg-0700-r3] Aircraft certification requires an aural signal alongside the visual for warnings and cautions (EASA CS-25).[cite:easa-cs25-1322] The rule is redundancy. The channels follow the environment.
 - **Observed.** **Group consequences under their cause.** When a consequence alarm is held back, the operator is told it was generated and not shown.[cite:nureg-0700-r3] (4.1.2-9, 4.1.2-6) **Speculative.** This is the step most often skipped, and it's the difference between a hundred alarms and one.
 - **Observed.** **Distinguish suppressing from filtering.** A suppressed alarm is withheld from the display and stays retrievable. A filtered alarm is eliminated, which is defensible only for a message with no operational significance at all. Suppressed indications return on their own once the louder alarms are handled; no one should have to remember to ask for them.[cite:nureg-0700-r3] (4.1.3-2, 4.1.3-3, 4.2.6.2-8)
-- **Observed.** **Keep the record live.** At Three Mile Island the alarm printer fell more than two and a half hours behind. A log that lags is history, not status.[cite:nrc-printer] Unacknowledged, acknowledged and cleared each carry a distinct presentation, and a new, unacknowledged alarm is signalled both visually and audibly.[cite:nureg-0700-r3] (4.2.3-1, 4.2.3-2, 4.1.5-1)
+- **Observed.** **Keep the record live.** Unacknowledged, acknowledged and cleared each carry a distinct presentation, and a new, unacknowledged alarm is signalled both visually and audibly.[cite:nureg-0700-r3] (4.2.3-1, 4.2.3-2, 4.1.5-1) **Illustrative.** In the proceedings over restarting Three Mile Island Unit 1, an intervenor contended that the alarm printer at Unit 2 had at one point fallen more than two and a half hours behind; Metropolitan Edison's testimony quoted the contention and did not dispute it.[cite:nrc-printer] **Speculative.** A log that lags is history, not status.
 
 ## In the field
 
 **Observed · Industrial.** [Three Mile Island](#tale): a hundred alarms within minutes of the first, none of them ranked, and an operator who would have thrown the panel away.[cite:tmi-commission]
 
+**Observed · Maritime.** **Royal Majesty, 1995.** The depth alarm was found set to zero metres, the setting used in port so it would not sound continuously. Nobody restored it at sea. At its usual three metres it would have sounded as the ship crossed shoal water, perhaps as long as forty minutes before the grounding.[cite:ntsb-mar-97-01] **Speculative.** A suppression that outlives the condition it was made for is a disabled alarm.
+
 **Observed · Aviation.** The three-level flight crew alerting scheme — Warning, Caution, Advisory, with reserved colors and at least two senses for the top two — is a certification requirement for large airplanes.[cite:easa-cs25-1322]
+
+**Observed · Aviation.** **CBP Predator B, Nogales, 2006.** Engine data and fault annunciations shared a heads-down display with several other highlighted warnings that were not prioritised, and a single tone served every fault condition. The NTSB asked that safety-critical faults carry adequate visual and aural indications and be presented in order of priority, based on the urgency for pilot awareness and response (A-07-71).[cite:ntsb-a-07-70]
 
 ## Notes
 

@@ -111,14 +111,14 @@ sources:
     url: "https://aibusiness.com/verticals/waymo-car-filmed-as-it-gets-confused-by-cones-escapes-its-own-support-team"
     type: article
     note: "An illustration, not a finding. This is a news report with no investigation behind it: a vehicle confused by cones, incorrect guidance from the remote fleet response team, and a departure that neither the remote team nor the roadside assistant could prevent. Treat it as a description of the failure mode rather than as established fact."
-  - id: iso-13850
-    title: "ISO 13850 emergency stop reset"
-    author: "ISO 13850, via IDEC/Farnell"
+  - id: idec-datasheet
+    title: "IDEC emergency stop datasheet, describing ISO 13850 reset"
+    author: "IDEC, hosted by Farnell"
     url: "https://www.farnell.com/datasheets/4129338.pdf"
-    type: standard
     note: >-
-      Observed, on pages 4 and 5 of an IDEC product brochure rather than in the
-      standard itself. It quotes ISO 13850:2015 4.1.1.2 twice: “The emergency
+      Secondary for the standard: read on pages 4 and 5 of an IDEC product
+      brochure, a manufacturer's account of ISO 13850 rather than the standard
+      itself. It quotes ISO 13850:2015 4.1.1.2 twice: “The emergency
       stop function must be available and operable at all times”, and “The
       emergency stop function shall be reset by intentional human action.
       Resetting of the emergency stop function shall be operated by
@@ -126,13 +126,12 @@ sources:
       latching: “The NC contact does not move until the emergency stop switch
       latches (locks), allowing OFF operation and resetting only by the
       intended operation.”
-  - id: iec-60204-colours
-    title: "IEC 60204-1 actuator colours"
-    author: "IEC 60204-1, via Schneider Electric"
+  - id: schneider-iec-60204-faq
+    title: "Schneider Electric FAQ on IEC 60204-1 actuator colours"
+    author: "Schneider Electric"
     url: "https://www.se.com/ie/en/faqs/FA28043/"
-    type: standard
     note: >-
-      Observed, from a vendor FAQ quoting IEC 60204-1 (September 2021 version),
+      Secondary for the standard: a vendor FAQ quoting IEC 60204-1 (September 2021 version),
       10.2.1 and tables 2 and 3: “If a background exists immediately around the
       actuator, then this background shall be coloured YELLOW. The combination
       of a RED actuator with a YELLOW background shall only be used for
@@ -161,10 +160,10 @@ openQuestions:
 
 ## Design considerations
 
-- **Reserve the look of the stop control.** Red on yellow means emergency stop and nothing else, so someone who has never seen this machine still recognizes it.[cite:iec-60204-colours][cite:incompliance-colours]
-- **Make the stop latch.** Once pressed, the machine stays stopped. Stopping shouldn't be something you have to keep doing.[cite:iso-13850]
-- **Make the reset deliberate and local.** The machine can't decide on its own that the emergency is over; a person at the machine has to release it.[cite:iso-13850]
-- **Give the stop to the people who are there.** Industrial standards assume someone within reach of the machine. A fleet run from a control room, or a car with no driver, breaks that assumption, so the people nearby need a way to stop it too.
+- **Illustrative.** **Reserve the look of the stop control.** Red on yellow means emergency stop and nothing else, so someone who has never seen this machine still recognizes it.[cite:schneider-iec-60204-faq][cite:incompliance-colours]
+- **Illustrative.** **Make the stop latch.** Once pressed, the machine stays stopped. Stopping shouldn't be something you have to keep doing.[cite:idec-datasheet]
+- **Illustrative.** **Make the reset deliberate and local.** The machine can't decide on its own that the emergency is over; a person at the machine has to release it.[cite:idec-datasheet]
+- **Speculative.** **Give the stop to the people who are there.** Industrial standards assume someone within reach of the machine. A fleet run from a control room, or a car with no driver, breaks that assumption, so the people nearby need a way to stop it too.
 
 ## In the field
 

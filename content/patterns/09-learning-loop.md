@@ -97,6 +97,13 @@ related:
     note: "Logged overrides are the richest input this loop has: repeated disagreement in the same situation is the clearest sign the machine is wrong."
 
 sources:
+  - id: ntsb-a-07-70
+    title: "Safety Recommendation A-07-70 through -86 (to U.S. Customs and Border Protection)"
+    author: "National Transportation Safety Board"
+    year: 2007
+    url: "https://www.ntsb.gov/safety/safety-recs/RecLetters/A07_70_86.pdf"
+    type: incident-report
+    note: "Observed. Letter dated 24 October 2007, from the NTSB's investigation of the 25 April 2006 Predator B accident near Nogales; read in full. The crash site within 100 yards of a house (p. 2). The two nearly identical consoles, and the condition lever that locks the camera iris on PPO-2 and closes the fuel valve once PPO-2 has control (pp. 2–3). The lockup checklist, the transfer without it, and the fuel shutoff commanded on transfer (p. 4). The blank heads-up display, the unprioritised warnings on the heads-down display, the single tone for all fault conditions, the restart that a quick diagnosis should have allowed, and the system's failure to diagnose a lockup (pp. 4–5). The lost-link profile ending in a crash along the route (pp. 5–6). Battery power, the shed satellite link and transponder, and the descent below the TFR (pp. 6–7). Nine lockups in three months, two that day, power cycling, no traced source, and no logged corrective action (p. 9). Recommendations A-07-71 and -72 (p. 13). The accident brief, CHI06MA121, is a separate document and has not been read."
   - id: sheen-report
     title: "mv Herald of Free Enterprise: Report of Court No. 8074, Formal Investigation (the Sheen Report)"
     author: "Department of Transport"
@@ -132,7 +139,7 @@ openQuestions:
 ## Design considerations
 
 - **Cited.** **Make reporting cost less than silence.** One step, from where the work happens, with no blame.[cite:asrs-briefing]
-- **Route to someone who can change it.** A report that only reaches a file is a record, not a loop.
+- **Speculative.** **Route to someone who can change it.** A report that only reaches a file is a record, not a loop.
 - **Speculative.** **Count repeats, not just reports.** Group similar reports so a pattern shows up as one.
 - **Cited.** **Close the loop visibly.** Show reporters what changed, or why nothing did. People stop reporting when reports vanish.[cite:asrs-briefing]
 - **Speculative.** **Treat workarounds as reports.** A workaround means the design failed quietly.
@@ -143,7 +150,9 @@ openQuestions:
 
 **Observed · Aviation.** Air France 447. Repeated unreliable-airspeed events were reported, but the feedback never reached training.[cite:bea-af447] It is the opening story on [Graceful Degradation](/patterns/graceful-degradation).
 
-**Cited · Aviation.** NASA ASRS. Confidential, non-punitive reporting, analyzed and published back to pilots through CALLBACK.[cite:asrs-briefing]
+**Observed · Aviation.** NASA ASRS. Confidential, non-punitive reporting, analyzed and published back to pilots through CALLBACK.[cite:asrs-briefing]
+
+**Observed · Aviation.** **CBP Predator B, Nogales, 2006.** The ground control station had locked up nine times in the three months before the crash, twice on the morning of the flight. Each was cleared by cycling the power. Nobody traced the source, and the maintenance log recorded no corrective action for the lockup six days earlier.[cite:ntsb-a-07-70] **Speculative.** A fault accepted as routine stops being reported as a fault.
 
 ## Notes
 

@@ -56,22 +56,41 @@ cautionaryTale:
   date: "April 25, 2006"
   place: "Nogales, Arizona"
   story: >-
-    Before dawn on a border patrol flight, the pilot's console in the ground
-    control station locked up. He switched control to the identical console
-    beside it, the one the camera operator used. On that console, the lever
-    that adjusts the camera's iris becomes the engine's fuel control when the
-    console is flying the aircraft, and it was sitting in the position that
-    meant fuel cutoff. The engine stopped. The pilot saw the
-    drone losing altitude, but nothing told him why. The Predator B came down
-    in the desert about 10 miles northwest of Nogales International Airport.
-    No one was hurt.
-  sourceId: ntsb-chi06ma121
+    On 25 April 2006 a Predator B flown for U.S. Customs and Border
+    Protection crashed in Arizona, within 100 yards of a house.
+
+    The pilot was flying from a ground control station with two
+    near-identical consoles. His console locked up. The station's consoles
+    had locked up nine times in the previous three months, twice that
+    morning before takeoff. He switched control to the second console
+    without working through the lockup checklist, which has the pilot match
+    the levers on the two consoles before transferring. The levers look
+    alike and do different things depending on which console holds control.
+    On the second console the lever sat in the position that locks the
+    camera iris. On transfer, that position became fuel cutoff. The engine
+    stopped.
+
+    What followed was recoverable. The second console was working, and had
+    the pilot diagnosed the engine failure quickly he should have been able
+    to restart it. He could not diagnose it. The console he had moved to
+    does not normally show flight graphics, so his heads-up display was
+    blank. Engine data and fault annunciations sat on the heads-down display
+    among a large amount of information, including several highlighted
+    warnings that were not prioritised. One tone served every fault
+    condition. And the system does not diagnose a lockup at all: no message,
+    no cause, no extent.
+
+    He knew the aircraft was not holding altitude. He did not know why.
+    Running on battery, it shed its satellite link and its transponder, air
+    traffic control lost it, and it glided below protected airspace and
+    crashed.
+  sourceId: ntsb-a-07-70
 
 # Evidence labels for the opening story, the anti-pattern and the demo,
 # which have no lead-in of their own to carry one.
 evidence:
-  tale: cited
-  antiPattern: cited
+  tale: observed
+  antiPattern: speculative
   demo: cited
 
 therefore: >-
@@ -80,7 +99,7 @@ therefore: >-
 
 without:
   steps: ["Fault occurs", "Symptoms only", "Wrong diagnosis"]
-  caption: "The ground station showed every symptom of an engine failure (falling altitude, decaying speed) but never named the cause: one lever, on one console, in the cutoff position. The pilot had to infer it, and didn't."
+  caption: "The system reports what is happening and not what is wrong. Faults arrive as readings and undifferentiated warnings, one tone for all of them, with nothing naming the condition or ranking it against the others. Where the fault is in the control system itself, nothing is reported at all. The operator is handed a diagnosis task at the moment they have least time to do it."
 
 with:
   steps: ["Fault occurs", "Cause named", "Response to hand", "Fault recorded"]
@@ -98,13 +117,20 @@ openQuestions:
   - "How specific should the named cause be when the system can't tell which of several faults it's seeing? Naming the wrong cause confidently is worse than showing the symptoms, and the honest middle ground, a short list of candidates, is harder to act on under time pressure."
 
 sources:
-  - id: ntsb-chi06ma121
-    title: "Brief of Accident CHI06MA121 (Predator B, Nogales, Arizona, April 25, 2006), and Safety Recommendations A-07-70 through A-07-86"
+  - id: ntsb-a-07-70
+    title: "Safety Recommendation A-07-70 through -86 (to U.S. Customs and Border Protection)"
     author: "National Transportation Safety Board"
     year: 2007
     url: "https://www.ntsb.gov/safety/safety-recs/RecLetters/A07_70_86.pdf"
     type: incident-report
-    note: "Observed, and the source for the opening story. The brief was adopted October 31, 2007; the recommendation letter covering unmanned aircraft ground control stations was issued alongside it. Not yet read against this page: every figure in the tale and the anti-pattern above is drafted from the brief supplied with the rewrite. The reason this incident replaced a flight-deck one is that the cause here was a control's meaning changing underneath the operator — the strongest possible case of symptoms arriving without a nameable cause."
+    note: "Observed. Letter dated 24 October 2007, from the NTSB's investigation of the 25 April 2006 Predator B accident near Nogales; read in full. The crash site within 100 yards of a house (p. 2). The two nearly identical consoles, and the condition lever that locks the camera iris on PPO-2 and closes the fuel valve once PPO-2 has control (pp. 2–3). The lockup checklist, the transfer without it, and the fuel shutoff commanded on transfer (p. 4). The blank heads-up display, the unprioritised warnings on the heads-down display, the single tone for all fault conditions, the restart that a quick diagnosis should have allowed, and the system's failure to diagnose a lockup (pp. 4–5). The lost-link profile ending in a crash along the route (pp. 5–6). Battery power, the shed satellite link and transponder, and the descent below the TFR (pp. 6–7). Nine lockups in three months, two that day, power cycling, no traced source, and no logged corrective action (p. 9). Recommendations A-07-71 and -72 (p. 13). The accident brief, CHI06MA121, is a separate document and has not been read."
+  - id: ntsb-a-07-65
+    title: "Safety Recommendation A-07-65 through -69 (to the Federal Aviation Administration)"
+    author: "National Transportation Safety Board"
+    year: 2007
+    url: "https://www.ntsb.gov/safety/safety-recs/RecLetters/A07_65_69.pdf"
+    type: incident-report
+    note: "Read in full. The companion letter to the FAA from the same investigation, dated 24 October 2007: transponder power on the emergency or battery bus, recorded communications, operational reviews with air traffic control, emergency procedures for unmanned aircraft, and safety data analysis (A-07-65 to -69). No claim on this page rests on it."
   - id: airlineratings-knkt
     title: "Lion Air MAX report finds Boeing, airline, pilots contributed to tragedy"
     author: "AirlineRatings"
@@ -143,17 +169,17 @@ sources:
 
 ## Design considerations
 
-- **Name the condition, not the code.** The operator should recognize what failed without looking anything up.
-- **Group symptoms under their cause.** A stick shaker, two disagree alerts and moving trim are one fault, not four. Leaving them ungrouped makes the operator "parse multiple information sources to figure out what happened, and what action they need to take" — which is [Alert Triage](/patterns/alert-triage)'s problem, met here from the other side.[cite:pair-guidebook]
-- **Point to the response.** On the 777, the message names the condition and an icon beside it shows there's a checklist to run; pressing CHKL brings up that checklist rather than leaving the crew to pick one.[cite:mit-16422]
-- **Record what you name.** Naming the fault is what makes it reportable, so it reaches maintenance before the next flight.[cite:airlineratings-knkt]
-- **Explain what the system did and why.** Stated for software as Amershi's eleventh guideline, "Make clear why the system did what it did", and by PAIR as an error in its own right when a system's actions aren't well explained.[cite:amershi-2019][cite:pair-guidebook]
+- **Speculative.** **Name the condition, not the code.** The operator should recognize what failed without looking anything up.
+- **Speculative.** **Group symptoms under their cause.** A stick shaker, two disagree alerts and moving trim are one fault, not four. **Observed.** Leaving them ungrouped makes the operator "parse multiple information sources to figure out what happened, and what action they need to take".[cite:pair-guidebook] **Speculative.** That is [Alert Triage](/patterns/alert-triage)'s problem, met here from the other side.
+- **Speculative.** **Point to the response.** **Illustrative.** On the 777, the message names the condition and an icon beside it shows there's a checklist to run; pressing CHKL brings up that checklist rather than leaving the crew to pick one.[cite:mit-16422]
+- **Illustrative.** **Record what you name.** Naming the fault is what makes it reportable, so it reaches maintenance before the next flight.[cite:airlineratings-knkt]
+- **Observed.** **Explain what the system did and why.** Stated for software as Amershi's eleventh guideline, "Make clear why the system did what it did", and by PAIR as an error in its own right when a system's actions aren't well explained.[cite:amershi-2019][cite:pair-guidebook]
 
 ## In the field
 
 **Illustrative · Aviation.** Lion Air 610. The crew had the stick shaker, disagreeing instruments and runaway trim, but no alert named the faulty sensor behind them.[cite:airlineratings-knkt][cite:leeham-jt610]
 
-**Observed · Aviation.** The 777's crew alerting pairs each message with a checklist indicator: the icon sits beside the message while its checklist is outstanding and clears once it is done, so the alert carries its response rather than just its name.[cite:mit-16422]
+**Illustrative · Aviation.** The 777's crew alerting pairs each message with a checklist indicator: the icon sits beside the message while its checklist is outstanding and clears once it is done, so the alert carries its response rather than just its name.[cite:mit-16422]
 
 ## Notes
 

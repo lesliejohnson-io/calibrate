@@ -14,7 +14,7 @@ autonomy: [0, 5]
 domains: [driving, software]
 
 status: reviewed
-updated: "2026-12-04"
+updated: "2026-12-09"
 
 steps:
   - title: "Action taken"
@@ -147,11 +147,11 @@ sources:
 
 ## Design considerations
 
-- **Record the actor, not just the change.** Who or what made it, from where, and with which software version.[cite:un-r157]
-- **Keep the record out of reach of anyone who can change the state.** A log that one party to a dispute controls isn't evidence of anything.
-- **Correct by adding, never by editing.** Entries are append-only; a mistake gets a new entry that says so.
-- **Make it readable by the operator, while they still remember.** A log only an investigator reads, years later, protects the institution rather than the operator.
-- **Keep it as long as a dispute could last.** Six months is a floor written for high-risk AI systems, not a guide to how long a claim takes.[cite:eu-ai-act-art19]
+- **Speculative.** **Record the actor, not just the change.** Who or what made it, and from where. **Observed.** UN R157 requires each entry to carry the software version.[cite:un-r157]
+- **Speculative.** **Keep the record out of reach of anyone who can change the state.** A log that one party to a dispute controls isn't evidence of anything.
+- **Speculative.** **Correct by adding, never by editing.** Entries are append-only; a mistake gets a new entry that says so.
+- **Speculative.** **Make it readable by the operator, while they still remember.** A log only an investigator reads, years later, protects the institution rather than the operator.
+- **Speculative.** **Keep it as long as a dispute could last.** **Observed.** Six months is a floor written for high-risk AI systems.[cite:eu-ai-act-art19] **Speculative.** It is not a guide to how long a claim takes.
 
 ## In the field
 

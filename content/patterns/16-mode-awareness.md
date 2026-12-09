@@ -121,13 +121,27 @@ openQuestions:
   - "How does this carry over to machines without a flight deck's display discipline — a forklift switching from autonomous to manual, a surgical robot changing control scheme? The research so far is all aviation."
 
 sources:
+  - id: ntsb-a-07-70
+    title: "Safety Recommendation A-07-70 through -86 (to U.S. Customs and Border Protection)"
+    author: "National Transportation Safety Board"
+    year: 2007
+    url: "https://www.ntsb.gov/safety/safety-recs/RecLetters/A07_70_86.pdf"
+    type: incident-report
+    note: "Observed. Letter dated 24 October 2007, from the NTSB's investigation of the 25 April 2006 Predator B accident near Nogales; read in full. The crash site within 100 yards of a house (p. 2). The two nearly identical consoles, and the condition lever that locks the camera iris on PPO-2 and closes the fuel valve once PPO-2 has control (pp. 2–3). The lockup checklist, the transfer without it, and the fuel shutoff commanded on transfer (p. 4). The blank heads-up display, the unprioritised warnings on the heads-down display, the single tone for all fault conditions, the restart that a quick diagnosis should have allowed, and the system's failure to diagnose a lockup (pp. 4–5). The lost-link profile ending in a crash along the route (pp. 5–6). Battery power, the shed satellite link and transponder, and the descent below the TFR (pp. 6–7). Nine lockups in three months, two that day, power cycling, no traced source, and no logged corrective action (p. 9). Recommendations A-07-71 and -72 (p. 13). The accident brief, CHI06MA121, is a separate document and has not been read."
+  - id: ntsb-mar-97-01
+    title: "Grounding of the Panamanian Passenger Ship Royal Majesty on Rose and Crown Shoal near Nantucket, Massachusetts, June 10, 1995"
+    author: "National Transportation Safety Board"
+    year: 1997
+    url: "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR9701.pdf"
+    type: incident-report
+    note: "Illustrative here. NTSB/MAR-97/01, adopted 2 April 1997; read in full. The grounding about 17 miles from where the watch officers thought the vessel was, with 1,509 aboard (abstract). The antenna cable separating about 52 minutes out, the switch to dead reckoning, and the autopilot not programmed to detect the mode change or the invalid status bits (finding 3, p. 45). The receiver in the chart room, the 1-second chime and the very small SOL and DR characters (pp. 37, 43); no external alarm connected (p. 14, footnote 24). The position-fix alarm unable to fire because GPS and autopilot shared gyro and speed inputs, and the single-point, “silent” failure mode (pp. 32, 38). The fathometer alarm at 0 meters, the in-port setting, and the 40 minutes' warning a 3-meter setting might have given (p. 31). On p. 42 the report recounts Air Inter 148, from the French investigation: a secondary account there."
   - id: bea-f-gged
     title: "Rapport de la commission d'enquête sur l'accident survenu le 20 janvier 1992 près du Mont Sainte-Odile (Bas-Rhin) à l'Airbus A 320 immatriculé F-GGED exploité par la compagnie Air Inter"
     author: "Commission d'enquête, Ministère de l'Équipement, des Transports et du Logement (published by the BEA)"
     year: 1993
     url: "https://bea.aero/uploads/tx_elydbrapports/F-GGED.pdf"
     type: incident-report
-    note: "Observed. In French. A descent at 3300 ft/mn instead of about 800 that neither pilot perceived (3.1, 32.5), most probably from a confusion between the vertical speed and flight path angle modes. One knob and one window served both, the value dwarfed the mode label, and 33 and 3.3 were near-identical on the display (22.335). Recommends showing the target on the PFD and an unambiguous FCU format (44.1), and better mode annunciation for every new-generation aircraft (44.2)."
+    note: "Cited: not yet read. In French. A descent at 3300 ft/mn instead of about 800 that neither pilot perceived (3.1, 32.5), most probably from a confusion between the vertical speed and flight path angle modes. One knob and one window served both, the value dwarfed the mode label, and 33 and 3.3 were near-identical on the display (22.335). Recommends showing the target on the PFD and an unambiguous FCU format (44.1), and better mode annunciation for every new-generation aircraft (44.2)."
   - id: ntsb-aar-14-01
     title: "Descent Below Visual Glidepath and Impact With Seawall, Asiana Airlines Flight 214, Boeing 777-200ER, HL7742, San Francisco, California, July 6, 2013"
     author: "National Transportation Safety Board"
@@ -143,13 +157,15 @@ sources:
 - **Cited.** **Never give two modes the same format.** Vertical speed was shown in two digits, hundreds of feet per minute, so 33 and 3.3 looked nearly alike. The investigators judged that confusion likely, and once made, practically impossible to spot from the display alone.[cite:bea-f-gged]
 - **Cited.** **Show the target where the operator checks the result.** The selected vertical speed or path angle appeared on the control panel but not on the primary flight display, which is where crews were taught to check what the airplane was doing. The commission recommended putting it there.[cite:bea-f-gged]
 - **Cited.** **Don't rely on a word in a status row.** Small text labels need to be read head-on and decoded, which gives them little power to alert an operator whose picture is already wrong.[cite:bea-f-gged] On Asiana Airlines Flight 214 at San Francisco, HOLD appeared boxed on both pilots' displays and none of the three pilots in the cockpit noted it.[cite:ntsb-aar-14-01]
-- **Escalate when a job comes back.** A mode change that leaves the operator responsible for something the machine was doing needs a stronger cue than one that doesn't.
+- **Speculative.** **Escalate when a job comes back.** A mode change that leaves the operator responsible for something the machine was doing needs a stronger cue than one that doesn't.
 
 ## In the field
 
-**Observed · Aviation.** [Air Inter Flight 148 at Mont Sainte-Odile](#tale): a descent four times steeper than planned, probably set by a value meant for the other mode, on a panel where the two looked the same.[cite:bea-f-gged]
+**Cited · Aviation.** [Air Inter Flight 148 at Mont Sainte-Odile](#tale): a descent four times steeper than planned, probably set by a value meant for the other mode, on a panel where the two looked the same.[cite:bea-f-gged] **Illustrative.** The NTSB, recounting the French investigation in a later report, describes the confusion between the vertical speed and flight path angle display modes, and the entry of a 3,300 foot per minute descent in place of an intended 3.3 degrees.[cite:ntsb-mar-97-01]
 
 **Observed · Aviation.** On Asiana 214, moving the thrust levers to idle left the autothrottle in HOLD, where it no longer controls airspeed. The flight mode annunciator showed the change in green, boxed for ten seconds, and none of the three pilots noted it.[cite:ntsb-aar-14-01]
+
+**Observed · Aviation.** **CBP Predator B, Nogales, 2006.** The levers on the two control consoles were identical in appearance and different in function depending on which console held control of the aircraft. The lever that locked the camera iris on the second console became the fuel shutoff the moment control transferred to it.[cite:ntsb-a-07-70]
 
 ## Notes
 
