@@ -46,6 +46,7 @@ export function CautionaryTale({
   numbers,
   draft,
   evidence,
+  claimsLabelled,
 }: {
   tale: Tale;
   /** The story, escaped and with `[cite:]` resolved, one entry per paragraph. */
@@ -55,8 +56,16 @@ export function CautionaryTale({
   /** Each source's position in the Sources list, which is its footnote. */
   numbers: Record<string, number | undefined>;
   draft?: boolean;
-  /** The tale's evidence label, from the pattern's `evidence.tale`. */
+  /**
+   * The section's one label: the lowest grade among the story's claims when
+   * it labels them, otherwise the pattern's `evidence.tale`.
+   */
   evidence?: Evidence;
+  /**
+   * The story labels its claims one by one. Those labels are hidden so the
+   * story reads as prose, and a disclosure under it shows them in place.
+   */
+  claimsLabelled?: boolean;
 }) {
   const cited = taleSourceIds(tale)
     .map((id) => ({ id, n: numbers[id] }))
@@ -94,6 +103,14 @@ export function CautionaryTale({
           </p>
         );
       })}
+
+      {claimsLabelled && (
+        <details className="tale-claims">
+          <summary className="mono-label">
+            Labelled by its weakest claim · Show the grade of each claim
+          </summary>
+        </details>
+      )}
 
       {tale.timeline && tale.timeline.length > 0 && (
         <figure className="tale-record">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pad, type RelationEntry } from "@/lib/patterns";
-import { StatusBadge } from "./StatusBadge";
+import { DraftStatus } from "./StatusBadge";
 
 /**
  * Related patterns as one flat grid of compact cards (redesign-handoff.md
@@ -26,7 +26,7 @@ export function RelatedPatterns({ relations }: { relations: RelationEntry[] }) {
                   <span className="mono-label relation-label">
                     {label} · {pad(pattern.number)}
                   </span>
-                  <StatusBadge status={pattern.status} />
+                  <DraftStatus status={pattern.status} />
                 </span>
                 <span className="relation-name">{pattern.name}</span>
                 <span className="relation-note">{note}</span>

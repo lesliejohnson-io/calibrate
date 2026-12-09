@@ -5,7 +5,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { PatternAside } from "@/components/PatternAside";
 import { type TocItem } from "@/components/PatternToc";
 import { TocDisclosure } from "@/components/TocDisclosure";
-import { StatusMark } from "@/components/StatusBadge";
+import { DraftStatus } from "@/components/StatusBadge";
 import {
   EVIDENCE,
   EVIDENCE_DEFINITIONS,
@@ -205,17 +205,18 @@ export default function AboutPage() {
             {PUBLISHED_STATUSES.map((status) => (
               <div key={status} className="def">
                 <dt className="status-def">
-                  {/* A fixed slot, so "draft", which has no check, lines up
-                      with the words that do. */}
-                  <span className="status-def-mark">
-                    <StatusMark status={status} />
-                  </span>
                   <span className="status">{status}</span>
                 </dt>
                 <dd>{STATUS_DEFINITIONS[status]}</dd>
               </div>
             ))}
           </dl>
+          <p className="prose">
+            Only the exception is marked. A draft pattern carries a <DraftStatus status="draft" />{" "}
+            tag on its card, in Related patterns and in its page header. Reviewed and stable
+            patterns carry no marker at all, because nearly every pattern is reviewed and a mark on
+            all of them would tell you nothing.
+          </p>
           <p className="section-caption">
             Sourcing is tracked separately, by the evidence labels above. A reviewed pattern can
             still carry a Cited claim.

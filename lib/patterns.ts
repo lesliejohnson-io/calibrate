@@ -5,7 +5,7 @@ import { getIllustration } from "./illustrations";
 import { marked } from "marked";
 import { formatIssues, frontmatterSchema, type Frontmatter } from "./schema";
 import { applyCitations, sourceAnchor, sourceGroups, sourceNumbers } from "./citations";
-import { taleSourceIds } from "./schema";
+import { EVIDENCE, taleSourceIds, type Evidence } from "./schema";
 import { checkSources } from "./sources";
 
 export { sourceAnchor, sourceGroups };
@@ -118,6 +118,18 @@ export type Pattern = Frontmatter & {
    */
   taleParagraphs: string[];
   /**
+   * The lowest grade among the story's inline claim labels, or undefined when
+   * it labels none. When set, it is the section's one label, and the
+   * per-claim labels are shown only on request.
+   */
+  taleClaimGrade?: Evidence;
+  /**
+   * Every design consideration carries a sourced claim. The section then
+   * says so once and shows no pills; otherwise it says that unmarked items
+   * are the library's own reasoning, and marks the sourced ones.
+   */
+  considerationsAllSourced: boolean;
+  /**
    * Whether the story places its own footnotes with `[cite:]`. When it does,
    * the tale shows no footnote group after the story -- every source is
    * already cited where its claim is -- and every inline-cited source must
@@ -206,7 +218,8 @@ function splitBody(markdown: string): Body {
 
   const body: Body = {};
   for (const [key, texts] of Object.entries(parts) as [keyof Body, string[]][]) {
-    body[key] = evidencePills(marked.parse(texts.join("\n\n"), { async: false }) as string);
+    const html = evidencePills(marked.parse(texts.join("\n\n"), { async: false }) as string);
+    body[key] = key === "considerations" ? markExceptionsOnly(html) : html;
   }
   return body;
 }
@@ -220,10 +233,60 @@ function splitBody(markdown: string): Body {
  */
 const EVIDENCE_LEAD = /<strong>(Observed|Cited|Illustrative|Speculative)(?:\s*·\s*([^<]*?))?\.?<\/strong>/g;
 
+/**
+ * One evidence pill. The word alone is a label only while the stylesheet
+ * draws its box: copied, read aloud, or seen without CSS, "Cited He was
+ * taking a call" reads as one sentence. So the pill carries its own
+ * boundary in text, hidden from sight: "Evidence: Cited." Sighted readers
+ * see the box; everyone else gets the punctuation.
+ */
+function pill(level: string, extra = ""): string {
+  const cls = `tag tag-evidence tag-${level.toLowerCase()}${extra ? ` ${extra}` : ""}`;
+  return `<span class="${cls}"><span class="sr-only">Evidence: </span>${level}<span class="sr-only">.</span></span>`;
+}
+
 function evidencePills(html: string): string {
-  return html.replace(EVIDENCE_LEAD, (_match, level: string, domain?: string) => {
-    const pill = `<span class="tag tag-evidence tag-${level.toLowerCase()}">${level}</span>`;
-    return domain ? `${pill} <strong>${domain}.</strong>` : pill;
+  return html.replace(EVIDENCE_LEAD, (_match, level: string, domain?: string) =>
+    domain ? `${pill(level)} <strong>${domain}.</strong>` : pill(level),
+  );
+}
+
+const SPECULATIVE_PILL =
+  /<span class="tag tag-evidence tag-speculative"><span class="sr-only">Evidence: <\/span>Speculative<span class="sr-only">\.<\/span><\/span>\s*/g;
+
+/**
+ * Design considerations are mostly the library's own reasoning, so the
+ * section says that once at its head and marks only the exceptions. Within
+ * each item, a Speculative pill is dropped until a sourced pill has appeared;
+ * after one, a Speculative pill stays, because it is what tells the reader
+ * the sourced claim has ended and the reasoning has resumed. The labels stay
+ * in the markdown, so the build's checks still see every one.
+ */
+const ANY_PILL =
+  /<span class="tag tag-evidence[^"]*"><span class="sr-only">Evidence: <\/span>\w+<span class="sr-only">\.<\/span><\/span>\s*/g;
+
+/**
+ * Whether every design consideration on the page carries a sourced claim
+ * (Observed, Cited or Illustrative). When it does, the section's default
+ * statement, "unless marked, the library's own reasoning", would be false,
+ * so the page says instead that each one carries a source, and drops the
+ * pills: marking every item marks nothing. Computed from the page, so it
+ * follows the sourcing as it changes.
+ */
+function allConsiderationsSourced(html: string): boolean {
+  const items = html.match(/<li>[\s\S]*?<\/li>/g) ?? [];
+  return (
+    items.length > 0 &&
+    items.every((li) => /tag-evidence tag-(?:observed|cited|illustrative)/.test(li))
+  );
+}
+
+function markExceptionsOnly(html: string): string {
+  return html.replace(/<li>([\s\S]*?)<\/li>/g, (_li, inner: string) => {
+    const firstSourced = inner.search(/tag-evidence tag-(?:observed|cited|illustrative)/);
+    const head = firstSourced === -1 ? inner : inner.slice(0, firstSourced);
+    const tail = firstSourced === -1 ? "" : inner.slice(firstSourced);
+    return `<li>${head.replace(SPECULATIVE_PILL, "")}${tail}</li>`;
   });
 }
 
@@ -235,12 +298,21 @@ function evidencePills(html: string): string {
  */
 const STORY_EVIDENCE_LEAD = /\*\*(Observed|Cited|Illustrative|Speculative)\.\*\*/g;
 
-function storyEvidenceLeads(text: string): string {
-  return text.replace(
-    STORY_EVIDENCE_LEAD,
-    (_match, level: string) =>
-      `<span class="tag tag-evidence tag-${level.toLowerCase()}">${level}</span>`,
+function storyEvidenceLeads(text: string, extra = ""): string {
+  return text.replace(STORY_EVIDENCE_LEAD, (_match, level: string) => pill(level, extra));
+}
+
+/**
+ * The weakest grade among a story's inline labels, which is the one label the
+ * section shows: the least-supported claim governs what the reader is told to
+ * trust. `undefined` when the story labels no claims.
+ */
+function lowestStoryGrade(story: string): Evidence | undefined {
+  const levels = [...story.matchAll(STORY_EVIDENCE_LEAD)].map(
+    (m) => m[1].toLowerCase() as Evidence,
   );
+  if (levels.length === 0) return undefined;
+  return levels.reduce((low, l) => (EVIDENCE.indexOf(l) > EVIDENCE.indexOf(low) ? l : low));
 }
 
 /** Which mark a pattern shows. Defaults to the slug (handoff §4). */
@@ -274,9 +346,16 @@ function readPattern(file: string): Pattern {
     {
       antiPattern: escapeHtml(parsed.data.without.caption),
       antiPatternNote: storyEvidenceLeads(escapeHtml(parsed.data.antiPatternNote ?? "")),
-      taleStory: storyEvidenceLeads(escapeHtml(parsed.data.cautionaryTale?.story ?? "")),
+      // Per-claim labels in a story are rendered but hidden until the reader
+      // asks for them (`is-claim`), so the story reads as continuous prose.
+      taleStory: storyEvidenceLeads(escapeHtml(parsed.data.cautionaryTale?.story ?? ""), "is-claim"),
     },
   );
+
+  const considerationsAllSourced = allConsiderationsSourced(body.considerations ?? "");
+  if (considerationsAllSourced) {
+    body.considerations = body.considerations!.replace(ANY_PILL, "");
+  }
 
   // The tale's source is validated the same way a [cite:] is: naming a source
   // that is not on the page fails the build rather than rendering a tale whose
@@ -328,6 +407,8 @@ function readPattern(file: string): Pattern {
     antiPatternNoteHtml: extras.antiPatternNote,
     taleParagraphs: tale ? taleParagraphs(extras.taleStory) : [],
     taleCitesInline,
+    taleClaimGrade: lowestStoryGrade(tale?.story ?? ""),
+    considerationsAllSourced,
   };
 }
 

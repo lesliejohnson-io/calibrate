@@ -9,5 +9,11 @@ import { humanize } from "@/lib/format";
  */
 export function EvidenceTag({ level }: { level?: Evidence }) {
   if (!level) return null;
-  return <span className={`tag tag-evidence tag-${level}`}>{humanize(level)}</span>;
+  return (
+    <span className={`tag tag-evidence tag-${level}`}>
+      <span className="sr-only">Evidence: </span>
+      {humanize(level)}
+      <span className="sr-only">.</span>
+    </span>
+  );
 }
