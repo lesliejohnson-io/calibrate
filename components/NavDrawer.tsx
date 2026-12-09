@@ -10,9 +10,7 @@ import { SOCIAL_LINKS, SocialIcon } from "./SocialLinks";
  * The small-screen menu: a hamburger in the header and a drawer behind it.
  *
  * Below the breakpoint the header has room for the mark and one control, so
- * the links move in here. The drawer is navigation only:
- * the domain filter stays in the index's controls band at every width, where
- * it sits beside the thing it narrows.
+ * the links move in here. The drawer is navigation only.
  *
  * The drawer stays in the DOM when it is shut, because a transform cannot
  * animate from a thing that is not there. `inert` is what makes that safe: a

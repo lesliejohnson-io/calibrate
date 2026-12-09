@@ -2,18 +2,14 @@
 
 import { useCallback, useMemo, useRef } from "react";
 import {
-  availableDomains,
   DEFAULT_STATE,
-  domainCounts,
   filterCards,
   groupCards,
   isFiltered,
-  type Domain,
   type PatternCardData,
 } from "@/lib/browse";
 import { MOMENTS, MOMENT_SECTIONS, type Moment } from "@/lib/schema";
 import { useBrowse } from "./BrowseProvider";
-import { DomainFilter } from "./DomainFilter";
 import { MomentRail, type RailNode } from "./MomentRail";
 import { PatternCard } from "./PatternCard";
 
@@ -26,9 +22,9 @@ import { PatternCard } from "./PatternCard";
  * library is in the HTML without JavaScript.
  *
  * The grouping is fixed: the five moments, in the order the loop runs. The
- * controls are the search field with its label above it, then a row of
- * domain chips under it. Search matches names, intents and aliases only;
- * the label says so plainly until symptom phrases exist to match against.
+ * only control is the search field, hidden on the home page for now. There
+ * is no domain filter: domains say where a pattern's evidence came from, not
+ * where it applies. Search matches names, intents and aliases only.
  */
 export function PatternBrowser({
   cards,
@@ -54,13 +50,6 @@ export function PatternBrowser({
   );
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const domains = useMemo(() => availableDomains(cards), [cards]);
-  // Counted over the library the reader can actually reach, so revealing
-  // seeds changes the numbers in the popover along with the results.
-  const counts = useMemo(
-    () => domainCounts(state.showSeeds ? cards : cards.filter((c) => c.status !== "seed")),
-    [cards, state.showSeeds],
-  );
   const visible = useMemo(() => filterCards(cards, state), [cards, state]);
   const groups = useMemo(() => groupCards(visible), [visible]);
 
@@ -76,92 +65,93 @@ export function PatternBrowser({
     [visible],
   );
 
-  const railHref = useCallback((moment: Moment) => `#${MOMENT_SECTIONS[moment].id}`, []);
-
-  const toggleDomain = (domain: Domain) => {
-    const has = state.domains.includes(domain);
-    update({
-      ...state,
-      domains: has ? state.domains.filter((d) => d !== domain) : [...state.domains, domain],
-    });
-  };
+  const railHref = useCallback(
+    (moment: Moment) => `#${MOMENT_SECTIONS[moment].id}`,
+    [],
+  );
 
   const clearQuery = () => {
     update({ ...state, query: "" });
     searchRef.current?.focus();
   };
 
-  const clearDomains = () => update({ ...state, domains: [] });
-
   return (
     <div className="index-layout">
       <div className="index-main">
         {children}
 
-        <div className="controls">
-          {showSearch && (
-            <>
-              <label className="search-label" htmlFor="pattern-search">
-                Search patterns
-              </label>
-              <div className="controls-row">
-                <div className="search">
-                  <svg className="search-icon" viewBox="0 0 16 16" aria-hidden="true">
-                    <circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M10.5 10.5 14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
-                  <input
-                    id="pattern-search"
-                    ref={searchRef}
-                    type="search"
-                    value={state.query}
-                    onChange={(e) => update({ ...state, query: e.target.value })}
-                    /* Escape empties the box, the way it does in a find bar. The
+        {showSearch && (
+          <div className="controls">
+            <label className="search-label" htmlFor="pattern-search">
+              Search patterns
+            </label>
+            <div className="controls-row">
+              <div className="search">
+                <svg
+                  className="search-icon"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="7"
+                    cy="7"
+                    r="4.75"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M10.5 10.5 14 14"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <input
+                  id="pattern-search"
+                  ref={searchRef}
+                  type="search"
+                  value={state.query}
+                  onChange={(e) => update({ ...state, query: e.target.value })}
+                  /* Escape empties the box, the way it does in a find bar. The
                        native search-input clear is hidden in CSS, so there is one
                        cross rather than two. */
-                    onKeyDown={(e) => {
-                      if (e.key !== "Escape" || !state.query) return;
-                      e.preventDefault();
-                      clearQuery();
-                    }}
-                  />
-                  {state.query && (
-                    <button
-                      type="button"
-                      className="search-clear"
-                      aria-label="Clear search"
-                      onClick={clearQuery}
-                    >
-                      <svg viewBox="0 0 12 12" aria-hidden="true">
-                        <path
-                          d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </button>
-                  )}
-                </div>
+                  onKeyDown={(e) => {
+                    if (e.key !== "Escape" || !state.query) return;
+                    e.preventDefault();
+                    clearQuery();
+                  }}
+                />
+                {state.query && (
+                  <button
+                    type="button"
+                    className="search-clear"
+                    aria-label="Clear search"
+                    onClick={clearQuery}
+                  >
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                      <path
+                        d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </button>
+                )}
               </div>
-            </>
-          )}
-
-          {/* Seeds have no control of their own: ?status=all still reveals
-              them, which is all the About page promises. */}
-          <DomainFilter
-            domains={domains}
-            counts={counts}
-            selected={state.domains}
-            onToggle={toggleDomain}
-            onClear={clearDomains}
-          />
-        </div>
+            </div>
+          </div>
+        )}
+        {/* Seeds have no control of their own: ?status=all still reveals
+            them, which is all the About page promises. */}
 
         <header className="sections-head">
           <h2 className="sections-title">Where trust breaks</h2>
-          <p className="sections-sub">Grouped by the question each pattern answers.</p>
+          <p className="sections-sub">
+            Grouped by the question each pattern answers.
+          </p>
           {/* The key to the thumbnails' two shapes. The shapes are 25% smaller
               than first drawn, each kept on its own centre, and the words
               moved in by the same amount so the gap to them is unchanged.
@@ -184,7 +174,13 @@ export function PatternBrowser({
               <text x="25.75" y="16" fontSize="13" fill="currentColor">
                 Human
               </text>
-              <rect x="102.25" y="5.25" width="13.5" height="13.5" fill="currentColor" />
+              <rect
+                x="102.25"
+                y="5.25"
+                width="13.5"
+                height="13.5"
+                fill="currentColor"
+              />
               <text x="123.75" y="16" fontSize="13" fill="currentColor">
                 Machine
               </text>
