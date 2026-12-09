@@ -71,6 +71,11 @@ cautionaryTale:
     between 1985 and 1987.
   sourceId: therac-25
 
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
+
 therefore: >-
   Make irreversible actions deliberately harder than routine ones, say exactly
   what will happen, and keep that friction rare enough to still mean

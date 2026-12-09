@@ -419,11 +419,17 @@ function checkAgainstManifest(): void {
           sources.filter((s) => s.id).map((s) => [s.id as string, s.note ?? ""]),
         ),
         texts: [content, data.cautionaryTale?.story ?? "", data.antiPatternNote ?? ""],
+        tale: data.cautionaryTale
+          ? {
+              sourceIds: ([] as string[]).concat(data.cautionaryTale.sourceId ?? []),
+              date: String(data.cautionaryTale.date ?? ""),
+            }
+          : undefined,
       };
     });
   const { problems, warnings } = checkSources(pages);
   if (problems.length > 0) {
-    throw new Error(`Sources missing from the manifest:\n  ${problems.join("\n  ")}`);
+    throw new Error(`Pages that disagree with the manifest:\n  ${problems.join("\n  ")}`);
   }
   if (warnings.length > 0 && !sourcesWarned) {
     sourcesWarned = true;

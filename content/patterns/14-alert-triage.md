@@ -63,10 +63,15 @@ cautionaryTale:
     control room, each one looking as urgent as the next.[cite:tmi-commission]
     The printer recording them fell more than two and a half hours
     behind.[cite:nrc-printer] Amid the flood, the operators misread what was
-    happening and cut back the emergency cooling the reactor needed, and about
-    half the core melted.[cite:nrc-tmi-backgrounder] It was the worst accident
-    in the history of US commercial nuclear power.[cite:nrc-tmi-backgrounder]
-  sourceId: [tmi-commission, nrc-printer, nrc-tmi-backgrounder]
+    happening and cut back the emergency cooling the reactor needed.[cite:tmi-commission]
+    It was the worst accident in the history of US commercial nuclear
+    power.[cite:tmi-commission]
+  sourceId: [tmi-commission, nrc-printer]
+
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
 
 therefore: >-
   Rank every alert by how soon someone must act, show the rank in color,
@@ -105,24 +110,18 @@ sources:
     type: incident-report
     note: "Observed. NTSB/MAR-97/01, adopted 2 April 1997; read in full. The grounding about 17 miles from where the watch officers thought the vessel was, with 1,509 aboard (abstract). The antenna cable separating about 52 minutes out, the switch to dead reckoning, and the autopilot not programmed to detect the mode change or the invalid status bits (finding 3, p. 45). The receiver in the chart room, the 1-second chime and the very small SOL and DR characters (pp. 37, 43); no external alarm connected (p. 14, footnote 24). The position-fix alarm unable to fire because GPS and autopilot shared gyro and speed inputs, and the single-point, “silent” failure mode (pp. 32, 38). The fathometer alarm at 0 meters, the in-port setting, and the 40 minutes' warning a 3-meter setting might have given (p. 31). On p. 42 the report recounts Air Inter 148, from the French investigation: a secondary account there."
   - id: tmi-commission
-    title: "Report of the President's Commission on the Accident at Three Mile Island"
+    title: "Report of the President's Commission on the Accident at Three Mile Island: The Need for Change: The Legacy of TMI"
     author: "President's Commission on the Accident at Three Mile Island (Kemeny Commission)"
     year: 1979
-    url: "https://www.tmia.com/sites/tmia.com/files/media/Presidents-Commission.pdf"
+    url: "https://www.nrc.gov/docs/ml1930/ML19308A726.pdf"
     type: incident-report
-    note: "Observed. The Commission's own report, which describes the first alarm followed by a cascade of alarms that numbered 100 within minutes, and quotes operator Craig Faust telling the Commission he would have liked to have thrown away the alarm panel because it was not giving useful information. It also describes a control room where alarms sound or flash many times each hour as a matter of routine. Scanned copy hosted by TMI Alert; the printer delay is not in this report and stays on the Metropolitan Edison testimony. The linked copy is partial: 86 pages holding the Preface, the Account of the Accident and the Glossary, without the Overview."
+    note: "Cited: not yet read against this page. Dated 30 October 1979; the Commission was the investigating body. The opening story's alarm cascade, cut-back emergency cooling and worst-accident line, and the In the field entry's hundred alarms and the operator's wish to throw the alarm panel away, rest on it. The printer delay is not in this report and stays on the Metropolitan Edison testimony. The alarm and control-room findings are treated at length in the Commission's separate Technical Assessment Task Force report on Control Room Design and Performance, which this page does not cite."
   - id: nrc-printer
     title: "Metropolitan Edison testimony on the Three Mile Island alarm printer delay"
     author: "William P. Hamilton and Robert W. Keaten, for Metropolitan Edison"
     url: "https://www.nrc.gov/docs/ML1933/ML19337A432.pdf"
     type: incident-report
     note: "The licensee's testimony in the TMI-1 restart proceeding, dated 9/15/80 and hosted on the NRC's document system. It is not NRC testimony. The figure is in ECNP Contention No. 1(a), an intervenor's contention the testimony quotes in order to answer it: “the alarm printer on the similar computer at Unit 2 had a delay time of over two and one-half hours at one point, and ran more than an hour behind events for over seven hours.” The response doesn't dispute the figure, and concedes that “the printed record will always be lagging”."
-  - id: nrc-tmi-backgrounder
-    title: "Backgrounder on the Three Mile Island Accident"
-    author: "U.S. Nuclear Regulatory Commission"
-    url: "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html"
-    type: incident-report
-    note: "The source for the opening story's cut-back emergency cooling, the half-melted core and the worst-accident line. The NRC states that \"about one-half of the core melted during the early stages of the accident.\" Not read directly this pass: nrc.gov returns 403 to an automated fetch. The core-melt wording is supported by archived copies of this page in search results; the emergency-cooling and worst-accident claims were attached without a reading of the page."
   - id: easa-cs25-1322
     title: "CS-25 Book 1, 25.1322 — Flight crew alerting"
     author: "European Union Aviation Safety Agency"
@@ -166,7 +165,7 @@ openQuestions:
 
 ## In the field
 
-**Observed · Industrial.** [Three Mile Island](#tale): a hundred alarms within minutes of the first, none of them ranked, and an operator who would have thrown the panel away.[cite:tmi-commission]
+**Cited · Industrial.** [Three Mile Island](#tale): a hundred alarms within minutes of the first, none of them ranked, and an operator who would have thrown the panel away.[cite:tmi-commission]
 
 **Observed · Maritime.** **Royal Majesty, 1995.** The depth alarm was found set to zero metres, the setting used in port so it would not sound continuously. Nobody restored it at sea. At its usual three metres it would have sounded as the ship crossed shoal water, perhaps as long as forty minutes before the grounding.[cite:ntsb-mar-97-01] **Speculative.** A suppression that outlives the condition it was made for is a disabled alarm.
 

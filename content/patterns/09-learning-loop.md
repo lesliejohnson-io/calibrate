@@ -53,22 +53,45 @@ cautionaryTale:
   date: "March 6, 1987"
   place: "Zeebrugge, Belgium"
   story: >-
-    Just after 6 p.m., the roll-on/roll-off ferry left the inner harbor at
-    Zeebrugge with her bow doors open. The crewman responsible for closing
-    them was asleep in his cabin, and from the wheelhouse the captain couldn't
-    see the doors and had no indicator to tell him. Water flooded the car deck
-    and the ship capsized within minutes, less than a mile outside the
-    harbor. 193 people died. The company had been told. Its ferries had sailed
-    with doors open before, and in 1985 a captain asked for indicator lights
-    on the bridge. The request was dismissed. After the disaster, indicator
-    lights on the bridge became a legal requirement.
+    On 6 March 1987 the ferry Herald of Free Enterprise left Zeebrugge with
+    her bow doors open and capsized four minutes past the outer mole. At
+    least 188 people died.
+
+    The doors were open because the assistant bosun was asleep in his cabin
+    and nobody checked. It was not the first time. The court found that
+    before this sailing there had been no fewer than five occasions when one
+    of the company's ships had put to sea with bow or stern doors open. Some
+    were known to management, who had not drawn them to the attention of the
+    other masters. The master of the Herald told the court that had he been
+    told, he would have required a report that the doors were closed.
+
+    The fix had already been asked for. In June 1985 a master of the Pride of
+    Free Enterprise wrote to the company's Chief Marine Superintendent
+    proposing indicator lights on the bridge, since there was no indication
+    there of whether the most important watertight doors were closed. The
+    Chief Marine Superintendent circulated the memo among managers for
+    comment. The court set out the four replies verbatim (paragraph 18.5):
+    “Do they need an indicator to tell them whether the deck storekeeper is
+    awake and sober? My goodness!!” “Nice but don’t we already pay
+    someone!” “Assume the guy who shuts the doors tells the bridge if there
+    is a problem.” “Nice!”
+
+    Two more masters asked again in 1986. The answer that October was that
+    the project was unnecessary, that if the doors were left open the person
+    responsible should be disciplined, and that bridge indication was a no
+    go.
+
+    Indicator lights were fitted to the rest of the fleet within days of the
+    capsize. The court found that if the 1985 suggestion had been taken
+    seriously, the lights might have been fitted in early 1986, and this
+    disaster might well have been prevented.
   sourceId: sheen-report
 
 # Evidence labels for the opening story, the anti-pattern and the demo,
 # which have no lead-in of their own to carry one.
 evidence:
-  tale: cited
-  antiPattern: cited
+  tale: observed
+  antiPattern: speculative
   demo: cited
 
 therefore: >-
@@ -78,11 +101,7 @@ therefore: >-
 
 without:
   steps: ["Crew learns something", "It goes in a log", "Next crew starts blind"]
-  caption: >-
-    Masters across the fleet knew ships had sailed with their doors open, and
-    one put it in writing with a fix attached. The memo reached management and
-    stopped there. Nobody who could change the ships acted on it, and nobody
-    who reported it heard back.
+  caption: "The problem is known, named, and raised by the people closest to it. It is answered, and the answer is no. The cost of acting is weighed against the cost of nothing happening, and nothing happening wins, because it appears in no budget. The next report meets the same answer, and the people making it learn what reporting is worth."
 
 with:
   steps: ["Crew reports", "It reaches the engineers", "The machine or procedure changes"]
@@ -105,12 +124,12 @@ sources:
     type: incident-report
     note: "Observed. Letter dated 24 October 2007, from the NTSB's investigation of the 25 April 2006 Predator B accident near Nogales; read in full. The crash site within 100 yards of a house (p. 2). The two nearly identical consoles, and the condition lever that locks the camera iris on PPO-2 and closes the fuel valve once PPO-2 has control (pp. 2–3). The lockup checklist, the transfer without it, and the fuel shutoff commanded on transfer (p. 4). The blank heads-up display, the unprioritised warnings on the heads-down display, the single tone for all fault conditions, the restart that a quick diagnosis should have allowed, and the system's failure to diagnose a lockup (pp. 4–5). The lost-link profile ending in a crash along the route (pp. 5–6). Battery power, the shed satellite link and transponder, and the descent below the TFR (pp. 6–7). Nine lockups in three months, two that day, power cycling, no traced source, and no logged corrective action (p. 9). Recommendations A-07-71 and -72 (p. 13). The accident brief, CHI06MA121, is a separate document and has not been read."
   - id: sheen-report
-    title: "mv Herald of Free Enterprise: Report of Court No. 8074, Formal Investigation (the Sheen Report)"
-    author: "Department of Transport"
+    title: "mv Herald of Free Enterprise: Report of Court No. 8074, Formal Investigation"
+    author: "Department of Transport; the Hon. Mr Justice Sheen, Wreck Commissioner"
     year: 1987
     url: "https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf"
     type: incident-report
-    note: "Observed, and the source for the opening story and the anti-pattern. Not yet read against this page: both are drafted from the rewrite brief. The reason this incident opens the pattern is that the loop failed at its middle rather than at its intake - the report was filed, in writing, with the fix named in it."
+    note: "Observed. Dated 24 July 1987, with an addendum of September 1987 (to 19.6). The formal investigation, the investigating body. Read in part: 1.1, sections 10 to 21 and the Questions and Answers. 1.1: left Zeebrugge, passed the outer mole at 18.24, capsized about four minutes later. Questions and Answers, Q1 and Q2(b): put to sea with the bow doors open; at least 188 lives lost. 10: the assistant bosun asleep in his cabin. 12.3: the master did not ask whether the ship was secure and received no report. 12.4: no fewer than five earlier occasions with bow or stern doors open, some known to management and not passed to other masters; the master would have required a report. 16.1: Mr Develin Chief Marine Superintendent until he became a director in 1986. 18.4: the June 1985 memorandum from the Pride of Free Enterprise proposing indicator lights, there being no indication on the bridge. 18.5: the memorandum circulated for comment, the four replies, and the finding that lights might have been fitted in early 1986 and the disaster might well have been prevented. 18.6 and 18.7: the 1986 requests and the 21 October 1986 reply. 18.8: lights fitted to the remaining ships within days of the disaster. The four replies are quoted verbatim from 18.5, reused under the Open Government Licence with attribution; the managers who wrote them are not named. 18.4 names the memo's writer only as Captain Blowers of the Pride; the report describes him as Senior Master of the Pride elsewhere (17.3, 19.4), both for memos of 1982. The gov.uk copy linked here is byte-identical to the MAIB-hosted copy that was read."
   - id: bea-af447
     title: "BEA Final Report — Air France Flight AF447, Rio de Janeiro to Paris"
     year: 2012
@@ -142,6 +161,7 @@ openQuestions:
 - **Speculative.** **Route to someone who can change it.** A report that only reaches a file is a record, not a loop.
 - **Speculative.** **Count repeats, not just reports.** Group similar reports so a pattern shows up as one.
 - **Cited.** **Close the loop visibly.** Show reporters what changed, or why nothing did. People stop reporting when reports vanish.[cite:asrs-briefing]
+- **Speculative.** **A closed loop counts the refusals.** A report that reaches the right desk and is declined has been handled, not heard. **Observed.** On the Herald the request for bridge indicators was raised by three masters across sixteen months; it was circulated for comment and dismissed in 1985, and refused in October 1986.[cite:sheen-report] **Speculative.** Track declines alongside reports: a channel that answers no every time teaches what a channel that never answers teaches.
 - **Speculative.** **Treat workarounds as reports.** A workaround means the design failed quietly.
 
 ## In the field

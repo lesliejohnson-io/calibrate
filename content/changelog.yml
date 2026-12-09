@@ -36,6 +36,147 @@ classes:
 
 entries:
   - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - learning-loop
+    summary: >
+      Learning Loop's anti-pattern, Reported and Forgotten, is rewritten: the
+      problem is raised by the people closest to it and answered no, because
+      the cost of nothing happening appears in no budget. A new
+      consideration, "A closed loop counts the refusals", asks that declines
+      be tracked alongside reports.
+    consequence: >
+      A reporting channel that answered every report, but answered no every
+      time, could pass review under the earlier anti-pattern and
+      considerations. It now fails.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - learning-loop
+    summary: >
+      Checked against the Sheen Report, mv Herald of Free Enterprise: Report
+      of Court No. 8074, Formal Investigation (24 July 1987), read in part:
+      1.1, sections 10 to 21 and the Questions and Answers. Now Observed: the
+      opening story, and the facts under the new consideration on the 1985
+      and 1986 requests for bridge indicators (18.4 to 18.7). The death toll
+      is corrected from 193 to the court's finding of at least 188 (Questions
+      and Answers, Q2(b)).
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - alert-triage
+    summary: >
+      Alert Triage's opening story no longer cites the NRC's Backgrounder on
+      the Three Mile Island Accident, which is unread and not original. Its
+      claims now rest on the Kemeny Commission's report, The Need for Change:
+      The Legacy of TMI (30 October 1979), which is original and not yet
+      read, so the story is labelled Cited, as is the Three Mile Island entry
+      under In the field. The clause that about half the core melted is
+      removed: it rested only on the backgrounder.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - operator-to-operator-handover
+    summary: >
+      Operator-to-Operator Handover's anti-pattern, Lost at Shift Change, is
+      rewritten: the facts needed to prevent the accident are all written
+      down, in separate records, with nothing linking them and no index that
+      answers the operator's question. A new consideration, "Index the record
+      the way the question gets asked", asks that the record be filed by the
+      question an operator asks, such as what is isolated right now.
+    consequence: >
+      A handover design whose records were complete but filed by trade,
+      location or room, with no index answering what is isolated now, could
+      pass review under the earlier anti-pattern. It now fails.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - operator-to-operator-handover
+    summary: >
+      Checked against The Public Inquiry into the Piper Alpha Disaster (Lord
+      Cullen, Cm 1310, November 1990), read in part: Volume One, chapters 1
+      and 11. Now Observed: the opening story; the Piper Alpha entry under In
+      the field, on the valve removal and the uncross-referenced permits
+      (1.5, 11.4), which no longer rests on JESIP; and the facts under the
+      new consideration on how the permits were filed (11.4). The death toll
+      is now Cullen's 165 for the personnel on Piper, in place of 167 from
+      secondary sources. The JESIP, BTW and FSA summaries are no longer
+      cited.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - mode-awareness
+    summary: >
+      Mode Awareness's anti-pattern, Silent Mode Switch, is rewritten: one
+      control and one window serve two modes, a value valid in both carries
+      no sign of its mode, and the check the design asks for cannot be made
+      on the display it names. A new consideration, "Keep one gesture from
+      meaning two magnitudes", asks that a control serving more than one mode
+      not produce different magnitudes for the same movement.
+    consequence: >
+      A design whose shared control changes magnitude between modes, or
+      whose operator is told to check a value on a display that does not show
+      it, could pass review under the earlier anti-pattern and
+      considerations. It now fails.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - mode-awareness
+    summary: >
+      Checked against the Official Report of the Commission of Investigation
+      into the accident on 20 January 1992 near Mont Sainte-Odile of the
+      Airbus A320 F-GGED (26 November 1993), the commission's own English
+      version, read in part: synopsis, 1.2, 116.13, 3.1, 21.4 and 22.332 to
+      22.344. Now Observed: the opening story; the anti-pattern's note that
+      the error is almost undetectable from the displayed value (22.335); and
+      the facts under "Never give two modes the same format" (22.335), "Show
+      the target where the operator checks the result" (22.343), "Don't rely
+      on a word in a status row" (22.342) and the new "Keep one gesture from
+      meaning two magnitudes" (22.335). The rules themselves stay
+      Speculative, and the commission's recommendations, not read, stay
+      Cited.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: all
+    summary: >
+      The hand-kept incident index is retired. Each incident is now
+      identified by the source id of the record that investigated it, and
+      fifteen manifest entries carry a short incident slug, name-YYYY, where
+      the incident has its own source entry. Two of the index's rules move to
+      the spec and the build: no incident opens more than one pattern page,
+      and an incident is dated by the event the pattern is about, not by the
+      date of death. The URL of NTSB Safety Recommendation A-07-65 through -69
+      was checked and serves the letter that was read.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - appropriate-friction
+      - alert-triage
+    summary: >
+      Appropriate Friction's opening story, on the Therac-25, is labelled
+      Cited: it rests on Leveson and Turner's investigation, which is original
+      and has not been read against the page. The NRC's Backgrounder on the
+      Three Mile Island Accident, cited on Alert Triage, is recorded as not
+      read; the part previously recorded as read was written rather than
+      taken from a reading.
+
+  - date: 2026-12-09
     class: sourcing
     scope: list
     patterns:

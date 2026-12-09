@@ -40,6 +40,15 @@ const entrySchema = z
    */
   original: z.boolean(),
   basis: z.string().min(1),
+    /**
+     * On the record that investigated an incident: a short handle, name-YYYY,
+     * dated by the event the pattern is about (SPEC.md, Incidents). The
+     * source id stays the canonical identifier.
+     */
+    incident: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}$/, "an incident slug is name-YYYY")
+      .optional(),
   })
   .refine((e) => (e.read === "partial") === Boolean(e.part), {
     message: "a partial read names its `part`, and only a partial read has one",
@@ -60,6 +69,17 @@ export function readSourceManifest(): Map<string, ManifestEntry> {
   for (const entry of parsed.data.sources) {
     if (map.has(entry.id)) throw new Error(`content/sources.yml: "${entry.id}" is listed twice`);
     map.set(entry.id, entry);
+  }
+  const slugs = new Map<string, string>();
+  for (const entry of map.values()) {
+    if (!entry.incident) continue;
+    const other = slugs.get(entry.incident);
+    if (other) {
+      throw new Error(
+        `content/sources.yml: incident "${entry.incident}" is on both "${other}" and "${entry.id}"`,
+      );
+    }
+    slugs.set(entry.incident, entry.id);
   }
   return map;
 }
@@ -100,11 +120,41 @@ function labelledClaims(text: string): { level: string; ids: string[]; excerpt: 
  * deciding what to do about it is a judgment the build cannot make.
  */
 export function checkSources(
-  pages: { file: string; sourceIds: string[]; sourceNotes: Record<string, string>; texts: string[] }[],
+  pages: {
+    file: string;
+    sourceIds: string[];
+    sourceNotes: Record<string, string>;
+    texts: string[];
+    /** The opening story's sources and dateline, when the page has one. */
+    tale?: { sourceIds: string[]; date: string };
+  }[],
 ): { problems: string[]; warnings: string[] } {
   const manifest = readSourceManifest();
   const problems: string[] = [];
   const warnings: string[] = [];
+
+  // SPEC.md, Incidents: no incident opens more than one page, and an opening
+  // is dated by the event, which the slug's year also records.
+  const openedBy = new Map<string, string>();
+  for (const page of pages) {
+    if (!page.tale) continue;
+    const incidents = page.tale.sourceIds
+      .map((id) => manifest.get(id))
+      .filter((entry): entry is ManifestEntry => Boolean(entry?.incident));
+    for (const entry of incidents) {
+      const slug = entry.incident!;
+      const other = openedBy.get(slug);
+      if (other) problems.push(`${page.file}: its opening story is ${slug}, which already opens ${other}`);
+      else openedBy.set(slug, page.file);
+      const taleYear = page.tale.date.match(/\b(\d{4})\b/)?.[1];
+      const slugYear = slug.slice(-4);
+      if (taleYear && taleYear !== slugYear) {
+        warnings.push(
+          `${page.file}: the opening is dated ${page.tale.date}, but its incident ${slug} is dated ${slugYear}`,
+        );
+      }
+    }
+  }
 
   for (const page of pages) {
     for (const id of page.sourceIds) {

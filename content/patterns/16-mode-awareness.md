@@ -43,6 +43,7 @@ diagram:
       item: { id: "04", title: "Escalate the handback" }
 
 antiPattern: "Silent Mode Switch"
+antiPatternNote: "**Observed.** The commission found that once this confusion has occurred, the error is “almost undetectable merely by looking at the displayed value” (section 22.335).[cite:bea-f-gged]"
 
 interface:
   component: mode-awareness
@@ -56,16 +57,30 @@ cautionaryTale:
   date: "January 20, 1992"
   place: "Barr, Bas-Rhin, France"
   story: >-
-    At night and in cloud, the crew of an Airbus A320 began their descent
-    toward Strasbourg at exactly the published point. The approach called for
-    about 800 feet per minute; the airplane settled at 3,300. The investigators
-    could not say for certain why, but the explanations they judged fairly
-    probable end the same way: the figure from the approach briefing, meant as
-    a 3.3-degree path, set while the autopilot was in vertical speed mode,
-    where the same knob and the same window read in hundreds of feet per
-    minute. Neither pilot noticed a descent about four times steeper than
-    planned. The airplane struck a ridge near Mont Sainte-Odile, 10.5
-    nautical miles short of the runway, and 87 of the 96 people on board died.
+    On 20 January 1992 Air Inter Flight 148 struck high ground near Mont
+    Sainte-Odile during a night approach to Strasbourg. Five crew and 82
+    passengers died. Nine people survived.
+
+    The aircraft descended at about 3,300 feet per minute instead of about
+    800. The commission could not identify a single scenario with certainty.
+    Its first hypothesis: the crew set 3.3 on the flight control unit
+    intending a 3.3 degree flight path angle, while the autopilot was still
+    referenced to vertical speed, where the same two figures mean 3,300 feet
+    per minute.
+
+    One rotary knob and one window serve both modes. The knob is more than
+    three times more sensitive in vertical speed: one click is 0.1 degrees in
+    one mode and 100 feet per minute in the other. The mode letters appear in
+    the window as well, considerably smaller than the numerals and legible
+    only from directly in front of it. Beside the knob sits a second
+    push-button identical to the mode selector, which displays altitude in
+    metres, and neither button carries any indication of what it does.
+
+    The design's own answer to all of this is that any selection made on the
+    flight control unit must be checked on the primary flight display. The
+    vertical flight path values are not shown there. Heading, track,
+    altitude, speed and mach number are. The crew could not check the value
+    that was being fed to the autopilot.
   sourceId: bea-f-gged
 
 therefore: >-
@@ -75,7 +90,7 @@ therefore: >-
 
 without:
   steps: ["Value entered", "Wrong mode, same digits", "Descent no one sees"]
-  caption: "One knob and one window served both vertical modes. The digits stood about three times taller than the mode label beside them, and a flight path angle and a vertical speed were written in the same two-digit shape, so a value meant for one mode read as correct in the other. The target never appeared on the display the crew used to check the result."
+  caption: "One control and one window serve two modes, and a value that is valid in both carries no sign of which one it belongs to. The mode is shown, smaller and elsewhere. Once the wrong mode is set, the error is almost undetectable from the display, because the number displayed is a legitimate number in either mode. The check the design asks the operator to make cannot be made on the display they are told to make it on."
 
 with:
   steps: ["Value entered", "Mode and unit shown with it", "Mismatch caught"]
@@ -112,8 +127,8 @@ review:
 # Evidence labels for the opening story, the anti-pattern and the demo,
 # which have no lead-in of their own to carry one.
 evidence:
-  tale: cited
-  antiPattern: cited
+  tale: observed
+  antiPattern: speculative
   demo: cited
 
 openQuestions:
@@ -136,12 +151,12 @@ sources:
     type: incident-report
     note: "Illustrative here. NTSB/MAR-97/01, adopted 2 April 1997; read in full. The grounding about 17 miles from where the watch officers thought the vessel was, with 1,509 aboard (abstract). The antenna cable separating about 52 minutes out, the switch to dead reckoning, and the autopilot not programmed to detect the mode change or the invalid status bits (finding 3, p. 45). The receiver in the chart room, the 1-second chime and the very small SOL and DR characters (pp. 37, 43); no external alarm connected (p. 14, footnote 24). The position-fix alarm unable to fire because GPS and autopilot shared gyro and speed inputs, and the single-point, “silent” failure mode (pp. 32, 38). The fathometer alarm at 0 meters, the in-port setting, and the 40 minutes' warning a 3-meter setting might have given (p. 31). On p. 42 the report recounts Air Inter 148, from the French investigation: a secondary account there."
   - id: bea-f-gged
-    title: "Rapport de la commission d'enquête sur l'accident survenu le 20 janvier 1992 près du Mont Sainte-Odile (Bas-Rhin) à l'Airbus A 320 immatriculé F-GGED exploité par la compagnie Air Inter"
-    author: "Commission d'enquête, Ministère de l'Équipement, des Transports et du Logement (published by the BEA)"
+    title: "Official Report of the Commission of Investigation into the accident on 20 January 1992 near Mont Sainte-Odile (Bas-Rhin) of the Airbus A320 registered F-GGED operated by Air Inter"
+    author: "Commission of Investigation, Ministry of Transport and Tourism, France"
     year: 1993
-    url: "https://bea.aero/uploads/tx_elydbrapports/F-GGED.pdf"
+    url: "https://www.faa.gov/sites/faa.gov/files/2022-11/Accident_Report_Eng.pdf"
     type: incident-report
-    note: "Cited: not yet read. In French. A descent at 3300 ft/mn instead of about 800 that neither pilot perceived (3.1, 32.5), most probably from a confusion between the vertical speed and flight path angle modes. One knob and one window served both, the value dwarfed the mode label, and 33 and 3.3 were near-identical on the display (22.335). Recommends showing the target on the PFD and an unambiguous FCU format (44.1), and better mode annunciation for every new-generation aircraft (44.2)."
+    note: "Observed for the parts read; dated 26 November 1993. The commission's own official English report, not a third-party translation. Read in part: synopsis, 1.2, 116.13, 3.1, 21.4 and 22.332 to 22.344. Synopsis: 2 flight crew, 4 cabin crew and 90 passengers aboard; a night VORTAC approach to Strasbourg-Entzheim, ending on the mountain La Bloss. 1.2 and 116.13: 5 crew and 82 passengers killed, nine survivors. 3.1: vertical speed stabilised at 3,300 ft/min instead of about 800. 21.4: no single scenario established with certainty; Hypothesis No. 1, the crew selecting 33 believing FPA mode selected while in HDG-VS, judged quite probable. 22.332: one knob and one window for VS and FPA. 22.333: the identical push-button beside the knob for altitude in metres, with no indication of the purpose of either. 22.335: the knob more than three times more sensitive in VS (one click 0.1° FPA, 100 ft/min VS); the selected value three times as legible as the mode; two-figure coding raising the probability of confusing 33 and 3.3; the error, once made, almost undetectable from the displayed value. 22.342: mode letters considerably smaller than the numerals and readable only from immediately in front of the window; the ten-second FMA highlight box readable within about 2° of visual angle, and not always effective on a pilot not expecting a change. 22.343: FCU selections to be checked on the PFD, the vertical values not displayed there unlike heading, track, altitude, speed and mach, a conflict with the manufacturer's philosophy; the crew unable to check the value fed to the FMGC. Not read: the recommendations (44.1 and 44.2) and the descent's perception (32.5), which stay Cited."
   - id: ntsb-aar-14-01
     title: "Descent Below Visual Glidepath and Impact With Seawall, Asiana Airlines Flight 214, Boeing 777-200ER, HL7742, San Francisco, California, July 6, 2013"
     author: "National Transportation Safety Board"
@@ -154,9 +169,10 @@ sources:
 ## Design considerations
 
 - **Cited.** **Put the mode beside the number it governs.** On the A320 at the time, vertical speed and flight path angle shared one knob and one window, and the digits stood about three times taller than the mode label next to them. The value was what the eye read.[cite:bea-f-gged]
-- **Cited.** **Never give two modes the same format.** Vertical speed was shown in two digits, hundreds of feet per minute, so 33 and 3.3 looked nearly alike. The investigators judged that confusion likely, and once made, practically impossible to spot from the display alone.[cite:bea-f-gged]
-- **Cited.** **Show the target where the operator checks the result.** The selected vertical speed or path angle appeared on the control panel but not on the primary flight display, which is where crews were taught to check what the airplane was doing. The commission recommended putting it there.[cite:bea-f-gged]
-- **Cited.** **Don't rely on a word in a status row.** Small text labels need to be read head-on and decoded, which gives them little power to alert an operator whose picture is already wrong.[cite:bea-f-gged] On Asiana Airlines Flight 214 at San Francisco, HOLD appeared boxed on both pilots' displays and none of the three pilots in the cockpit noted it.[cite:ntsb-aar-14-01]
+- **Speculative.** **Never give two modes the same format.** **Observed.** Vertical speed was shown in two digits, hundreds of feet per minute, so 33 and 3.3 looked nearly alike. The commission found that a two-figure code standing for a three- or four-digit number raises the probability of confusing the two, and that once made, the error is almost undetectable from the displayed value.[cite:bea-f-gged]
+- **Speculative.** **Keep one gesture from meaning two magnitudes.** Where a single control serves more than one mode, the same movement should not produce different magnitudes in each. **Observed.** One click of the A320's vertical knob was 0.1 degrees of flight path angle or 100 feet per minute of vertical speed, more than three times the change at approach speed.[cite:bea-f-gged] **Speculative.** A correction made by feel was right in one mode and three times too large in the other.
+- **Speculative.** **Show the target where the operator checks the result.** **Observed.** The selected vertical speed or path angle appeared on the control panel but not on the primary flight display, which is where crews were taught to check what the airplane was doing. The manufacturer's own philosophy required selections on the flight control unit to be checked there, and the commission named the conflict: the vertical values were not displayed.[cite:bea-f-gged] **Cited.** The commission recommended putting them there.[cite:bea-f-gged]
+- **Speculative.** **Don't rely on a word in a status row.** Small text labels need to be read head-on and decoded, which gives them little power to alert an operator whose picture is already wrong. **Observed.** On the A320 the mode letters were considerably smaller than the numerals and readable only from immediately in front of the window, and the ten-second highlight box on the flight mode annunciator was readable within about two degrees of visual angle.[cite:bea-f-gged] On Asiana Airlines Flight 214 at San Francisco, HOLD appeared boxed on both pilots' displays and none of the three pilots in the cockpit noted it.[cite:ntsb-aar-14-01]
 - **Speculative.** **Escalate when a job comes back.** A mode change that leaves the operator responsible for something the machine was doing needs a stronger cue than one that doesn't.
 
 ## In the field

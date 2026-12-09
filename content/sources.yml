@@ -45,6 +45,12 @@
 #   vendor's account of a standard is not. News, wikis, forums, tutorials and
 #   blogs never are.
 #
+# incident: on the record that investigated an incident, a short handle,
+#   name-YYYY, with the year of the event the pattern is about (SPEC.md,
+#   Incidents). The source id stays the canonical identifier; the build fails
+#   if two opening stories rest on the same incident, and warns if a slug's
+#   year disagrees with the opening story's dateline.
+#
 # Keep this file current: add a source here when a page first lists it, and
 # change `read` when a document is read.
 
@@ -58,6 +64,7 @@ sources:
     original: true
     basis: "Note quotes the report throughout."
   - id: aa965-findings
+    incident: cali-1995
     title: "Findings — American Airlines Flight 965, Cali, Colombia"
     publisher: "Aeronáutica Civil of Colombia (hosted by the FAA)"
     kind: official-record
@@ -79,13 +86,16 @@ sources:
     original: true
     basis: "Learning Loop's note cites section 1.17.1.5.3.1 and section 2.4; Graceful Degradation's quotes the conclusions."
   - id: bea-f-gged
-    title: "Rapport de la commission d'enquête sur l'accident survenu le 20 janvier 1992 près du Mont Sainte-Odile (Bas-Rhin) à l'Airbus A 320 immatriculé F-GGED exploité par la compagnie Air Inter"
-    publisher: "Commission d'enquête, Ministère de l'Équipement, des Transports et du Logement (published by the BEA)"
+    incident: mont-sainte-odile-1992
+    title: "Official Report of the Commission of Investigation into the accident on 20 January 1992 near Mont Sainte-Odile (Bas-Rhin) of the Airbus A320 registered F-GGED operated by Air Inter"
+    publisher: "Commission of Investigation, Ministry of Transport and Tourism, France; 26 November 1993. The English version is the commission's own official report, not a third-party translation."
     kind: official-record
-    read: no
+    read: partial
+    part: "synopsis, 1.2, 116.13, 3.1, 21.4 and 22.332 to 22.344"
     original: true
-    basis: "Not read: confirmed in review, 2026-12-09. The note's section references come from an unreviewed reading and do not count as a reading of the report. Mode Awareness cites it as Cited throughout."
+    basis: "The investigating body. English version read in part (PDF in review/sources, with a text layer): the sections named in part. The recommendations (44.1, 44.2) and the rest of the report are not read."
   - id: ciaf-santiago-2014
+    incident: santiago-2013
     title: "Final report on the derailment of Alvia service 04155 at Santiago de Compostela, 24 July 2013"
     publisher: "Comisión de Investigación de Accidentes Ferroviarios (CIAF)"
     kind: official-record
@@ -93,7 +103,17 @@ sources:
     part: "p. 25, section 2.3.1"
     original: true
     basis: "PDF in review/sources. Read for the death toll only (p. 25, section 2.3.1); the note says nothing else in the tale or anti-pattern has been read against it."
+  - id: cullen-1990
+    incident: piper-alpha-1988
+    title: "The Public Inquiry into the Piper Alpha Disaster (Cm 1310)"
+    publisher: "The Hon Lord Cullen; HMSO, November 1990, two volumes (free from HSE)"
+    kind: official-record
+    read: partial
+    part: "Volume One, chapter 1 and chapter 11"
+    original: true
+    basis: "The public inquiry, the investigating body. Read in part from the scan (PDFs in review/sources, no text layer: read as page images). Chapter 6 and Volume Two are not read."
   - id: dmv-cruise-suspension
+    incident: cruise-2023
     title: "Order of Suspension — Autonomous Vehicle Testing Permit, Driverless Vehicles, Cruise LLC"
     publisher: "California Department of Motor Vehicles"
     kind: official-record
@@ -114,14 +134,8 @@ sources:
     read: full
     original: true
     basis: "Note cites paragraphs 3.24 and 3.25."
-  - id: jesip-piper-alpha
-    title: "Piper Alpha Explosion: Lessons Learnt"
-    publisher: "Joint Emergency Services Interoperability Principles (JESIP)"
-    kind: official-record
-    read: full
-    original: false
-    basis: "Note quotes it. A UK government programme's summary of the Cullen inquiry rather than the inquiry report itself."
   - id: mod-zg710
+    incident: patriot-2003
     title: "Military Aircraft Accident Summary: Royal Air Force Tornado GR Mk4A ZG710"
     publisher: "UK Ministry of Defence, Directorate of Air Staff"
     kind: official-record
@@ -129,6 +143,7 @@ sources:
     original: true
     basis: "Note quotes the summary."
   - id: newcastle-coroner-2019
+    incident: freeman-2015
     title: "Regulation 28 Report to Prevent Future Deaths, ref. 2019-0037"
     publisher: "Karen Dilks, Senior Coroner for the City of Newcastle upon Tyne; dated 25 January 2019, sent to the Royal College of Surgeons of England (published by the Courts and Tribunals Judiciary)"
     kind: official-record
@@ -142,15 +157,8 @@ sources:
     read: full
     original: false
     basis: "Note quotes it. The figure is an intervenor's contention that the licensee's testimony quotes and does not dispute."
-  - id: nrc-tmi-backgrounder
-    title: "Backgrounder on the Three Mile Island Accident"
-    publisher: "U.S. Nuclear Regulatory Commission"
-    kind: official-record
-    read: partial
-    part: "the core-melt wording, from archived copies"
-    original: false
-    basis: "Note: not read directly (nrc.gov refused the fetch). The core-melt wording is supported by archived copies; the other two claims were attached without a reading."
   - id: ntsb-aar-14-01
+    incident: asiana-2013
     title: "Descent Below Visual Glidepath and Impact With Seawall, Asiana Airlines Flight 214, Boeing 777-200ER, HL7742, San Francisco, California, July 6, 2013"
     publisher: "National Transportation Safety Board"
     kind: official-record
@@ -165,6 +173,7 @@ sources:
     original: true
     basis: "Note records Boeing's four assumptions and the fatalities, 189 and 157."
   - id: ntsb-a-07-70
+    incident: nogales-2006
     title: "Safety Recommendation A-07-70 through -86 (to U.S. Customs and Border Protection)"
     publisher: "National Transportation Safety Board, 24 October 2007"
     kind: official-record
@@ -179,6 +188,7 @@ sources:
     original: true
     basis: "The investigating body. Read in full (PDF in review/sources, with a text layer). Listed on Explainable Fault; no claim rests on it."
   - id: ntsb-har-17-02
+    incident: williston-2016
     title: "Collision Between a Car Operating With Automated Vehicle Control Systems and a Tractor-Semitrailer Truck Near Williston, Florida"
     publisher: "National Transportation Safety Board"
     kind: official-record
@@ -186,6 +196,7 @@ sources:
     original: true
     basis: "Note records the probable cause and recommendations."
   - id: ntsb-har-19-03
+    incident: tempe-2018
     title: "Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona"
     publisher: "National Transportation Safety Board"
     kind: official-record
@@ -200,6 +211,7 @@ sources:
     original: true
     basis: "Note quotes the probable cause and Finding 15."
   - id: ntsb-mar-97-01
+    incident: royal-majesty-1995
     title: "Grounding of the Panamanian Passenger Ship Royal Majesty on Rose and Crown Shoal near Nantucket, Massachusetts, June 10, 1995"
     publisher: "National Transportation Safety Board (NTSB/MAR-97/01, adopted 2 April 1997)"
     kind: official-record
@@ -214,20 +226,24 @@ sources:
     original: false
     basis: "PDF in review/sources; note quotes the letter. A party's secondhand account, published on the official record."
   - id: sheen-report
-    title: "mv Herald of Free Enterprise: Report of Court No. 8074, Formal Investigation (the Sheen Report)"
-    publisher: "Department of Transport"
+    incident: zeebrugge-1987
+    title: "mv Herald of Free Enterprise: Report of Court No. 8074, Formal Investigation"
+    publisher: "Department of Transport; the Hon. Mr Justice Sheen, Wreck Commissioner; 24 July 1987, with addendum September 1987"
+    kind: official-record
+    read: partial
+    part: "1.1, sections 10 to 21 and the Questions and Answers"
+    original: true
+    basis: "The formal investigation, the investigating body. Read in part (PDF in review/sources, with a text layer)."
+  - id: tmi-commission
+    incident: tmi-1979
+    title: "Report of the President's Commission on the Accident at Three Mile Island: The Need for Change: The Legacy of TMI"
+    publisher: "President's Commission on the Accident at Three Mile Island (Kemeny Commission), 30 October 1979"
     kind: official-record
     read: no
     original: true
-    basis: "Note: not yet read against the page; drafted from the rewrite brief."
-  - id: tmi-commission
-    title: "Report of the President's Commission on the Accident at Three Mile Island"
-    publisher: "President's Commission on the Accident at Three Mile Island (Kemeny Commission)"
-    kind: official-record
-    read: full
-    original: true
-    basis: "Note records the alarm cascade and the operator's testimony. The linked copy is partial (86 pages)."
+    basis: "The investigating body. Not read against the page. An earlier pass worked from a partial 86-page copy hosted by TMI Alert (Preface, Account of the Accident, Glossary); that is not recorded as a read. The Technical Assessment Task Force report on Control Room Design and Performance is a separate document, not cited."
   - id: wa-face-71-171-2018
+    incident: forklift-2015
     title: "Warehouse Worker Crushed by Forks of Laser Guided Vehicle (FACE Report 71-171-2018)"
     publisher: "Washington State Department of Labor & Industries"
     kind: official-record
@@ -339,13 +355,6 @@ sources:
     read: full
     original: false
     basis: "Note records the specific findings it reports."
-  - id: btw-piper-alpha
-    title: "Piper Alpha: permit to work, shift handover, accountability"
-    publisher: "BTW Media"
-    kind: news-secondary
-    read: no
-    original: false
-    basis: "Note: carried in the research; no quotes."
   - id: claims-journal
     title: "Lion Air jet's flight data show 'tug of war' over control"
     publisher: "Claims Journal"
@@ -360,13 +369,6 @@ sources:
     read: no
     original: false
     basis: "Note summarises; no quotes."
-  - id: fsa-cullen
-    title: "Lord Cullen on the Piper Alpha handover"
-    publisher: "Flight Safety Australia"
-    kind: news-secondary
-    read: no
-    original: false
-    basis: "Note: secondary, quoting the Cullen report; no quotes on record."
   - id: fsf-1997
     title: "Flight Safety Foundation, Accident Prevention (July–August 1997)"
     publisher: "Flight Safety Foundation (copy hosted by a third party)"
@@ -612,6 +614,7 @@ sources:
     original: true
     basis: "Note quotes the results."
   - id: therac-25
+    incident: therac-1986
     title: "An Investigation of the Therac-25 Accidents"
     publisher: "Nancy G. Leveson and Clark S. Turner, IEEE Computer"
     kind: research
