@@ -1,6 +1,8 @@
 import { taleSourceIds, type Frontmatter } from "@/lib/schema";
 import { sourceAnchor } from "@/lib/citations";
 import { DraftTag } from "@/components/DraftTag";
+import { EvidenceTag } from "@/components/EvidenceTag";
+import type { Evidence } from "@/lib/schema";
 
 type Tale = NonNullable<Frontmatter["cautionaryTale"]>;
 
@@ -43,6 +45,7 @@ export function CautionaryTale({
   citesInline,
   numbers,
   draft,
+  evidence,
 }: {
   tale: Tale;
   /** The story, escaped and with `[cite:]` resolved, one entry per paragraph. */
@@ -52,6 +55,8 @@ export function CautionaryTale({
   /** Each source's position in the Sources list, which is its footnote. */
   numbers: Record<string, number | undefined>;
   draft?: boolean;
+  /** The tale's evidence label, from the pattern's `evidence.tale`. */
+  evidence?: Evidence;
 }) {
   const cited = taleSourceIds(tale)
     .map((id) => ({ id, n: numbers[id] }))
@@ -60,7 +65,7 @@ export function CautionaryTale({
   return (
     <section className="section tale" aria-labelledby="tale">
       <h2 id="tale" className="section-head tale-head">
-        {tale.title} <DraftTag when={draft} />
+        {tale.title} <DraftTag when={draft} /> <EvidenceTag level={evidence} />
       </h2>
       <p className="tale-dateline">
         {tale.date} · {tale.place}

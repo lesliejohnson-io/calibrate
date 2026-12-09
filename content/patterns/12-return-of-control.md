@@ -13,8 +13,8 @@ reversibility: irreversible
 autonomy: [1, 4]
 domains: [warehouse, aviation, driving, industrial]
 
-status: draft
-updated: "2026-12-04"
+status: reviewed
+updated: "2026-12-09"
 
 steps:
   - title: "Human has control"
@@ -63,25 +63,12 @@ cautionaryTale:
     raised forks came down on him.
   sourceId: wa-face-71-171-2018
 
-# Which of the sections above the fold are freshly written and unchecked.
-drafts:
-  tale: true
-  antiPattern: true
-  demo: true
-  examples: true
-
-# The notice above the opening story.
-unverified:
-  - text: "The opening story, the anti-pattern and the demo on this page have not yet been checked against {document}, the report that would settle them. Treat their details as unconfirmed until then."
-    document: "FACE Report 71-171-2018"
-    sourceId: wa-face-71-171-2018
-  - text: "The Lion Air entry under In the field has not yet been checked against {document}, the report that would settle it."
-    document: "the KNKT final report"
-  - text: "The Super Cruise entry under In the field has not yet been checked against {document}, the source it cites."
-    document: "GM TechLink"
-    sourceId: gm-techlink
-  - text: "The ISO 13850 entry under In the field was read from a manufacturer's datasheet and has not yet been checked against {document}."
-    document: "the standard itself"
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
+  antiPattern: cited
+  demo: cited
 
 therefore: >-
   When a person takes control, the machine stops acting and says so, and it
@@ -117,7 +104,7 @@ sources:
     year: 2018
     url: "https://www.lni.wa.gov/safety-health/safety-research/files/2018/71_171_2018_LaserGuidedVehicle.pdf"
     type: incident-report
-    note: "Observed, and the source for the opening story. Washington State FACE program, report 71-171-2018. Not yet read against this page: every figure in the tale, the anti-pattern and the rethemed demo is drafted from the rewrite brief, and review/DRAFTS.md lists what to check. The reason this incident replaced a flight-deck one is that it is the pattern's failure in its purest form - the machine was not fighting anyone, it simply decided on its own that the interruption was over."
+    note: "Observed, and the source for the opening story. Washington State FACE program, report 71-171-2018. Not yet read against this page: every figure in the tale, the anti-pattern and the rethemed demo is drafted from the rewrite brief. The reason this incident replaced a flight-deck one is that it is the pattern's failure in its purest form - the machine was not fighting anyone, it simply decided on its own that the interruption was over."
   - id: aaic-b1816
     title: "Aircraft Accident Investigation Report — China Airlines Airbus Industrie A300B4-622R B1816, Nagoya Airport, April 26, 1994"
     author: "Aircraft Accident Investigation Commission, Ministry of Transport, Japan"
@@ -158,12 +145,11 @@ sources:
     url: "https://gm-techlink.com/?p=15965"
     type: article
     note: "Observed. The light bar pulses blue while the driver steers; to let the system steer again the driver centres the car in the lane and waits for green. Resumption is gated on a visible, confirmed state."
-  - id: iso-13850
-    title: "ISO 13850 emergency stop reset"
-    author: "IDEC, via Farnell"
+  - id: idec-datasheet
+    title: "IDEC emergency stop datasheet, describing ISO 13850 reset"
+    author: "IDEC, hosted by Farnell"
     url: "https://www.farnell.com/datasheets/4129338.pdf"
-    type: standard
-    note: "A stop is maintained until reset, and reset requires an intentional human action at the location where the stop was triggered. The same principle as a requirement: the machine does not decide on its own when the human is finished. Read from a manufacturer datasheet, not the standard itself."
+    note: "Secondary for the standard: a manufacturer's datasheet, not ISO 13850 itself. A stop is maintained until reset, and reset requires an intentional human action at the location where the stop was triggered. The same principle as a requirement: the machine does not decide on its own when the human is finished. Read from a manufacturer datasheet, not the standard itself."
 
 ---
 
@@ -171,20 +157,22 @@ sources:
 
 - **Stand back the moment the person acts.** One correction from the operator should stop the machine, not pause it until the next cycle. After the 737 MAX accidents, the fix was to let the system act only once per event.[cite:wikipedia-mcas]
 - **Make it obvious who's in command.** At any moment, the operator should be able to tell whether the machine or they are flying.
-- **Resume only on a deliberate act.** Industrial emergency stops require a manual reset at the point where the stop happened.[cite:iso-13850]
-- **If the machine resumes on its own, show the condition.** Super Cruise resumes when a visible condition is met, and its light bar tells the driver what that condition is.[cite:gm-techlink]
+- **Resume only on a deliberate act.** Industrial emergency stops require a manual reset at the point where the stop happened.[cite:idec-datasheet]
+- **If the machine resumes on its own, show the condition.** As GM documents it, Super Cruise resumes when a visible condition is met, and its light bar tells the driver what that condition is.[cite:gm-techlink]
 - **Give the person the last word.** A disagreement between a person and a machine should end in a decision, not a fight.
 
 ## In the field
 
 **Observed · Aviation.** China Airlines 140. The crew engaged the autopilots with go-around still active. The automation kept trimming nose-up against the pilots' nose-down inputs, and no warning function announced the out-of-trim condition as it developed.[cite:aaic-b1816]
 
-**Observed · Aviation.** Lion Air 610 and Ethiopian Airlines 302. On Lion Air 610 the trim moved more than thirty times, the pilots trimming back against it each time; using the electric trim paused the automated system, which then reset and pushed the nose down again.[cite:claims-journal][cite:satcom-guru] All 189 people on board Lion Air 610 died, and all 157 on Ethiopian 302.[cite:ntsb-asr-19-01]
+**Illustrative · Aviation.** Lion Air 610. The trim moved more than thirty times, the pilots trimming back against it each time; using the electric trim paused the automated system, which then reset and pushed the nose down again.[cite:claims-journal][cite:satcom-guru]
 
-**Observed · Driving.** Super Cruise's light bar shows when it will resume: it pulses blue while the driver is steering, and the driver centres the car in the lane and waits for green before the system takes the wheel again.[cite:gm-techlink]
+**Observed · Aviation.** Lion Air 610 and Ethiopian Airlines 302. All 189 people on board Lion Air 610 died, and all 157 on Ethiopian 302.[cite:ntsb-asr-19-01]
 
-**Observed · Industrial.** ISO 13850 keeps an emergency stop in force until someone resets it by hand, at the place where the stop was triggered.[cite:iso-13850]
+**Observed · Driving.** GM's TechLink describes Super Cruise's light bar as showing when it will resume: it pulses blue while the driver is steering, and the driver centres the car in the lane and waits for green before the system takes the wheel again.[cite:gm-techlink]
+
+**Illustrative · Industrial.** An IDEC datasheet, describing ISO 13850, says an emergency stop stays in force until someone resets it by hand, at the place where the stop was triggered.[cite:idec-datasheet]
 
 ## Notes
 
-The two interface examples sit at opposite ends. Super Cruise resumes on its own once a visible condition is met;[cite:gm-techlink] an industrial emergency stop won't resume at all until someone acts at the machine.[cite:iso-13850] Neither is simply right. What they share is that the person can always tell which of the two is in command, and that's what turns a disagreement into a decision instead of a fight.
+The two interface examples sit at opposite ends. As GM documents it, Super Cruise resumes on its own once a visible condition is met;[cite:gm-techlink] an industrial emergency stop won't resume at all until someone acts at the machine.[cite:idec-datasheet] Neither is simply right. What they share is that the person can always tell which of the two is in command, and that's what turns a disagreement into a decision instead of a fight.

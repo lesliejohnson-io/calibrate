@@ -13,8 +13,8 @@ reversibility: costly
 autonomy: [3, 5]
 domains: [maritime, aviation, driving]
 
-status: draft
-updated: "2026-12-04"
+status: reviewed
+updated: "2026-12-09"
 
 steps:
   - title: "Full capability"
@@ -64,17 +64,11 @@ cautionaryTale:
     Nantucket, with roughly 1,500 people aboard.
   sourceId: ntsb-mar-97-01
 
-# Which of the sections above the fold are freshly written and unchecked.
-drafts:
-  tale: true
-  antiPattern: true
-  examples: true
-
-# The notice above the opening story. Proposed wording, on this page only.
-unverified:
-  - text: "The opening story and the anti-pattern on this page have not yet been checked against {document}, the report that would settle them. Treat their details as unconfirmed until then."
-    document: "NTSB report MAR-97/01"
-    sourceId: ntsb-mar-97-01
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
+  antiPattern: cited
 
 therefore: >-
   When a system loses capability, it steps down to a fallback designed in
@@ -122,7 +116,7 @@ sources:
     year: 1997
     url: "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR9701.pdf"
     type: incident-report
-    note: "Observed, and the source for the opening story. NTSB/MAR-97/01. Not yet read against the page: every figure in the tale and the anti-pattern above is drafted from the brief, and review/DRAFTS.md lists what has to be checked. The reason this incident is here rather than a second aviation one is that the step-down and the failure to notice it sit in different boxes — the GPS degraded correctly, and the autopilot consuming its output had no idea."
+    note: "Observed, and the source for the opening story. NTSB/MAR-97/01. Not yet read against the page: every figure in the tale and the anti-pattern above is drafted from the brief. The reason this incident is here rather than a second aviation one is that the step-down and the failure to notice it sit in different boxes — the GPS degraded correctly, and the autopilot consuming its output had no idea."
   - id: bea-af447
     title: "BEA Final Report — Air France Flight AF447, Rio de Janeiro to Paris"
     year: 2012

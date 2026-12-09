@@ -90,11 +90,13 @@ export const REVERSIBILITY_STATUS: Record<(typeof REVERSIBILITY)[number], Status
 };
 
 /**
- * How much evidence stands behind an example: a documented system or
- * incident, an event known only from news reporting, or the author's own
- * concept. Keeping the three apart is what keeps the library honest.
+ * How much evidence stands behind a claim: a documented system or incident
+ * read against its record, an official record cited but not yet read against,
+ * an event known only from news reporting, or the author's own concept.
+ * Keeping the four apart is what keeps the library honest. Ordered from most
+ * to least evidence.
  */
-export const EVIDENCE = ["observed", "illustrative", "speculative"] as const;
+export const EVIDENCE = ["observed", "cited", "illustrative", "speculative"] as const;
 
 export type Moment = (typeof MOMENTS)[number];
 export type TrustJob = (typeof TRUST_JOBS)[number];
@@ -320,16 +322,20 @@ export const REVERSIBILITY_DEFINITIONS: Record<Reversibility, string> = {
 
 export const STATUS_DEFINITIONS: Record<Status, string> = {
   seed: "A candidate: name and intent only. Kept in the repo but off the index until it is written up.",
-  draft: "Some claims have not yet been read against a source. The page says which.",
-  reviewed: "Every claim on the page has been read against the source it cites.",
-  stable: "Reviewed, then revisited after real-world use or feedback.",
+  draft: "Considerations, demo or structure not settled.",
+  reviewed: "Design content settled and self-consistent.",
+  stable: "Unchanged across a material revision, and used in a real design review.",
 };
 
+/*
+ * Status tracks design content only. Sourcing is tracked per claim, by the
+ * evidence labels below, so a reviewed page can still carry Cited claims.
+ */
 export const EVIDENCE_DEFINITIONS: Record<Evidence, string> = {
-  observed: "A real system, or an incident with an official investigation or record you can follow.",
-  illustrative:
-    "A real event known only from news reporting. Useful for the shape of the failure, not for its details.",
-  speculative: "The author's own concept: plausible, but not yet seen in the field.",
+  observed: "A real system or official record, checked against the document.",
+  cited: "An official record is cited, and has not yet been read against.",
+  illustrative: "Known only from news reports or other secondary accounts.",
+  speculative: "This library's own reasoning.",
 };
 
 /** What each trust job buys the human, used as the one-line group purpose. */
@@ -475,8 +481,9 @@ const interfaceSchema = z.object({
  *
  * `sourceId` has to name a source on the same page, and is checked where the
  * file is parsed rather than here, since the schema cannot see the sources
- * list from inside this object. A tale is Observed by definition — it is a
- * thing that happened — so a pattern with no real incident behind it carries
+ * list from inside this object. A tale is a thing that happened, so it is
+ * Observed or, until it has been read against its record, Cited. Its label
+ * goes in `evidence.tale`. A pattern with no real incident behind it carries
  * "Needs a cautionary tale" in `review:` instead of an invented one.
  */
 const cautionaryTaleSchema = z.object({
@@ -564,18 +571,18 @@ const draftsSchema = z
   .optional();
 
 /**
- * What the notice above the opening story says is unverified. `text` is the
- * sentence, with {document} where the settling document is named; `sourceId`
- * links that name to its row in Sources.
+ * The evidence label on each of the three things above the fold, which have
+ * no lead-in to carry one the way an In the field entry does. Rendered as the
+ * same pill, beside the section's heading. Optional and per section: a
+ * section with no label shows none. A design consideration takes its label as
+ * a lead-in in the body instead, `- **Cited.** **The rule.**`.
  */
-const unverifiedSchema = z
-  .array(
-    z.object({
-      text: z.string().includes("{document}"),
-      document: z.string().min(1),
-      sourceId: z.string().min(1).optional(),
-    }),
-  )
+const sectionEvidenceSchema = z
+  .object({
+    tale: z.enum(EVIDENCE).optional(),
+    antiPattern: z.enum(EVIDENCE).optional(),
+    demo: z.enum(EVIDENCE).optional(),
+  })
   .optional();
 
 const relatedSchema = z.object({
@@ -676,7 +683,7 @@ export const frontmatterSchema = z
     whenToUse: z.string().min(1).optional(),
     considerations: z.array(considerationSchema).default([]),
     drafts: draftsSchema,
-    unverified: unverifiedSchema,
+    evidence: sectionEvidenceSchema,
 
     /* The incident the page opens with, and the one-sentence answer to it. */
     cautionaryTale: cautionaryTaleSchema.optional(),

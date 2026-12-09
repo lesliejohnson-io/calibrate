@@ -18,7 +18,7 @@ import { ExternalLink } from "@/components/ExternalLink";
 import { RelatedPatterns } from "@/components/RelatedPatterns";
 import { PatternAside } from "@/components/PatternAside";
 import { DraftTag } from "@/components/DraftTag";
-import { VerificationNotice } from "@/components/VerificationNotice";
+import { EvidenceTag } from "@/components/EvidenceTag";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TocDisclosure } from "@/components/TocDisclosure";
 import type { TocItem } from "@/components/PatternToc";
@@ -48,6 +48,7 @@ export default async function PatternPage({ params }: Props) {
   const relations = getRelations(p);
   const body = p.body;
   const drafts = p.drafts ?? {};
+  const evidence = p.evidence ?? {};
 
   /* The home page section this pattern sits in. The breadcrumb links to it
      there: the sections have no pages of their own. */
@@ -119,8 +120,6 @@ export default async function PatternPage({ params }: Props) {
           <p className="lede">{p.intent}</p>
         </header>
 
-        {p.unverified && <VerificationNotice items={p.unverified} sources={p.sources} />}
-
         {tale && (
           <CautionaryTale
             tale={tale}
@@ -128,6 +127,7 @@ export default async function PatternPage({ params }: Props) {
             citesInline={p.taleCitesInline}
             numbers={p.citations}
             draft={drafts.tale}
+            evidence={evidence.tale}
           />
         )}
 
@@ -142,7 +142,8 @@ export default async function PatternPage({ params }: Props) {
                 Anti-pattern
               </p>
               <h2 id="anti-pattern" className="section-head">
-                {p.antiPattern} <DraftTag when={drafts.antiPattern} />
+                {p.antiPattern} <DraftTag when={drafts.antiPattern} />{" "}
+                <EvidenceTag level={evidence.antiPattern} />
               </h2>
               {/* Escaped and cited upstream; paragraphs so an anti-pattern
                   with a downstream cost to describe can take two. */}
@@ -179,9 +180,10 @@ export default async function PatternPage({ params }: Props) {
                 section is labelled rather than titled — so the note line
                 above it carries one, and exists for the tag alone on a
                 drafted demo with nothing to qualify. */}
-            {(p.demoNote || drafts.demo) && (
+            {(p.demoNote || drafts.demo || evidence.demo) && (
               <p className="section-note section-note-lead demo-note">
                 <DraftTag when={drafts.demo} />
+                <EvidenceTag level={evidence.demo} />{" "}
                 {p.demoNote}
               </p>
             )}

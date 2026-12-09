@@ -13,8 +13,8 @@ reversibility: irreversible
 autonomy: [1, 4]
 domains: [drone, aviation]
 
-status: draft
-updated: "2026-12-04"
+status: reviewed
+updated: "2026-12-09"
 
 steps:
   - title: "Fault occurs"
@@ -67,20 +67,12 @@ cautionaryTale:
     No one was hurt.
   sourceId: ntsb-chi06ma121
 
-# Which of the sections above the fold are freshly written and unchecked.
-drafts:
-  tale: true
-  antiPattern: true
-  demo: true
-  examples: true
-
-# The notice above the opening story.
-unverified:
-  - text: "The opening story, the anti-pattern and the demo on this page have not yet been checked against {document}, the documents that would settle them. Treat their details as unconfirmed until then."
-    document: "NTSB brief CHI06MA121 and Safety Recommendations A-07-70 through A-07-86"
-    sourceId: ntsb-chi06ma121
-  - text: "The Lion Air 610 entry under In the field rests on secondary reporting and has not yet been checked against {document}, the report that would settle it."
-    document: "the KNKT final report"
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
+  antiPattern: cited
+  demo: cited
 
 therefore: >-
   Name the fault itself, not just its symptoms, and record it so it reaches
@@ -112,7 +104,7 @@ sources:
     year: 2007
     url: "https://www.ntsb.gov/safety/safety-recs/RecLetters/A07_70_86.pdf"
     type: incident-report
-    note: "Observed, and the source for the opening story. The brief was adopted October 31, 2007; the recommendation letter covering unmanned aircraft ground control stations was issued alongside it. Not yet read against this page: every figure in the tale and the anti-pattern above is drafted from the brief supplied with the rewrite, and review/DRAFTS.md lists what has to be checked. The reason this incident replaced a flight-deck one is that the cause here was a control's meaning changing underneath the operator — the strongest possible case of symptoms arriving without a nameable cause."
+    note: "Observed, and the source for the opening story. The brief was adopted October 31, 2007; the recommendation letter covering unmanned aircraft ground control stations was issued alongside it. Not yet read against this page: every figure in the tale and the anti-pattern above is drafted from the brief supplied with the rewrite. The reason this incident replaced a flight-deck one is that the cause here was a control's meaning changing underneath the operator — the strongest possible case of symptoms arriving without a nameable cause."
   - id: airlineratings-knkt
     title: "Lion Air MAX report finds Boeing, airline, pilots contributed to tragedy"
     author: "AirlineRatings"
@@ -159,7 +151,7 @@ sources:
 
 ## In the field
 
-**Observed · Aviation.** Lion Air 610. The crew had the stick shaker, disagreeing instruments and runaway trim, but no alert named the faulty sensor behind them.[cite:airlineratings-knkt][cite:leeham-jt610]
+**Illustrative · Aviation.** Lion Air 610. The crew had the stick shaker, disagreeing instruments and runaway trim, but no alert named the faulty sensor behind them.[cite:airlineratings-knkt][cite:leeham-jt610]
 
 **Observed · Aviation.** The 777's crew alerting pairs each message with a checklist indicator: the icon sits beside the message while its checklist is outstanding and clears once it is done, so the alert carries its response rather than just its name.[cite:mit-16422]
 

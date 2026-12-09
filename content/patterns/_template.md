@@ -149,6 +149,15 @@ examples: []
 #   considerations: true
 #   examples: true
 
+# evidence: the evidence label on the three things above the fold, which have
+# no lead-in to carry one. observed | cited | illustrative | speculative. Leave
+# a section out to show no label. In the field entries and design
+# considerations take theirs as a lead-in in the body instead.
+# evidence:
+#   tale: cited
+#   antiPattern: cited
+#   demo: cited
+
 # --- Learning log -----------------------------------------------------------
 # openQuestions renders as the "Open questions" block. It shows whenever
 # there is at least one question; set showOpenQuestions: false to keep them in

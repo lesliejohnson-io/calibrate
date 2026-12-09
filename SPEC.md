@@ -168,7 +168,7 @@ Top to bottom:
 5. **Without / With.** Existing component, unchanged.
 6. **When to use / When not to use.** Two columns on desktop, stacked on mobile. Each is a short list tied to risk and reversibility.
 7. **Design considerations.** A list where every item is a **bold imperative rule** followed by 1–2 sentences. Target 3–6 items.
-8. **In the field.** Example cards. Each card has: domain chip, image (optional), caption, source link, and a label that is either **Observed** (a real system or incident) or **Speculative** (the author's concept). The Observed/Speculative distinction is required, because it keeps the library honest while examples are still being collected.
+8. **In the field.** Example cards. Each card has: domain chip, image (optional), caption, source link, and an evidence label: **Observed**, **Cited**, **Illustrative** or **Speculative**, as defined in `lib/schema.ts`. The label is required, because it keeps the library honest about how well each claim is sourced.
 9. **Related patterns.** Cards grouped by relationship type ("Requires", "Complements", "In tension with"…), each with its one-sentence note. Include incoming relationships too: if pattern B lists A, show B on A's page.
 10. **Elsewhere.** Cross-references to other libraries: name, library and note, linking out. Omit the section when it's empty.
 11. **Sources.** A numbered list grouped by type. When there are no sources, render nothing in production and a dev-only reminder in development.
@@ -190,9 +190,11 @@ Top to bottom:
 | Status | Meaning | Shown publicly? |
 |---|---|---|
 | `seed` | Name + intent only | Hidden by default; a filter can reveal it |
-| `draft` | Mechanism + problem written, few sources | Yes, with a muted badge |
-| `reviewed` | All sections filled, ≥3 sources, ≥1 Observed example | Yes, with a muted badge |
-| `stable` | Reviewed, plus revisited after real-world use or feedback | Yes, no badge |
+| `draft` | Considerations, demo or structure not settled | Yes, with a muted badge |
+| `reviewed` | Design content settled and self-consistent | Yes, with a muted badge |
+| `stable` | Unchanged across a material revision, and used in a real design review | Yes, no badge |
+
+Status tracks design content only. Sourcing is tracked per claim by evidence label (Observed, Cited, Illustrative, Speculative; see `lib/schema.ts`).
 
 Seeds let the author add candidate patterns to the repo without making the public library look thin.
 

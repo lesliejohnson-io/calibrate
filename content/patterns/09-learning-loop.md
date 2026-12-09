@@ -13,8 +13,8 @@ reversibility: irreversible
 autonomy: [1, 4]
 domains: [maritime, aviation]
 
-status: draft
-updated: "2026-12-04"
+status: reviewed
+updated: "2026-12-09"
 
 steps:
   - title: "Operator notices"
@@ -64,26 +64,12 @@ cautionaryTale:
     lights on the bridge became a legal requirement.
   sourceId: sheen-report
 
-# Which of the sections above the fold are freshly written and unchecked.
-# This page had no opening, no solution sentence, no considerations and no
-# demo before this pass, so everything except the mechanism is new.
-drafts:
-  tale: true
-  antiPattern: true
-  demo: true
-  considerations: true
-  examples: true
-
-# The notice above the opening story.
-unverified:
-  - text: "The opening story, the anti-pattern, the demo and the Herald entry under In the field have not yet been checked against {document}, the report that would settle them. Treat their details as unconfirmed until then."
-    document: "the Sheen Report"
-    sourceId: sheen-report
-  - text: "The ASRS entry under In the field and the two design considerations that cite it have not yet been checked against {document}, the document that would settle them."
-    document: "the ASRS Program Briefing"
-    sourceId: asrs-briefing
-  - text: "The design considerations on counting repeats and on treating workarounds as reports are {document}, with no source behind them yet."
-    document: "this library's own reasoning"
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
+  antiPattern: cited
+  demo: cited
 
 therefore: >-
   Make reporting cheaper than staying silent, route every report to someone
@@ -117,7 +103,7 @@ sources:
     year: 1987
     url: "https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf"
     type: incident-report
-    note: "Observed, and the source for the opening story and the anti-pattern. Not yet read against this page: both are drafted from the rewrite brief, and review/DRAFTS.md lists what to check. The reason this incident opens the pattern is that the loop failed at its middle rather than at its intake - the report was filed, in writing, with the fix named in it."
+    note: "Observed, and the source for the opening story and the anti-pattern. Not yet read against this page: both are drafted from the rewrite brief. The reason this incident opens the pattern is that the loop failed at its middle rather than at its intake - the report was filed, in writing, with the fix named in it."
   - id: bea-af447
     title: "BEA Final Report — Air France Flight AF447, Rio de Janeiro to Paris"
     year: 2012
@@ -145,19 +131,19 @@ openQuestions:
 
 ## Design considerations
 
-- **Make reporting cost less than silence.** One step, from where the work happens, with no blame.[cite:asrs-briefing]
+- **Cited.** **Make reporting cost less than silence.** One step, from where the work happens, with no blame.[cite:asrs-briefing]
 - **Route to someone who can change it.** A report that only reaches a file is a record, not a loop.
-- **Count repeats, not just reports.** Group similar reports so a pattern shows up as one.
-- **Close the loop visibly.** Show reporters what changed, or why nothing did. People stop reporting when reports vanish.[cite:asrs-briefing]
-- **Treat workarounds as reports.** A workaround means the design failed quietly.
+- **Speculative.** **Count repeats, not just reports.** Group similar reports so a pattern shows up as one.
+- **Cited.** **Close the loop visibly.** Show reporters what changed, or why nothing did. People stop reporting when reports vanish.[cite:asrs-briefing]
+- **Speculative.** **Treat workarounds as reports.** A workaround means the design failed quietly.
 
 ## In the field
 
-**■ Without it · Maritime:** [Herald of Free Enterprise](#tale) (1987). Requests for bridge door indicators were dismissed before the capsizing.[cite:sheen-report]
+**Cited · Maritime.** [Herald of Free Enterprise](#tale) (1987). Requests for bridge door indicators were dismissed before the capsizing.[cite:sheen-report]
 
-**■ Without it · Aviation:** Air France 447. Repeated unreliable-airspeed events were reported, but the feedback never reached training.[cite:bea-af447] It is the opening story on [Graceful Degradation](/patterns/graceful-degradation).
+**Observed · Aviation.** Air France 447. Repeated unreliable-airspeed events were reported, but the feedback never reached training.[cite:bea-af447] It is the opening story on [Graceful Degradation](/patterns/graceful-degradation).
 
-**● Applies the pattern · Aviation:** NASA ASRS. Confidential, non-punitive reporting, analyzed and published back to pilots through CALLBACK.[cite:asrs-briefing]
+**Cited · Aviation.** NASA ASRS. Confidential, non-punitive reporting, analyzed and published back to pilots through CALLBACK.[cite:asrs-briefing]
 
 ## Notes
 

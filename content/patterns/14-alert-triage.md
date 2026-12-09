@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [industrial, aviation]
 
 status: reviewed
-updated: "2026-12-04"
+updated: "2026-12-09"
 
 steps:
   - title: "Condition detected"
@@ -96,7 +96,7 @@ sources:
     year: 1979
     url: "https://www.tmia.com/sites/tmia.com/files/media/Presidents-Commission.pdf"
     type: incident-report
-    note: "Observed. The Commission's own report, which describes the first alarm followed by a cascade of alarms that numbered 100 within minutes, and quotes operator Craig Faust telling the Commission he would have liked to have thrown away the alarm panel because it was not giving useful information. It also describes a control room where alarms sound or flash many times each hour as a matter of routine. Scanned copy hosted by TMI Alert; the printer delay is not in this report and stays on the Metropolitan Edison testimony. The linked copy is partial: 86 pages holding the Preface, the Account of the Accident and the Glossary, without the Overview. The design consideration quoting the report (\"there was no system for suppressing the unimportant signals so that operators could concentrate on the significant alarms\") is from the Overview, under Causes of the Accident, and was read in the pddoc.com transcription (https://www.pddoc.com/tmi2/kemeny/causes_of_the_accident.htm), not in this copy. The same sentence says more than 100 alarms went off in the first few minutes."
+    note: "Observed. The Commission's own report, which describes the first alarm followed by a cascade of alarms that numbered 100 within minutes, and quotes operator Craig Faust telling the Commission he would have liked to have thrown away the alarm panel because it was not giving useful information. It also describes a control room where alarms sound or flash many times each hour as a matter of routine. Scanned copy hosted by TMI Alert; the printer delay is not in this report and stays on the Metropolitan Edison testimony. The linked copy is partial: 86 pages holding the Preface, the Account of the Accident and the Glossary, without the Overview."
   - id: nrc-printer
     title: "Metropolitan Edison testimony on the Three Mile Island alarm printer delay"
     author: "William P. Hamilton and Robert W. Keaten, for Metropolitan Edison"
@@ -115,6 +115,13 @@ sources:
     url: "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-large-aeroplanes-cs-25?page=42"
     type: standard
     note: "Observed. The three-level hierarchy, the reserved colours, and the requirement that Warnings and Cautions reach the crew through at least two senses. The pattern as a certification requirement."
+  - id: nureg-0700-r3
+    title: "Human-System Interface Design Review Guidelines (NUREG-0700, Revision 3)"
+    author: "U.S. Nuclear Regulatory Commission, Office of Nuclear Regulatory Research"
+    year: 2020
+    url: "https://www.nrc.gov/regulations-legislation/nureg-series-publications/publications-prepared-by-nrc-staff/human-system-interface-design-review-guidelines-nureg-0700/r3"
+    type: standard
+    note: "Observed. Published July 2020; ADAMS ML20162A214. Section 4, Alarm System, read against each design consideration on this page. Guidelines cited, by number and title as printed: 4.1.2-6 First-Out Processing; 4.1.2-9 Logical Consequences Processing, whose Additional Information asks that operators be aware the consequence alarm conditions were generated but not presented; 4.1.3-1 Prioritization Criteria, priority by urgency (immediacy of required action); 4.1.3-2 Access to Suppressed Alarms; 4.1.3-3 Filtered Alarms, which contrasts filtered (eliminated) with suppressed; 4.1.5-1 Alarm Recording; 4.2.3-1 Indication of Alarm Status, unique presentations for unacknowledged, acknowledged and cleared; 4.2.3-2 Unacknowledged Alarm Indication, visual and audible; 4.2.6.1-2 Coding Dimension Discriminability; 4.2.6.1-3 Single Coding Dimensions, with the flash-rate example; 4.2.6.2-2 Redundant Priority Coding, e.g. color and location for alarms that require rapid action; 4.2.6.2-8 Suppressed Visual Codes, presented automatically once more important alarms are addressed, with no need to remember to request them. Written for nuclear power plant control rooms."
   - id: mit-16422
     title: "16.422 Human Supervisory Control of Automated Systems — alerting systems"
     author: "MIT OpenCourseWare"
@@ -131,18 +138,17 @@ review:
   - "Demo: sound is in the mechanism (step 03) and in the design considerations, and the demo makes none. If it should, it has to be opt-in."
 
 openQuestions:
-  - "The process industry's alarm management standard, ISA-18.2, is closer to a warehouse or plant control room than a flight deck, and it's where alarm rationalization and grouping are actually specified. It hasn't been pulled yet."
   - "Whether ranking survives a cascade. Three levels work on a flight deck partly because the number of possible alerts is limited and certified in advance. A plant or a robot fleet can generate thousands, and then the ranking has to be computed, not assigned ahead of time."
 ---
 
 ## Design considerations
 
-- **Define levels by what the person must do.** Warning: act now. Caution: act soon. Advisory: be aware.[cite:easa-cs25-1322]
-- **Reserve the colors.** Red and amber each mean one thing and are used for nothing else.[cite:easa-cs25-1322]
-- **Use two senses for anything urgent.** Above Advisory, pair the visual alert with sound or touch.[cite:easa-cs25-1322]
-- **Group consequences under their cause.** This is the step most often skipped, and it's the difference between a hundred alarms and one.
-- **Suppress what doesn't matter.** At Three Mile Island, the President's Commission found, "there was no system for suppressing the unimportant signals so that operators could concentrate on the significant alarms."[cite:tmi-commission]
-- **Keep the record live.** At Three Mile Island the alarm printer fell more than two and a half hours behind. A log that lags is history, not status.[cite:nrc-printer]
+- **Observed.** **Define levels by what the operator must do.** Warning: act now. Caution: act soon. Advisory: be aware.[cite:easa-cs25-1322][cite:nureg-0700-r3] (4.1.3-1)
+- **Observed.** **Code one dimension at a time.** Each coding technique carries exactly one dimension of the classification. If flash rate shows alarm state, it cannot also show urgency. Reserving red and amber is one case of this rule, not the rule itself.[cite:nureg-0700-r3] (4.2.6.1-2, 4.2.6.1-3)
+- **Observed.** **Make urgency redundant across two visual codes.** Anything needing immediate action is coded twice over, by colour and by position. Two senses is a separate rule, and it belongs to state rather than urgency.[cite:nureg-0700-r3] (4.2.6.2-2)
+- **Observed.** **Group consequences under their cause.** When a consequence alarm is held back, the operator is told it was generated and not shown.[cite:nureg-0700-r3] (4.1.2-9, 4.1.2-6) **Speculative.** This is the step most often skipped, and it's the difference between a hundred alarms and one.
+- **Observed.** **Distinguish suppressing from filtering.** A suppressed alarm is withheld from the display and stays retrievable. A filtered alarm is eliminated, which is defensible only for a message with no operational significance at all. Suppressed indications return on their own once the louder alarms are handled; no one should have to remember to ask for them.[cite:nureg-0700-r3] (4.1.3-2, 4.1.3-3, 4.2.6.2-8)
+- **Observed.** **Keep the record live.** At Three Mile Island the alarm printer fell more than two and a half hours behind. A log that lags is history, not status.[cite:nrc-printer] Unacknowledged, acknowledged and cleared each carry a distinct presentation, and a new, unacknowledged alarm is signalled both visually and audibly.[cite:nureg-0700-r3] (4.2.3-1, 4.2.3-2, 4.1.5-1)
 
 ## In the field
 

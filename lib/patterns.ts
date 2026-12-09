@@ -211,10 +211,11 @@ function splitBody(markdown: string): Body {
 /**
  * An example's lead-in, `**Observed · Driving.**`, written as markdown so the
  * content stays plain text. On the page the evidence level becomes the same
- * outlined pill the About page defines (solid, dotted or dashed), and the
+ * outlined pill the About page defines (solid, solid-and-dotted, dotted or
+ * dashed), and the
  * domain stays bold beside it.
  */
-const EVIDENCE_LEAD = /<strong>(Observed|Illustrative|Speculative)(?:\s*·\s*([^<]*?))?\.?<\/strong>/g;
+const EVIDENCE_LEAD = /<strong>(Observed|Cited|Illustrative|Speculative)(?:\s*·\s*([^<]*?))?\.?<\/strong>/g;
 
 function evidencePills(html: string): string {
   return html.replace(EVIDENCE_LEAD, (_match, level: string, domain?: string) => {
