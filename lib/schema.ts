@@ -333,7 +333,7 @@ export const STATUS_DEFINITIONS: Record<Status, string> = {
  */
 export const EVIDENCE_DEFINITIONS: Record<Evidence, string> = {
   observed: "A real system or official record, checked against the document.",
-  cited: "An official record is cited, and has not yet been read against.",
+  cited: "An original source is cited, and has not yet been read against.",
   illustrative: "Known only from news reports or other secondary accounts.",
   speculative: "This library's own reasoning.",
 };
@@ -746,6 +746,13 @@ export const frontmatterSchema = z
      * do.
      */
     antiPattern: z.string().min(1).optional(),
+
+    /**
+     * Support for the anti-pattern's name, where a source gives it: one line
+     * under the heading, with its own inline label (`**Observed.**`) and
+     * `[cite:]`. The description below it keeps `evidence.antiPattern`.
+     */
+    antiPatternNote: z.string().min(1).optional(),
 
     /**
      * Show built interface screens in place of the box diagram. Patterns

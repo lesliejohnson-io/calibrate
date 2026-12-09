@@ -77,6 +77,25 @@ to argue against.
 **Do name institutions, companies, agencies and officials acting in an official
 capacity** — the investigating body, the manufacturer, the coroner who wrote the
 report. Those are accountable entities, and naming them is part of the provenance.
+
+## Incidents
+
+An incident is identified by the source id of the record that investigated it,
+in `content/sources.yml`. That entry may also carry an `incident` slug,
+`name-YYYY`, for review notes and checks that need a short handle. A slug is
+added only where the incident has its own source entry. Pages reference the
+source id, never the slug.
+
+**No incident opens more than one pattern page.** When a new opening story
+displaces an incident that already opens another page, the displaced incident
+moves to that page's In the field. The build fails if two opening stories rest
+on the same incident.
+
+**An incident is dated by the event the pattern is about, not by the date of
+death.** Where the two differ, say which is being used. The opening story's
+dateline and the slug's year are both the event's date, and the build warns if
+they disagree. A report's date is not the incident's date either: a coroner's
+report of 2019 on an operation of 2015 dates the incident 2015.
 ---
 
 ## 3. Content model (frontmatter)

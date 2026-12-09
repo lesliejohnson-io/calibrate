@@ -39,6 +39,369 @@ entries:
     class: checks-changed
     scope: list
     patterns:
+      - learning-loop
+    summary: >
+      Learning Loop's anti-pattern, Reported and Forgotten, is rewritten: the
+      problem is raised by the people closest to it and answered no, because
+      the cost of nothing happening appears in no budget. A new
+      consideration, "A closed loop counts the refusals", asks that declines
+      be tracked alongside reports.
+    consequence: >
+      A reporting channel that answered every report, but answered no every
+      time, could pass review under the earlier anti-pattern and
+      considerations. It now fails.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - learning-loop
+    summary: >
+      Checked against the Sheen Report, mv Herald of Free Enterprise: Report
+      of Court No. 8074, Formal Investigation (24 July 1987), read in part:
+      1.1, sections 10 to 21 and the Questions and Answers. Now Observed: the
+      opening story, and the facts under the new consideration on the 1985
+      and 1986 requests for bridge indicators (18.4 to 18.7). The death toll
+      is corrected from 193 to the court's finding of at least 188 (Questions
+      and Answers, Q2(b)).
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - alert-triage
+    summary: >
+      Alert Triage's opening story no longer cites the NRC's Backgrounder on
+      the Three Mile Island Accident, which is unread and not original. Its
+      claims now rest on the Kemeny Commission's report, The Need for Change:
+      The Legacy of TMI (30 October 1979), which is original and not yet
+      read, so the story is labelled Cited, as is the Three Mile Island entry
+      under In the field. The clause that about half the core melted is
+      removed: it rested only on the backgrounder.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - operator-to-operator-handover
+    summary: >
+      Operator-to-Operator Handover's anti-pattern, Lost at Shift Change, is
+      rewritten: the facts needed to prevent the accident are all written
+      down, in separate records, with nothing linking them and no index that
+      answers the operator's question. A new consideration, "Index the record
+      the way the question gets asked", asks that the record be filed by the
+      question an operator asks, such as what is isolated right now.
+    consequence: >
+      A handover design whose records were complete but filed by trade,
+      location or room, with no index answering what is isolated now, could
+      pass review under the earlier anti-pattern. It now fails.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - operator-to-operator-handover
+    summary: >
+      Checked against The Public Inquiry into the Piper Alpha Disaster (Lord
+      Cullen, Cm 1310, November 1990), read in part: Volume One, chapters 1
+      and 11. Now Observed: the opening story; the Piper Alpha entry under In
+      the field, on the valve removal and the uncross-referenced permits
+      (1.5, 11.4), which no longer rests on JESIP; and the facts under the
+      new consideration on how the permits were filed (11.4). The death toll
+      is now Cullen's 165 for the personnel on Piper, in place of 167 from
+      secondary sources. The JESIP, BTW and FSA summaries are no longer
+      cited.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - mode-awareness
+    summary: >
+      Mode Awareness's anti-pattern, Silent Mode Switch, is rewritten: one
+      control and one window serve two modes, a value valid in both carries
+      no sign of its mode, and the check the design asks for cannot be made
+      on the display it names. A new consideration, "Keep one gesture from
+      meaning two magnitudes", asks that a control serving more than one mode
+      not produce different magnitudes for the same movement.
+    consequence: >
+      A design whose shared control changes magnitude between modes, or
+      whose operator is told to check a value on a display that does not show
+      it, could pass review under the earlier anti-pattern and
+      considerations. It now fails.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - mode-awareness
+    summary: >
+      Checked against the Official Report of the Commission of Investigation
+      into the accident on 20 January 1992 near Mont Sainte-Odile of the
+      Airbus A320 F-GGED (26 November 1993), the commission's own English
+      version, read in part: synopsis, 1.2, 116.13, 3.1, 21.4 and 22.332 to
+      22.344. Now Observed: the opening story; the anti-pattern's note that
+      the error is almost undetectable from the displayed value (22.335); and
+      the facts under "Never give two modes the same format" (22.335), "Show
+      the target where the operator checks the result" (22.343), "Don't rely
+      on a word in a status row" (22.342) and the new "Keep one gesture from
+      meaning two magnitudes" (22.335). The rules themselves stay
+      Speculative, and the commission's recommendations, not read, stay
+      Cited.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: all
+    summary: >
+      The hand-kept incident index is retired. Each incident is now
+      identified by the source id of the record that investigated it, and
+      fifteen manifest entries carry a short incident slug, name-YYYY, where
+      the incident has its own source entry. Two of the index's rules move to
+      the spec and the build: no incident opens more than one pattern page,
+      and an incident is dated by the event the pattern is about, not by the
+      date of death. The URL of NTSB Safety Recommendation A-07-65 through -69
+      was checked and serves the letter that was read.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - appropriate-friction
+      - alert-triage
+    summary: >
+      Appropriate Friction's opening story, on the Therac-25, is labelled
+      Cited: it rests on Leveson and Turner's investigation, which is original
+      and has not been read against the page. The NRC's Backgrounder on the
+      Three Mile Island Accident, cited on Alert Triage, is recorded as not
+      read; the part previously recorded as read was written rather than
+      taken from a reading.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - handoff
+      - graceful-degradation
+      - appropriate-friction
+    summary: >
+      The source manifest records reads as full, partial or no, and a partial
+      read names the part read. The build accepts Observed only on an original
+      source read in full, or read in part where the page's source note names
+      that part, and Cited on any original source, whatever its kind. Cited
+      now means an original source cited and not yet read against, not only
+      an official record. NUREG-0700 Rev 3 is a partial read (section 4), as is
+      the CIAF report (p. 25, section 2.3.1); MAR-97/01 and both NTSB
+      recommendation letters are full reads; Leveson and Turner on the
+      Therac-25 is not read, so Appropriate Friction's three Therac-25 claims
+      are Cited until it is. Handoff's death toll stays Observed, resting on
+      the part of the CIAF report that was read, and its source note now says
+      so. Graceful Degradation's anti-pattern name, Silent Step-Down, gains an
+      Observed note: MAR-97/01 calls the result a single-point, "silent"
+      failure mode.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - explainable-fault
+    summary: >
+      Explainable Fault's opening story is rewritten around what made the
+      Nogales Predator B accident unrecoverable: a working console, an engine
+      that could have been restarted, and a pilot who could not find out why
+      the aircraft was descending. Its anti-pattern, Symptoms Without a Cause,
+      is rewritten to match: faults arriving as readings and undifferentiated
+      warnings, one tone for all of them, and no report at all when the fault
+      is in the control system itself.
+    consequence: >
+      A design that reported faults through a shared tone and unranked
+      warnings, or that said nothing when its own controls failed, could pass
+      review under the earlier anti-pattern, which described only a symptom
+      shown without its cause. It now fails.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - explainable-fault
+      - alert-triage
+      - learning-loop
+      - graceful-degradation
+      - mode-awareness
+      - return-of-control
+    summary: >
+      Checked against the NTSB's Safety Recommendation letters of 24 October
+      2007 on the Nogales Predator B accident, A-07-70 through -86 to U.S.
+      Customs and Border Protection and A-07-65 through -69 to the Federal
+      Aviation Administration, both read in full. Explainable Fault's opening
+      story is now Observed, and Alert Triage, Learning Loop, Graceful
+      Degradation, Mode Awareness and Return of Control gain Predator B
+      entries under In the field. The accident brief, CHI06MA121, which the
+      page previously cited, has not been read.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - graceful-degradation
+    summary: >
+      Graceful Degradation gains a design consideration, "Make the
+      cross-check independent": a comparison catches a failure only if the
+      thing comparing does not share an input with the thing compared. Its
+      anti-pattern, Silent Step-Down, is rewritten as a general description:
+      the step-down is announced on the component that degraded, too small,
+      too brief or too remote to catch, while the operator's display carries
+      on unchanged.
+    consequence: >
+      A design whose fallback was checked only by a comparison against
+      something sharing its inputs passed review under the earlier
+      considerations, and now fails "Make the cross-check independent".
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - graceful-degradation
+      - appropriate-friction
+      - alert-triage
+      - mode-awareness
+    summary: >
+      Checked against NTSB/MAR-97/01, Grounding of the Panamanian Passenger
+      Ship Royal Majesty on Rose and Crown Shoal near Nantucket,
+      Massachusetts, June 10, 1995 (adopted 2 April 1997), read in full.
+      Graceful Degradation's opening story is rewritten from it and is now
+      Observed, as is its new consideration. Appropriate Friction and Alert
+      Triage gain Royal Majesty entries under In the field. Mode Awareness
+      cites its account of Air Inter 148 as Illustrative, a secondary account
+      while the French report is unread.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - alert-triage
+    summary: >
+      Alert Triage's "Make urgency redundant" corrected. It said nuclear
+      control-room guidance reserves sound for alarm state, citing NUREG-0700
+      4.2.6.2-2, which covers color and location only. It now says the
+      guidance pairs color with position for urgency, and uses sound to mark
+      new and unacknowledged alarms, with the option to drop it under heavy
+      load for anything that does not need immediate action (4.2.6.2-2,
+      4.2.6.3-1).
+    consequence: >
+      A review that treated sound on an urgent alarm as a misuse of a channel
+      reserved for alarm state applied a reading the guidance does not
+      support. Under the guidance, sound marks new alarms, and may be dropped
+      under load only for alarms that do not need immediate action.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - handoff
+      - glass-box
+      - graceful-degradation
+      - appropriate-friction
+      - capability-disclosure
+      - provenance-log
+      - learning-loop
+      - explainable-fault
+      - readiness-check
+      - operator-to-operator-handover
+      - alert-triage
+      - mode-awareness
+    summary: >
+      Source manifest gains an `original` field: whether a source is the body
+      that investigated the event, or the original investigator or study. The
+      build now accepts Observed only on a read source that is original.
+      Relabels: Explainable Fault's 777 entry (MIT course notes) and Operator-
+      to-Operator Handover's Piper Alpha entry (JESIP's summary of the Cullen
+      inquiry) become Illustrative; Mode Awareness's Air Inter entry becomes
+      Cited, as the F-GGED report has not been read; Learning Loop's ASRS
+      entry becomes Observed; Alert Triage's printer figure is attributed as
+      an intervenor's contention and labelled Illustrative. Nineteen design
+      considerations split into rule and fact, the rule Speculative unless
+      its source states it, the fact at its source's grade, and five of
+      Handoff's considerations gain citations to sources already listed.
+
+  - date: 2026-12-09
+    class: verified
+    scope: list
+    patterns:
+      - readiness-check
+      - graceful-degradation
+      - operator-to-operator-handover
+    summary: >
+      Checked against the Regulation 28 Report to Prevent Future Deaths, ref.
+      2019-0037 (Senior Coroner for the City of Newcastle upon Tyne, 25 January
+      2019), read in the original scan: Readiness Check's opening story, and
+      the new Freeman Hospital entries under In the field on Graceful
+      Degradation and Operator-to-Operator Handover.
+
+  - date: 2026-12-09
+    class: editorial
+    scope: list
+    patterns:
+      - readiness-check
+      - graceful-degradation
+      - operator-to-operator-handover
+    summary: >
+      Readiness Check's opening story rewritten, with its closing reading
+      labelled Speculative. Graceful Degradation and Operator-to-Operator
+      Handover each gain a Freeman Hospital entry under In the field, on the
+      missing conversion plan and on the proctors' departure; both pages now
+      carry the Surgical domain.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - alert-triage
+    summary: >
+      Alert Triage's urgency consideration rewritten as "Make urgency
+      redundant": anything needing immediate action is coded twice over, and
+      the two channels follow the environment. NUREG-0700 4.2.6.2-2 pairs
+      color with position; EASA CS-25 requires an aural signal alongside the
+      visual for warnings and cautions. Replaces "Make urgency redundant
+      across two visual codes", which contradicted the page's own CS-25 entry.
+    consequence: >
+      A review that failed a design for pairing sound with urgent alerts, under
+      the earlier rewrite, applied a criterion that no longer stands. The check
+      is now redundancy, in whichever two channels suit the room.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - handoff
+      - glass-box
+      - graceful-degradation
+      - appropriate-friction
+      - capability-disclosure
+      - provenance-log
+      - learning-loop
+      - explainable-fault
+      - readiness-check
+      - return-of-control
+      - operator-to-operator-handover
+      - stop-anywhere
+      - mode-awareness
+    summary: >
+      Source manifest added (content/sources.yml): every source the library
+      lists, by kind and by whether it has been read, with a build check that
+      warns when a label claims more than its sources support. Handoff's
+      opening story now labels each claim inline. Appropriate Friction's 737
+      FMC entry, which rests on a simulator tutorial, is now Illustrative.
+      Stop Anywhere cites the IDEC datasheet and the Schneider Electric FAQ as
+      what they are, and its three considerations resting on them are
+      Illustrative. Twenty-eight unlabelled design considerations labelled:
+      Speculative where they cite nothing, Illustrative where they rest on a
+      wiki, news or a manufacturer's account of a standard, and Observed for
+      Return of Control's GM TechLink consideration.
+
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
       - alert-triage
     summary: >
       Three design considerations on Alert Triage rewritten against NUREG-0700
@@ -50,7 +413,7 @@ entries:
     consequence: >
       A review that passed a design for reserving red and amber, for pairing
       sound with urgent alerts, or for suppressing unimportant alarms was
-      applying the old criteria. Under the new ones, colour reservation is one
+      applying the old criteria. Under the new ones, color reservation is one
       case of single-dimension coding, urgency needs two visual codes, and a
       suppressed alarm has to stay retrievable and return on its own.
 

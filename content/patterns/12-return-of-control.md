@@ -98,6 +98,13 @@ openQuestions:
   - "Should a machine ever resume a function the person has overridden without being asked? The industrial answer is no: reset is manual, at the machine. Driving assistance says yes, on a visible condition. The difference probably comes down to how often people want the function back."
 
 sources:
+  - id: ntsb-a-07-70
+    title: "Safety Recommendation A-07-70 through -86 (to U.S. Customs and Border Protection)"
+    author: "National Transportation Safety Board"
+    year: 2007
+    url: "https://www.ntsb.gov/safety/safety-recs/RecLetters/A07_70_86.pdf"
+    type: incident-report
+    note: "Observed. Letter dated 24 October 2007, from the NTSB's investigation of the 25 April 2006 Predator B accident near Nogales; read in full. The crash site within 100 yards of a house (p. 2). The two nearly identical consoles, and the condition lever that locks the camera iris on PPO-2 and closes the fuel valve once PPO-2 has control (pp. 2–3). The lockup checklist, the transfer without it, and the fuel shutoff commanded on transfer (p. 4). The blank heads-up display, the unprioritised warnings on the heads-down display, the single tone for all fault conditions, the restart that a quick diagnosis should have allowed, and the system's failure to diagnose a lockup (pp. 4–5). The lost-link profile ending in a crash along the route (pp. 5–6). Battery power, the shed satellite link and transponder, and the descent below the TFR (pp. 6–7). Nine lockups in three months, two that day, power cycling, no traced source, and no logged corrective action (p. 9). Recommendations A-07-71 and -72 (p. 13). The accident brief, CHI06MA121, is a separate document and has not been read."
   - id: wa-face-71-171-2018
     title: "Warehouse Worker Crushed by Forks of Laser Guided Vehicle (FACE Report 71-171-2018)"
     author: "Washington State Department of Labor & Industries"
@@ -155,11 +162,11 @@ sources:
 
 ## Design considerations
 
-- **Stand back the moment the person acts.** One correction from the operator should stop the machine, not pause it until the next cycle. After the 737 MAX accidents, the fix was to let the system act only once per event.[cite:wikipedia-mcas]
-- **Make it obvious who's in command.** At any moment, the operator should be able to tell whether the machine or they are flying.
-- **Resume only on a deliberate act.** Industrial emergency stops require a manual reset at the point where the stop happened.[cite:idec-datasheet]
-- **If the machine resumes on its own, show the condition.** As GM documents it, Super Cruise resumes when a visible condition is met, and its light bar tells the driver what that condition is.[cite:gm-techlink]
-- **Give the person the last word.** A disagreement between a person and a machine should end in a decision, not a fight.
+- **Illustrative.** **Stand back the moment the person acts.** One correction from the operator should stop the machine, not pause it until the next cycle. After the 737 MAX accidents, the fix was to let the system act only once per event.[cite:wikipedia-mcas]
+- **Speculative.** **Make it obvious who's in command.** At any moment, the operator should be able to tell whether the machine or they are flying.
+- **Illustrative.** **Resume only on a deliberate act.** Industrial emergency stops require a manual reset at the point where the stop happened.[cite:idec-datasheet]
+- **Observed.** **If the machine resumes on its own, show the condition.** As GM documents it, Super Cruise resumes when a visible condition is met, and its light bar tells the driver what that condition is.[cite:gm-techlink]
+- **Speculative.** **Give the person the last word.** A disagreement between a person and a machine should end in a decision, not a fight.
 
 ## In the field
 
@@ -172,6 +179,8 @@ sources:
 **Observed · Driving.** GM's TechLink describes Super Cruise's light bar as showing when it will resume: it pulses blue while the driver is steering, and the driver centres the car in the lane and waits for green before the system takes the wheel again.[cite:gm-techlink]
 
 **Illustrative · Industrial.** An IDEC datasheet, describing ISO 13850, says an emergency stop stays in force until someone resets it by hand, at the place where the stop was triggered.[cite:idec-datasheet]
+
+**Observed · Aviation.** **CBP Predator B, Nogales, 2006.** The lockup checklist required the pilot to match the control positions on the receiving console to those on the console being left, before transferring. He transferred without doing so, and the transfer itself commanded the fuel valve shut.[cite:ntsb-a-07-70] **Speculative.** Control changed hands on a release rather than on an agreement about state.
 
 ## Notes
 

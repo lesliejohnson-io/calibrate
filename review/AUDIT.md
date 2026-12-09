@@ -17,6 +17,29 @@ working copy, leaving only Mode Awareness. The item text below is verbatim:
 All 152 items were checked against the session's saved dump of the queue
 (which truncated long items at 230 characters); every one matches.
 
+## Superseded since, 2026-12-09
+
+Items below that only record whether a source has been read are superseded by
+`content/sources.yml`, which records each source's read state (full, partial
+with the part named, or no), and by the evidence label on each claim. Read the
+manifest for the current state; the items stay as the record of the time.
+
+Three are closed by reads since:
+
+- **3.1** Royal Majesty: NTSB/MAR-97/01 read in full. The opening story was
+  rewritten from it and is Observed.
+- **10.1** Nogales Predator B: the item names the accident brief, CHI06MA121,
+  and the A-07-70/-86 letter. The page no longer cites the brief, which has
+  not been read. It cites Safety Recommendations A-07-70 through -86 and
+  A-07-65 through -69, both read in full; the opening story was rewritten from
+  the first and is Observed.
+- **11.1** Freeman Hospital: the Regulation 28 report, ref. 2019-0037, read
+  in the original scan. The opening story was rewritten from it and is
+  Observed.
+
+The incident index has been retired. Its two rules are in
+SPEC.md, under Incidents, and its keys are the source ids in the manifest.
+
 ## Severity
 
 Assigned from the item's own text only. Nothing was looked up.

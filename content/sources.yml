@@ -1,0 +1,630 @@
+# Calibrate source manifest: every source any pattern page lists, once.
+#
+# The build checks the pages against this file (lib/sources.ts):
+#   - a source a page lists that is missing here fails the build;
+#   - an Observed claim is warned about unless its source is original (see
+#     `original` below) and read in full, or read in part where the page's
+#     source note names the part (see `read` below);
+#   - a Cited claim is warned about unless its source is original, whatever
+#     its kind.
+#
+# kind:
+#   official-record   an investigation, inquiry, court or regulator's record,
+#                     or a public body's own account of its own programme
+#   standard          a standard or regulation, read in an official text
+#   manufacturer      a maker's documentation of its own product, or of how
+#                     its product meets a standard (a secondary account of
+#                     that standard: claims about the standard itself are
+#                     Illustrative)
+#   news-secondary    news, trade press, professional bulletins, course notes
+#                     and other secondary accounts
+#   wiki-forum        Wikipedia, wikis, Q&A sites and forums
+#   tutorial-blog     tutorials, enthusiast sites and blogs
+#   research          peer-reviewed research and published books. Not one of
+#                     the kinds named when the manifest was asked for: added
+#                     because a paper is neither an official record nor a
+#                     news account. Research carries Observed only where it
+#                     is the original investigation or study, cited for its
+#                     own findings (original: true). Research recounting
+#                     someone else's investigation is Illustrative.
+#   (The library's own reasoning cites no source, so it has no entry here.
+#   It is labelled Speculative on the page.)
+#
+# read: whether the document itself has been read, on the evidence on record.
+#   full      read in full
+#   partial   read in part; `part` names the part read (a section, chapter or
+#             page range). An Observed claim may rest on it only where that
+#             part covers the claim, and the page's source note must name it.
+#   no        not read, or nothing on record either way
+#
+# original: whether the source is itself the body that investigated the event,
+#   or the original investigator or study, cited for its own findings. A
+#   publisher being official is not enough: a government programme's summary
+#   of someone else's inquiry is not original. Standards are original for
+#   their own text, and manufacturers for their own products; a maker's or
+#   vendor's account of a standard is not. News, wikis, forums, tutorials and
+#   blogs never are.
+#
+# incident: on the record that investigated an incident, a short handle,
+#   name-YYYY, with the year of the event the pattern is about (SPEC.md,
+#   Incidents). The source id stays the canonical identifier; the build fails
+#   if two opening stories rest on the same incident, and warns if a slug's
+#   year disagrees with the opening story's dateline.
+#
+# Keep this file current: add a source here when a page first lists it, and
+# change `read` when a document is read.
+
+sources:
+  # Official records
+  - id: aaic-b1816
+    title: "Aircraft Accident Investigation Report — China Airlines Airbus Industrie A300B4-622R B1816, Nagoya Airport, April 26, 1994"
+    publisher: "Aircraft Accident Investigation Commission, Ministry of Transport, Japan (English translation hosted by the FAA)"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note quotes the report throughout."
+  - id: aa965-findings
+    incident: cali-1995
+    title: "Findings — American Airlines Flight 965, Cali, Colombia"
+    publisher: "Aeronáutica Civil of Colombia (hosted by the FAA)"
+    kind: official-record
+    read: no
+    original: true
+    basis: "Note summarises the findings without quotes or section numbers."
+  - id: asrs-briefing
+    title: "ASRS Program Briefing"
+    publisher: "NASA Aviation Safety Reporting System"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note records specific figures (about 2,329 reports a week on data through December 2025). A public programme's account of itself."
+  - id: bea-af447
+    title: "BEA Final Report — Air France Flight AF447, Rio de Janeiro to Paris"
+    publisher: "Bureau d'Enquêtes et d'Analyses (hosted by the FAA)"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Learning Loop's note cites section 1.17.1.5.3.1 and section 2.4; Graceful Degradation's quotes the conclusions."
+  - id: bea-f-gged
+    incident: mont-sainte-odile-1992
+    title: "Official Report of the Commission of Investigation into the accident on 20 January 1992 near Mont Sainte-Odile (Bas-Rhin) of the Airbus A320 registered F-GGED operated by Air Inter"
+    publisher: "Commission of Investigation, Ministry of Transport and Tourism, France; 26 November 1993. The English version is the commission's own official report, not a third-party translation."
+    kind: official-record
+    read: partial
+    part: "synopsis, 1.2, 116.13, 3.1, 21.4 and 22.332 to 22.344"
+    original: true
+    basis: "The investigating body. English version read in part (PDF in review/sources, with a text layer): the sections named in part. The recommendations (44.1, 44.2) and the rest of the report are not read."
+  - id: ciaf-santiago-2014
+    incident: santiago-2013
+    title: "Final report on the derailment of Alvia service 04155 at Santiago de Compostela, 24 July 2013"
+    publisher: "Comisión de Investigación de Accidentes Ferroviarios (CIAF)"
+    kind: official-record
+    read: partial
+    part: "p. 25, section 2.3.1"
+    original: true
+    basis: "PDF in review/sources. Read for the death toll only (p. 25, section 2.3.1); the note says nothing else in the tale or anti-pattern has been read against it."
+  - id: cullen-1990
+    incident: piper-alpha-1988
+    title: "The Public Inquiry into the Piper Alpha Disaster (Cm 1310)"
+    publisher: "The Hon Lord Cullen; HMSO, November 1990, two volumes (free from HSE)"
+    kind: official-record
+    read: partial
+    part: "Volume One, chapter 1 and chapter 11"
+    original: true
+    basis: "The public inquiry, the investigating body. Read in part from the scan (PDFs in review/sources, no text layer: read as page images). Chapter 6 and Volume Two are not read."
+  - id: dmv-cruise-suspension
+    incident: cruise-2023
+    title: "Order of Suspension — Autonomous Vehicle Testing Permit, Driverless Vehicles, Cruise LLC"
+    publisher: "California Department of Motor Vehicles"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note quotes the order's Facts section."
+  - id: hansard-zg710
+    title: "Tornado GR4A ZG710 (Accident Summary) — written statement, 14 May 2004"
+    publisher: "UK Parliament (Hansard)"
+    kind: official-record
+    read: full
+    original: false
+    basis: "Note quotes the statement."
+  - id: horizon-vol1
+    title: "Post Office Horizon IT Inquiry, Volume 1"
+    publisher: "Post Office Horizon IT Inquiry (Sir Wyn Williams)"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note cites paragraphs 3.24 and 3.25."
+  - id: mod-zg710
+    incident: patriot-2003
+    title: "Military Aircraft Accident Summary: Royal Air Force Tornado GR Mk4A ZG710"
+    publisher: "UK Ministry of Defence, Directorate of Air Staff"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note quotes the summary."
+  - id: newcastle-coroner-2019
+    incident: freeman-2015
+    title: "Regulation 28 Report to Prevent Future Deaths, ref. 2019-0037"
+    publisher: "Karen Dilks, Senior Coroner for the City of Newcastle upon Tyne; dated 25 January 2019, sent to the Royal College of Surgeons of England (published by the Courts and Tribunals Judiciary)"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Read in the original scan (PDF in review/sources). The PDF has no text layer, so it cannot be searched or extracted: check it by reading the page images. Sections 3 and 4 carry everything the pages cite."
+  - id: nrc-printer
+    title: "Metropolitan Edison testimony on the Three Mile Island alarm printer delay"
+    publisher: "Metropolitan Edison (hosted in the NRC's document system)"
+    kind: official-record
+    read: full
+    original: false
+    basis: "Note quotes it. The figure is an intervenor's contention that the licensee's testimony quotes and does not dispute."
+  - id: ntsb-aar-14-01
+    incident: asiana-2013
+    title: "Descent Below Visual Glidepath and Impact With Seawall, Asiana Airlines Flight 214, Boeing 777-200ER, HL7742, San Francisco, California, July 6, 2013"
+    publisher: "National Transportation Safety Board"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note cites sections 1.1 and 1.6.3.3."
+  - id: ntsb-asr-19-01
+    title: "Assumptions Used in the Safety Assessment Process and the Effects of Multiple Alerts and Indications on Pilot Performance"
+    publisher: "National Transportation Safety Board"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note records Boeing's four assumptions and the fatalities, 189 and 157."
+  - id: ntsb-a-07-70
+    incident: nogales-2006
+    title: "Safety Recommendation A-07-70 through -86 (to U.S. Customs and Border Protection)"
+    publisher: "National Transportation Safety Board, 24 October 2007"
+    kind: official-record
+    read: full
+    original: true
+    basis: "The investigating body. Read in full (PDF in review/sources, with a text layer). The accident brief, CHI06MA121, is a separate document and is not read; no page cites it."
+  - id: ntsb-a-07-65
+    title: "Safety Recommendation A-07-65 through -69 (to the Federal Aviation Administration)"
+    publisher: "National Transportation Safety Board, 24 October 2007"
+    kind: official-record
+    read: full
+    original: true
+    basis: "The investigating body. Read in full (PDF in review/sources, with a text layer). Listed on Explainable Fault; no claim rests on it."
+  - id: ntsb-har-17-02
+    incident: williston-2016
+    title: "Collision Between a Car Operating With Automated Vehicle Control Systems and a Tractor-Semitrailer Truck Near Williston, Florida"
+    publisher: "National Transportation Safety Board"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note records the probable cause and recommendations."
+  - id: ntsb-har-19-03
+    incident: tempe-2018
+    title: "Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona"
+    publisher: "National Transportation Safety Board"
+    kind: official-record
+    read: full
+    original: true
+    basis: "PDF in review/sources; Provenance Log's note cites section 1.5.6.1 and the parameter table. Readiness Check's camera claims are still labelled Cited."
+  - id: ntsb-har-20-01
+    title: "Collision Between a Sport Utility Vehicle Operating With Partial Driving Automation and a Crash Attenuator, Mountain View, California"
+    publisher: "National Transportation Safety Board"
+    kind: official-record
+    read: full
+    original: true
+    basis: "Note quotes the probable cause and Finding 15."
+  - id: ntsb-mar-97-01
+    incident: royal-majesty-1995
+    title: "Grounding of the Panamanian Passenger Ship Royal Majesty on Rose and Crown Shoal near Nantucket, Massachusetts, June 10, 1995"
+    publisher: "National Transportation Safety Board (NTSB/MAR-97/01, adopted 2 April 1997)"
+    kind: official-record
+    read: full
+    original: true
+    basis: "The investigating body. Read in full (PDF in review/sources, with a text layer). Original for the grounding only: its p. 42 account of Air Inter 148 recounts the French investigation, so Mode Awareness labels it Illustrative."
+  - id: rcs-response-2019
+    title: "Response to the Regulation 28 Report, ref. 2019-0037"
+    publisher: "Royal College of Surgeons of England (published by the Courts and Tribunals Judiciary)"
+    kind: official-record
+    read: full
+    original: false
+    basis: "PDF in review/sources; note quotes the letter. A party's secondhand account, published on the official record."
+  - id: sheen-report
+    incident: zeebrugge-1987
+    title: "mv Herald of Free Enterprise: Report of Court No. 8074, Formal Investigation"
+    publisher: "Department of Transport; the Hon. Mr Justice Sheen, Wreck Commissioner; 24 July 1987, with addendum September 1987"
+    kind: official-record
+    read: partial
+    part: "1.1, sections 10 to 21 and the Questions and Answers"
+    original: true
+    basis: "The formal investigation, the investigating body. Read in part (PDF in review/sources, with a text layer)."
+  - id: tmi-commission
+    incident: tmi-1979
+    title: "Report of the President's Commission on the Accident at Three Mile Island: The Need for Change: The Legacy of TMI"
+    publisher: "President's Commission on the Accident at Three Mile Island (Kemeny Commission), 30 October 1979"
+    kind: official-record
+    read: no
+    original: true
+    basis: "The investigating body. Not read against the page. An earlier pass worked from a partial 86-page copy hosted by TMI Alert (Preface, Account of the Accident, Glossary); that is not recorded as a read. The Technical Assessment Task Force report on Control Room Design and Performance is a separate document, not cited."
+  - id: wa-face-71-171-2018
+    incident: forklift-2015
+    title: "Warehouse Worker Crushed by Forks of Laser Guided Vehicle (FACE Report 71-171-2018)"
+    publisher: "Washington State Department of Labor & Industries"
+    kind: official-record
+    read: no
+    original: true
+    basis: "Note: not yet read against the page; drafted from the rewrite brief."
+
+  # Standards and regulations
+  - id: ansi-r15-08
+    title: "ANSI/A3 R15.08-1-2020: Industrial Mobile Robots — Safety Requirements"
+    publisher: "Association for Advancing Automation (A3) / ANSI"
+    kind: standard
+    read: no
+    original: true
+    basis: "Note: paywalled; read only from A3's and ANSI's own summaries."
+  - id: easa-cs25-1322
+    title: "CS-25 Book 1, 25.1322 — Flight crew alerting"
+    publisher: "European Union Aviation Safety Agency"
+    kind: standard
+    read: full
+    original: true
+    basis: "Note records the three levels, reserved colours and two-senses requirement, from the Easy Access Rules."
+  - id: eu-ai-act-art19
+    title: "EU AI Act, Article 19 — Automatically generated logs"
+    publisher: "European Union (text read on artificialintelligenceact.eu, a third-party site)"
+    kind: standard
+    read: full
+    original: true
+    basis: "Note quotes the article. Read on an unofficial host, not EUR-Lex."
+  - id: nureg-0700-r3
+    title: "Human-System Interface Design Review Guidelines (NUREG-0700, Revision 3)"
+    publisher: "U.S. Nuclear Regulatory Commission, Office of Nuclear Regulatory Research"
+    kind: standard
+    read: partial
+    part: "section 4"
+    original: true
+    basis: "PDF in review/sources (ML20162A214). Section 4 read; every guideline number cited was checked against the text."
+  - id: sae-j3016
+    title: "SAE J3016 — Taxonomy and Definitions for Terms Related to Driving Automation Systems"
+    publisher: "SAE International"
+    kind: standard
+    read: no
+    original: true
+    basis: "Notes give definitions only, with no quotes or section numbers."
+  - id: un-r157
+    title: "UN Regulation No. 157 — Automated Lane Keeping Systems (ALKS)"
+    publisher: "UNECE (text on EUR-Lex)"
+    kind: standard
+    read: full
+    original: true
+    basis: "Notes cite paragraphs 2.7, 5.1.5, 8, 8.2.1 and 8.3."
+
+  # Manufacturer documentation
+  - id: gm-techlink
+    title: "Super Cruise escalation and resumption"
+    publisher: "GM TechLink"
+    kind: manufacturer
+    read: full
+    original: true
+    basis: "Note records the blue and green light-bar states and the resumption sequence."
+  - id: gmc-how-to-super-cruise
+    title: "How to use Super Cruise"
+    publisher: "GMC"
+    kind: manufacturer
+    read: full
+    original: true
+    basis: "Note records the icon and light-bar states and the mapped-road limit."
+  - id: gmc-super-cruise
+    title: "Super Cruise"
+    publisher: "GMC"
+    kind: manufacturer
+    read: full
+    original: true
+    basis: "Note records the escalation sequence step by step."
+  - id: idec-datasheet
+    title: "IDEC emergency stop datasheet, describing ISO 13850 reset"
+    publisher: "IDEC (hosted by Farnell)"
+    kind: manufacturer
+    read: full
+    original: false
+    basis: "Stop Anywhere's note quotes pages 4 and 5. A manufacturer's account of ISO 13850, so claims about the standard rest on it as Illustrative."
+  - id: schneider-iec-60204-faq
+    title: "Schneider Electric FAQ on IEC 60204-1 actuator colours"
+    publisher: "Schneider Electric"
+    kind: manufacturer
+    read: full
+    original: false
+    basis: "Note quotes the FAQ's quotation of IEC 60204-1 10.2.1. A vendor's account of the standard, so claims about the standard rest on it as Illustrative."
+
+  # News and other secondary accounts
+  - id: aa965-case-study
+    title: "American Airlines Flight 965, Cali — case study"
+    publisher: "MIT OpenCourseWare (16.422 course material)"
+    kind: news-secondary
+    read: no
+    original: false
+    basis: "Note summarises; no quotes."
+  - id: ai-business-waymo
+    title: "Waymo car filmed as it gets confused by cones, escapes its own support team"
+    publisher: "AI Business"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note records the sequence the page describes."
+  - id: airlineratings-knkt
+    title: "Lion Air MAX report finds Boeing, airline, pilots contributed to tragedy"
+    publisher: "AirlineRatings"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note records the specific findings it reports."
+  - id: claims-journal
+    title: "Lion Air jet's flight data show 'tug of war' over control"
+    publisher: "Claims Journal"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note records the thirty-plus trim movements."
+  - id: data-entry-errors
+    title: "Data Entry Errors Can Lead Aircraft Off Course"
+    publisher: "Flight Safety Foundation"
+    kind: news-secondary
+    read: no
+    original: false
+    basis: "Note summarises; no quotes."
+  - id: fsf-1997
+    title: "Flight Safety Foundation, Accident Prevention (July–August 1997)"
+    publisher: "Flight Safety Foundation (copy hosted by a third party)"
+    kind: news-secondary
+    read: no
+    original: false
+    basis: "Note summarises the lesson drawn; no quotes."
+  - id: icheme-lpb261
+    title: "Loss Prevention Bulletin 261"
+    publisher: "Institution of Chemical Engineers"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note quotes the bulletin. A professional body's secondary account of the Cullen inquiry."
+  - id: incompliance-colours
+    title: "Understanding Symbols: Emergency Stop"
+    publisher: "In Compliance Magazine (Geoffrey Peckham)"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note quotes the article's quotations of NFPA 79 and EN/ISO 13850."
+  - id: irj-etcs-santiago
+    title: "ETCS a crucial factor in Santiago accident inquiry"
+    publisher: "International Railway Journal"
+    kind: news-secondary
+    read: no
+    original: false
+    basis: "No URL on record; the note flags a figure in the entry as unverified."
+  - id: irj-santiago-2014
+    title: "Driver error “only cause” of Santiago accident, says report"
+    publisher: "International Railway Journal"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note records the specific findings it reports."
+  - id: leeham-jt610
+    title: "Bjorn's Corner: Analysing the Lion Air JT610 crash, Part 3"
+    publisher: "Leeham News"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note quotes the previous captain's log entry."
+  - id: mit-16422
+    title: "16.422 Human Supervisory Control of Automated Systems — alerting systems"
+    publisher: "MIT OpenCourseWare"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note records the 777 EICAS checklist icon and CHKL behaviour. Course notes: a secondary account of the system, not Boeing's documentation."
+  - id: seeing-machines
+    title: "Seeing Machines technology enables GM Super Cruise driver assistance system"
+    publisher: "International Finance"
+    kind: news-secondary
+    read: no
+    original: false
+    basis: "Note gives one detail, without quotes."
+  - id: wapo-tesla-data
+    title: "Tesla said it didn't have key data in a fatal crash. Then a hacker found it"
+    publisher: "The Washington Post (republished by The Spokesman-Review)"
+    kind: news-secondary
+    read: full
+    original: false
+    basis: "Note records the sequence in detail; AUDIT.md 8.16 quotes it."
+
+  # Wikis and forums
+  - id: pmdg-direct-to
+    title: "PMDG 737 FMC direct-to"
+    publisher: "Fly Away Simulation (Q&A)"
+    kind: wiki-forum
+    read: no
+    original: false
+    basis: "Note summarises; no quotes."
+  - id: wikipedia-mcas
+    title: "Maneuvering Characteristics Augmentation System"
+    publisher: "Wikipedia"
+    kind: wiki-forum
+    read: full
+    original: false
+    basis: "Note records the post-crash design change it describes."
+
+  # Tutorials, enthusiast sites and blogs
+  - id: b737-fmc
+    title: "The Boeing 737 CDU/FMC Explained"
+    publisher: "SimTuts"
+    kind: tutorial-blog
+    read: full
+    original: false
+    basis: "Note records the MOD, ERASE and EXEC sequence. A flight-simulator tutorial, not Boeing documentation."
+  - id: satcom-guru
+    title: "Taking the next steps while awaiting the MAX return"
+    publisher: "Satcom Guru"
+    kind: tutorial-blog
+    read: full
+    original: false
+    basis: "Note records the MCAS reset behaviour it describes."
+
+  # Research and books
+  - id: amershi-2019
+    title: "Guidelines for Human-AI Interaction"
+    publisher: "Saleema Amershi et al., CHI 2019"
+    kind: research
+    read: full
+    original: true
+    basis: "Explainable Fault's note quotes guideline 11."
+  - id: bainbridge-1983
+    title: "Ironies of Automation"
+    publisher: "Lisanne Bainbridge, Automatica"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: boyce-2015
+    title: "Agent Transparency for an Autonomous Squad Member"
+    publisher: "Michael Boyce et al., US Army Research Laboratory"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: cannon-bowers-1993
+    title: "Shared Mental Models in Expert Team Decision Making"
+    publisher: "Janis A. Cannon-Bowers, Eduardo Salas and Sharolyn Converse"
+    kind: research
+    read: no
+    original: true
+    basis: "Note: no stable open link."
+  - id: carr-2014
+    title: "The Glass Cage"
+    publisher: "Nicholas Carr (W. W. Norton)"
+    kind: research
+    read: no
+    original: false
+    basis: "Note summarises; no quotes."
+  - id: chadalavada-2015
+    title: "That's on my Mind! Robot to Human Intention Communication through on-board Projection on Shared Floor Space"
+    publisher: "Ravi Teja Chadalavada et al."
+    kind: research
+    read: no
+    original: true
+    basis: "Note gives the 13 test subjects; link still to pull."
+  - id: chen-2014
+    title: "Situation Awareness–Based Agent Transparency"
+    publisher: "Jessie Y. C. Chen et al., US Army Research Laboratory"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises the three levels; no quotes."
+  - id: cox-2016
+    title: "Design Frictions for Mindful Interactions: The Case for Microboundaries"
+    publisher: "Anna L. Cox et al."
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: endsley-1995
+    title: "Toward a Theory of Situation Awareness in Dynamic Systems"
+    publisher: "Mica R. Endsley, Human Factors"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: endsley-jones
+    title: "Designing for Situation Awareness"
+    publisher: "Mica Endsley and Debra Jones"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: eriksson-stanton-2017
+    title: "Takeover Time in Highly Automated Vehicles: Noncritical Transitions to and From Manual Control"
+    publisher: "Alexander Eriksson and Neville A. Stanton, Human Factors"
+    kind: research
+    read: no
+    original: true
+    basis: "Note gives the 2 to 26 second range; no quotes."
+  - id: gold-2013
+    title: "“Take over!” How long does it take to get the driver back into the loop?"
+    publisher: "Christian Gold et al."
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: klein-2004
+    title: "Ten Challenges for Making Automation a “Team Player” in Joint Human-Agent Activity"
+    publisher: "Gary Klein et al., IEEE Intelligent Systems"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: lee-see-2004
+    title: "Trust in Automation: Designing for Appropriate Reliance"
+    publisher: "John D. Lee and Katrina A. See, Human Factors"
+    kind: research
+    read: no
+    original: true
+    basis: "Notes summarise; no quotes."
+  - id: norman-1990
+    title: "The “Problem” of Automation: Inappropriate Feedback and Interaction, Not “Over-Automation”"
+    publisher: "Donald A. Norman"
+    kind: research
+    read: no
+    original: true
+    basis: "Notes summarise; no quotes."
+  - id: pair-guidebook
+    title: "People + AI Guidebook — Errors + Graceful Failure"
+    publisher: "Google PAIR"
+    kind: research
+    read: full
+    original: true
+    basis: "Note quotes the chapter. A company's published design guidance, filed here with research."
+  - id: parasuraman-riley-1997
+    title: "Humans and Automation: Use, Misuse, Disuse, Abuse"
+    publisher: "Raja Parasuraman and Victor Riley, Human Factors"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: parasuraman-sheridan-wickens-2000
+    title: "A Model for Types and Levels of Human Interaction with Automation"
+    publisher: "Raja Parasuraman, Thomas B. Sheridan and Christopher D. Wickens, IEEE"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: sarter-woods-1995
+    title: "How in the World Did We Ever Get into That Mode? Mode Error and Awareness in Supervisory Control"
+    publisher: "Nadine B. Sarter and David D. Woods, Human Factors"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes."
+  - id: shultz-2016
+    title: "Disaster complexity and the Santiago de Compostela train derailment"
+    publisher: "James M. Shultz et al., Disaster Health"
+    kind: research
+    read: full
+    original: false
+    basis: "PDF in review/sources; the speeds were checked against Table 2, p. 19. A secondary account of the recorder data."
+  - id: starmer-2014
+    title: "Changes in Medical Errors after Implementation of a Handoff Program"
+    publisher: "Amy J. Starmer et al., New England Journal of Medicine"
+    kind: research
+    read: full
+    original: true
+    basis: "Note quotes the results."
+  - id: therac-25
+    incident: therac-1986
+    title: "An Investigation of the Therac-25 Accidents"
+    publisher: "Nancy G. Leveson and Clark S. Turner, IEEE Computer"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; no quotes on record, though the page gives specific figures from it."
+  - id: walker-2018
+    title: "Communicating Robot Motion Intent with Augmented Reality"
+    publisher: "Michael Walker et al., HRI 2018"
+    kind: research
+    read: no
+    original: true
+    basis: "Note summarises; link still to pull."

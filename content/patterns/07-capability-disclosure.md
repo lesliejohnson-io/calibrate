@@ -104,7 +104,7 @@ sources:
     url: "https://www.microsoft.com/research/blog/guidelines-for-human-ai-interaction-design/"
     type: paper
     note: "CHI 2019 (doi 10.1145/3290605.3300233). Guideline 1 is to make clear what the system can do; guideline 2 is to make clear how well it does it, including how often it gets things wrong. The disclosure half of this pattern, stated for software rather than vehicles."
-  - id: gmc-super-cruise
+  - id: gmc-how-to-super-cruise
     title: "How to use Super Cruise"
     author: "GMC"
     url: "https://www.gmc.com/support/vehicle-support/driving-and-safety/driver-assistance/how-to-use-super-cruise"
@@ -120,13 +120,13 @@ sources:
 
 ## Design considerations
 
-- **Name the missing condition when you refuse.** Refusing outright is honest but unpopular, and a system that refuses without saying why just reads as broken. “Autosteer unavailable: this road has cross traffic” keeps the operator’s trust; a greyed-out icon loses it.
-- **Describe limits in the operator's terms.** This road, this load, this weather, not a sensor specification.
-- **Enforce the limit, don't just describe it.** If the machine can tell it's outside its conditions, it shouldn't rely on the operator remembering the manual.[cite:ntsb-har-17-02]
-- **Keep checking while running.** Conditions change mid-task; when the machine leaves its envelope, it says so and hands back control with time to spare. That handback is [Graceful Degradation](/patterns/graceful-degradation)'s job, and this pattern is what tells it where the edge is.
+- **Speculative.** **Name the missing condition when you refuse.** Refusing outright is honest but unpopular, and a system that refuses without saying why just reads as broken. “Autosteer unavailable: this road has cross traffic” keeps the operator’s trust; a greyed-out icon loses it.
+- **Speculative.** **Describe limits in the operator's terms.** This road, this load, this weather, not a sensor specification.
+- **Observed.** **Enforce the limit, don't just describe it.** If the machine can tell it's outside its conditions, it shouldn't rely on the operator remembering the manual.[cite:ntsb-har-17-02]
+- **Speculative.** **Keep checking while running.** Conditions change mid-task; when the machine leaves its envelope, it says so and hands back control with time to spare. That handback is [Graceful Degradation](/patterns/graceful-degradation)'s job, and this pattern is what tells it where the edge is.
 
 ## In the field
 
 **Observed · Driving.** [Tesla, Williston](#tale): the manual restricted Autosteer to highways and limited-access roads, and the firmware placed no restriction on road class at all.[cite:ntsb-har-17-02]
 
-**Observed · Driving.** GMC's instructions for Super Cruise say it offers hands-free driving only on roads GM has mapped, so by the manufacturer's account the limit is enforced by the system rather than stated in a manual.[cite:gmc-super-cruise]
+**Observed · Driving.** GMC's instructions for Super Cruise say it offers hands-free driving only on roads GM has mapped, so by the manufacturer's account the limit is enforced by the system rather than stated in a manual.[cite:gmc-how-to-super-cruise]

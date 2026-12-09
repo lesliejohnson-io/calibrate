@@ -182,6 +182,12 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
+          <p className="prose">
+            The incidents come from official records. Many of the design rules are the
+            library&apos;s own, reasoned from those records rather than quoted from them, and carry
+            the Speculative label for that reason. A rule labelled Speculative has an argument
+            behind it rather than a citation.
+          </p>
           <p className="section-caption">
             Labels belong to claims rather than pages, so a single page can hold all four. A claim
             moves from Cited to Observed when the document behind it has been read and matched.
