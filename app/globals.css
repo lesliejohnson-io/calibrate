@@ -1427,10 +1427,6 @@ a.station-body:hover .station-count {
   color: inherit;
 }
 
-.card:hover::after {
-  border-color: var(--muted);
-}
-
 .card:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
@@ -2633,7 +2629,7 @@ a.station-body:hover .station-count {
 .card::before {
   --tick: 10px;
   z-index: 1;
-  border: 2px solid var(--muted);
+  border: 2px solid var(--border);
   -webkit-mask:
     conic-gradient(at var(--tick) var(--tick), #0000 75%, #000 0)
     0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
@@ -2642,7 +2638,12 @@ a.station-body:hover .station-count {
     0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
 }
 
-.relation-card:hover::after {
+/* At rest the corners are the border's colour, so the card reads as one
+   quiet frame; on hover the border and the corners darken together. */
+.relation-card:hover::after,
+.card:hover::after,
+.relation-card:hover::before,
+.card:hover::before {
   border-color: var(--muted);
 }
 
