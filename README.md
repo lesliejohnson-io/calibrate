@@ -1,4 +1,4 @@
-<h1><img src="public/icons/logo-64.png" alt="" height="32"> Calibrate</h1>
+<h1><img src="/public/icons/logo-64.png" alt="" height="32"> Calibrate</h1>
 
 A design review standard for interfaces where a person supervises an autonomous system. Sixteen patterns, each traced to an investigated failure.
 
