@@ -12,7 +12,7 @@ reversibility: irreversible
 autonomy: [1, 4]
 domains: [aviation]
 
-status: reviewed
+status: draft
 updated: "2026-12-09"
 
 steps:
@@ -122,7 +122,6 @@ review:
   - "Demo: nothing in it is a reading from the report, which describes an A320's FCU rather than a forklift. The two modes, the units and the speed are written for this page, and the speed is whatever the reader types. Two things are taken from the report: the shape of the failure, and the proportion — the Without window sets the digits at three times the height of the mode label, per 22.335."
   - "Demo: it does not repeat the autothrottle demo Shared Mental Model already uses. There the failure is missing a mode change; here the mode change is benign on its own and the harm is the value that carried over. Worth checking the two read as different things on the site, since this is the second page on which the distinction is being asked to carry weight."
   - "Demo: the arrow in \"PRECISION → TRANSIT\" is the third U+2192 inside a printed display on the site, after Operator-to-Operator Handover and Provenance Log, and carries the same caveat — `.fc-line` is a fixed monospace stack, so the character can fall back if a font in it lacks the glyph."
-  - "Worth settling: whether Mode Awareness stands apart from Shared Mental Model. Both now open on vertical-mode error in aviation; Shared Mental Model's Therefore is close to this pattern's intent."
 
 # Evidence labels for the opening story, the anti-pattern and the demo,
 # which have no lead-in of their own to carry one.

@@ -14,8 +14,8 @@ reversibility: irreversible
 autonomy: [2, 5]
 domains: [aviation, warehouse]
 
-status: reviewed
-updated: "2026-12-04"
+status: draft
+updated: "2026-12-09"
 
 steps:
   - title: "Plan staged"
@@ -122,5 +122,15 @@ sources:
     type: article
     note: "A step-by-step walkthrough of the direct-to entry in a simulator, showing the same sequence from the operator's side."
 ---
+
+## Design considerations
+
+- **Preview the result, not the input.** Echoing the command back confirms only that it was received. The preview has to show what the machine resolved it to: the new heading, the distance, the turn.
+- **Ambiguous input is the system's problem.** When an entry matches more than one target, resolving silently to the nearest or the first presents a choice as a fact. Surface the ambiguity instead of picking.
+- **Show the change, not the plan.** An operator reviewing a plan they expect to be correct will read it as correct. Display the difference against what was there before, so a wrong target reads as a large unexplained jump.
+- **Proposing and committing are different acts.** They need separate inputs. If one keystroke does both, there is no moment in which a review could happen.
+- **Discarding must cost no more than proceeding.** If backing out is harder than continuing, the preview becomes a formality the operator clears rather than reads.
+
+## Notes
 
 A preview only helps if it survives the check. On American Airlines Flight 965 at Cali the FMS dropped the intermediate fixes from its displays once the direct routing was executed, so the one picture that would have shown the turn toward terrain had already been emptied by the time anyone could look.[cite:aa965-findings] The other half of the work is making the proposal unmistakably provisional: a staged change that looks identical to a live one invites the operator to read it as already true, and the pattern collapses back into Blind Execute. Where the machine moves through shared space rather than along a route page, the preview has to go where the people are — the Örebro forklift projects its path onto the floor, which is the same idea aimed at bystanders instead of at an operator.[cite:chadalavada-2015]

@@ -141,7 +141,7 @@ sources:
 
 - **Speculative.** **Give a few reasons, not the whole model.** Dumping everything into the interface produces the same rubber-stamping as showing nothing, so the reasons have to be few and specific to the decision in front of the operator.
 - **Speculative.** **Make every reason checkable.** Each one should be something the operator can compare with what they can see or know. A blocked camera means something to a person standing in the aisle; a confidence score on its own does not.
-- **Show how sure the machine is about each reason.** A confident answer resting on one weak input should look different from one resting on several strong ones — the projection level of the transparency model is where that uncertainty belongs.[cite:chen-2014]
+- **Speculative.** **Show how sure the machine is about each reason.** **Cited.** A confident answer resting on one weak input should look different from one resting on several strong ones — the projection level of the transparency model is where that uncertainty belongs.[cite:chen-2014]
 - **Speculative.** **Say what else the evidence fits.** **Observed.** "No identification reply" also fits a friendly aircraft with a broken transponder, which is what it was.[cite:mod-zg710] **Speculative.** Naming the alternative is often the most useful reason of all.
 - **Speculative.** **Record what operators override.** Repeated disagreement in the same situation is the clearest sign the model is wrong, which is what [Learning Loop](/patterns/learning-loop) does with it.
 
