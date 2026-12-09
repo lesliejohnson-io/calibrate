@@ -127,16 +127,12 @@
 
   /*
    * Long-form reading text: the opening tale, the markdown body sections,
-   * "When to use" and the Therefore. Separate from --fs-lg because the
-   * reading size and the interface default are two decisions, and since
-   * Newsreader took the reading text they are no longer the same number.
-   *
-   * 18px against the interface's 17px. Newsreader's x-height is shorter
-   * than Inter's, so the same pixel size reads a step smaller; 18px puts
-   * the two back on a level. The leading goes up with it — a serif at a
-   * reading measure wants more room between lines than a UI sans does.
+   * "When to use", the Therefore and the considerations. One sans and one
+   * size for every paragraph, so the opening story is not set bigger than
+   * the text around it. It equals the document default; it stays a token so
+   * the reading size can move on its own.
    */
-  --fs-prose: 18px;
+  --fs-prose: var(--fs-lg);
   --lh-prose: 1.6;
 
   /*
@@ -1008,7 +1004,7 @@ a.station-body:hover .station-count {
 }
 
 /* The sentence under the name is a .lede, like the opening paragraph of
-   every other page: same serif, same 21px, same 52ch measure. It had its own
+   every other page: same face, same 21px, same 52ch measure. It had its own
    rule at body size on the argument that the h1 carries the scale here, which
    left the one page that introduces the library as the one page whose opening
    is not set as an opening. */
@@ -1371,8 +1367,7 @@ a.station-body:hover .station-count {
 .group-question {
   margin: 8px 0 0;
   max-width: 62ch;
-  font-family: var(--font-serif), Georgia, serif;
-  font-optical-sizing: auto;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: var(--fs-4xl);
   line-height: 1.35;
   color: var(--ink);
@@ -2429,8 +2424,8 @@ a.station-body:hover .station-count {
 .consideration-body {
   margin: 0;
   max-width: 68ch;
-  font-size: var(--fs-md);
-  line-height: 25px;
+  font-size: var(--fs-prose);
+  line-height: var(--lh-prose);
   color: var(--text-2);
 }
 
@@ -3671,21 +3666,11 @@ a.station-body:hover .station-count {
 }
 
 
-/* ---------- Editorial prose ----------
- *
- * Newsreader, and only here. The division is what the reader is doing, not
- * what the element is: text they read in sentences is the serif, text they
- * scan, operate or navigate by is Inter. So the tale, the body sections,
- * the Therefore and the captions are set in it, and the headings above
- * them, the cards beside them, the mechanism strip, the demos, the nav,
- * the labels and the sources metadata are not.
- *
- * Headings and mono inside .prose keep their own font-family declarations,
- * which is what stops them inheriting this one.
- *
- * font-optical-sizing: auto lets Newsreader's opsz axis follow the rendered
- * size, so the 15px captions get the sturdier drawing meant for small text
- * and the 21px lede gets the finer one. Nothing has to name a value.
+/*
+ * Reading text. Every paragraph on the site is set in Inter, the interface
+ * face, at one size (--fs-prose). The site used to set reading text in a
+ * serif; it no longer does. The rule is kept so the reading blocks still
+ * share one declaration.
  */
 .lede,
 .prose,
@@ -3697,8 +3682,7 @@ a.station-body:hover .station-count {
 .consideration-body,
 .panel-caption,
 .example-caption {
-  font-family: var(--font-serif), Georgia, serif;
-  font-optical-sizing: auto;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 /* ---------- Cautionary tale, anti-pattern, therefore ---------- */
@@ -3718,7 +3702,7 @@ a.station-body:hover .station-count {
 .tale-story {
   margin: 14px 0 0;
   max-width: 55ch;
-  font-size: var(--fs-4xl); /* the same size as the lede under the headline */
+  font-size: var(--fs-prose); /* the same size as the body text: the story is not set bigger */
   line-height: var(--lh-prose);
   color: var(--ink);
 }
@@ -3877,13 +3861,11 @@ p.tale-record-bar {
   max-width: 44ch;
   padding: 0;
   border: 0;
-  /* The family comes from the editorial block above: the kicker is the last
-     line of the story, not a heading over it. It used to be set in the
-     display face, which was right while the story was Inter and is wrong
-     now that the story is a serif. */
-  font-size: var(--fs-display-2xs);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  /* The last line of the story, at the story's size, set apart by weight
+     and space rather than by a bigger face. */
+  font-size: var(--fs-prose);
+  line-height: var(--lh-prose);
+  font-weight: 600;
   color: var(--ink);
 }
 
