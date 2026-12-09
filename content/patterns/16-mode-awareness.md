@@ -12,8 +12,8 @@ reversibility: irreversible
 autonomy: [1, 4]
 domains: [aviation]
 
-status: draft
-updated: "2026-12-04"
+status: reviewed
+updated: "2026-12-09"
 
 steps:
   - title: "Mode changes"
@@ -49,7 +49,7 @@ interface:
 
 # The demo invents its scene outright — a forklift, two speed modes, a number
 # the reader types — rather than staging the accident, so it says so.
-demoNote: "Simplified illustration."
+demoNote: "Simplified illustration: an invented forklift scene, not a record of this accident."
 
 cautionaryTale:
   title: "Air Inter Flight 148 at Mont Sainte-Odile"
@@ -109,26 +109,12 @@ review:
   - "Demo: the arrow in \"PRECISION → TRANSIT\" is the third U+2192 inside a printed display on the site, after Operator-to-Operator Handover and Provenance Log, and carries the same caveat — `.fc-line` is a fixed monospace stack, so the character can fall back if a font in it lacks the glyph."
   - "Worth settling: whether Mode Awareness stands apart from Shared Mental Model. Both now open on vertical-mode error in aviation; Shared Mental Model's Therefore is close to this pattern's intent."
 
-drafts:
-  tale: true
-  antiPattern: true
-  demo: true
-  considerations: true
-
-# The notice above the opening story.
-unverified:
-  - text: "The opening story and the anti-pattern on this page have been read against {document}, but that reading has not yet been reviewed. Treat their details as unconfirmed until then."
-    document: "the official French report on Air Inter Flight 148"
-    sourceId: bea-f-gged
-  - text: "The four design considerations citing {document} have not yet been checked against it."
-    document: "that report"
-    sourceId: bea-f-gged
-  - text: "The Asiana detail in the design considerations has not yet been checked against {document}, the report it cites."
-    document: "NTSB report AAR-14/01"
-    sourceId: ntsb-aar-14-01
-  - text: "The demo is an invented forklift scene, not a record of this accident. The one proportion it takes from {document}, digits three times the height of the mode label, has been read, but that reading has not yet been reviewed."
-    document: "the official French report"
-    sourceId: bea-f-gged
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
+  antiPattern: cited
+  demo: cited
 
 openQuestions:
   - "Which mode changes deserve a cue strong enough to interrupt, and which should stay quiet? Every alert spent on a routine change trains operators to look past the one that hands a job back."
@@ -153,10 +139,10 @@ sources:
 
 ## Design considerations
 
-- **Put the mode beside the number it governs.** On the A320 at the time, vertical speed and flight path angle shared one knob and one window, and the digits stood about three times taller than the mode label next to them. The value was what the eye read.[cite:bea-f-gged]
-- **Never give two modes the same format.** Vertical speed was shown in two digits, hundreds of feet per minute, so 33 and 3.3 looked nearly alike. The investigators judged that confusion likely, and once made, practically impossible to spot from the display alone.[cite:bea-f-gged]
-- **Show the target where the operator checks the result.** The selected vertical speed or path angle appeared on the control panel but not on the primary flight display, which is where crews were taught to check what the airplane was doing. The commission recommended putting it there.[cite:bea-f-gged]
-- **Don't rely on a word in a status row.** Small text labels need to be read head-on and decoded, which gives them little power to alert an operator whose picture is already wrong.[cite:bea-f-gged] On Asiana Airlines Flight 214 at San Francisco, HOLD appeared boxed on both pilots' displays and none of the three pilots in the cockpit noted it.[cite:ntsb-aar-14-01]
+- **Cited.** **Put the mode beside the number it governs.** On the A320 at the time, vertical speed and flight path angle shared one knob and one window, and the digits stood about three times taller than the mode label next to them. The value was what the eye read.[cite:bea-f-gged]
+- **Cited.** **Never give two modes the same format.** Vertical speed was shown in two digits, hundreds of feet per minute, so 33 and 3.3 looked nearly alike. The investigators judged that confusion likely, and once made, practically impossible to spot from the display alone.[cite:bea-f-gged]
+- **Cited.** **Show the target where the operator checks the result.** The selected vertical speed or path angle appeared on the control panel but not on the primary flight display, which is where crews were taught to check what the airplane was doing. The commission recommended putting it there.[cite:bea-f-gged]
+- **Cited.** **Don't rely on a word in a status row.** Small text labels need to be read head-on and decoded, which gives them little power to alert an operator whose picture is already wrong.[cite:bea-f-gged] On Asiana Airlines Flight 214 at San Francisco, HOLD appeared boxed on both pilots' displays and none of the three pilots in the cockpit noted it.[cite:ntsb-aar-14-01]
 - **Escalate when a job comes back.** A mode change that leaves the operator responsible for something the machine was doing needs a stronger cue than one that doesn't.
 
 ## In the field

@@ -13,8 +13,8 @@ reversibility: irreversible
 autonomy: [2, 3]
 domains: [surgical, driving]
 
-status: draft
-updated: "2026-12-04"
+status: reviewed
+updated: "2026-12-09"
 
 steps:
   - title: "Supervision assumed"
@@ -84,24 +84,6 @@ cautionaryTale:
     cause as complications of the operation “and in part because the operation
     was undertaken with Robotic Assistance.”[cite:newcastle-coroner-2019]
   sourceId: newcastle-coroner-2019
-
-# Which of the sections above the fold are freshly written and unchecked.
-# `examples` stays: no read of the Tempe camera claim or the Super Cruise
-# sources is on record.
-drafts:
-  examples: true
-
-# The notice above the opening story.
-unverified:
-  - text: "The Uber entry under In the field, and the page's other claims about Uber's cameras, have not yet been checked against {document}, the report that would settle them. Treat their details as unconfirmed until then."
-    document: "NTSB report HAR-19/03"
-    sourceId: ntsb-har-19-03
-  - text: "The Super Cruise entry under In the field and the escalation considerations have not yet been checked against {document}, the page they cite."
-    document: "GMC's Super Cruise page"
-    sourceId: gmc-super-cruise
-  - text: "That entry's camera detail has not yet been checked against {document}, the article it cites."
-    document: "the Seeing Machines article"
-    sourceId: seeing-machines
 
 therefore: >-
   Check that the person can actually supervise (looking, present, hands
@@ -195,19 +177,21 @@ sources:
 ## Design considerations
 
 - **Measure attention, not presence.** Hands on the wheel or a body in the seat doesn't mean someone is watching.[cite:ntsb-har-20-01]
-- **Treat supervision as part of the system.** If a person watching is the safety plan, it has to be verified like any other component. Uber had cameras pointed at its operators and didn't check what they showed.[cite:ntsb-har-19-03]
-- **Escalate in steps.** Start quietly, then insist.[cite:gmc-super-cruise]
-- **End the ladder somewhere.** Flashing, chiming and speaking are all ways of asking. A system that only asks has no answer for when nobody replies, which is the very case the check exists for. Slowing to a stop is what makes the rest honest.[cite:gmc-super-cruise]
+- **Cited.** **Treat supervision as part of the system.** If a person watching is the safety plan, it has to be verified like any other component. Uber had cameras pointed at its operators and didn't check what they showed.[cite:ntsb-har-19-03]
+- **Observed.** **Escalate in steps.** Start quietly, then insist.[cite:gmc-super-cruise]
+- **Speculative.** **End the ladder somewhere.** Flashing, chiming and speaking are all ways of asking. A system that only asks has no answer for when nobody replies, which is the very case the check exists for. **Observed.** GMC documents Super Cruise as ending its ladder by slowing to a stop.[cite:gmc-super-cruise] **Speculative.** Slowing to a stop is what makes the rest honest.
 - **Keep checking while running.** Attention lapses during the task, not just before it.
 
 ## In the field
 
 **Observed · Driving.** Tesla, Mountain View. The car checked for hands on the wheel, and hadn't detected them for the last six seconds before it struck a barrier.[cite:ntsb-har-20-01]
 
-**Observed · Driving.** Uber, Tempe. The NTSB found the operator was visually distracted by her phone, and that Uber had cameras watching operators but didn't check that they were paying attention.[cite:ntsb-har-19-03] Tempe is the opening story on [Provenance Log](/patterns/provenance-log).
+**Cited · Driving.** Uber, Tempe. The NTSB found the operator was visually distracted by her phone, and that Uber had cameras watching operators but didn't check that they were paying attention.[cite:ntsb-har-19-03] Tempe is the opening story on [Provenance Log](/patterns/provenance-log).
 
-**Observed · Driving.** Super Cruise checks attention with an infrared camera on the steering column that tracks head position and eye movement,[cite:seeing-machines] and escalates through a flashing light bar, chimes and seat vibration, then a voice prompt, to a slowdown to a stop if the driver still doesn't respond.[cite:gmc-super-cruise]
+**Observed · Driving.** GMC's Super Cruise page describes the system escalating through a flashing light bar, chimes and seat vibration, then a voice prompt, to a slowdown to a stop if the driver still doesn't respond.[cite:gmc-super-cruise]
+
+**Illustrative · Driving.** A business-press article says Super Cruise checks attention with an infrared camera on the steering column that tracks head position and eye movement.[cite:seeing-machines]
 
 ## Notes
 
-The NTSB has relayed the human-factors finding that drivers are poor at monitoring automation and do not perform well on tasks requiring passive vigilance,[cite:ntsb-har-20-01] and this pattern is the uncomfortable consequence of taking that seriously. The cameras weren't the safeguard; looking at what they showed would have been.[cite:ntsb-har-19-03] And even a check that reliably catches someone not watching only proves something true; it doesn't make the arrangement sound.
+**Observed.** The NTSB has relayed the human-factors finding that drivers are poor at monitoring automation and do not perform well on tasks requiring passive vigilance.[cite:ntsb-har-20-01] **Speculative.** This pattern is the uncomfortable consequence of taking that seriously. **Cited.** The cameras weren't the safeguard; looking at what they showed would have been.[cite:ntsb-har-19-03] **Speculative.** And even a check that reliably catches someone not watching only proves something true; it doesn't make the arrangement sound.

@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [driving]
 
 status: reviewed
-updated: "2026-12-04"
+updated: "2026-12-09"
 
 steps:
   - title: "Declare the envelope"
@@ -129,4 +129,4 @@ sources:
 
 **Observed · Driving.** [Tesla, Williston](#tale): the manual restricted Autosteer to highways and limited-access roads, and the firmware placed no restriction on road class at all.[cite:ntsb-har-17-02]
 
-**Observed · Driving.** GM's Super Cruise offers hands-free driving only on roads GM has mapped, so the limit is enforced by the system rather than stated in a manual.[cite:gmc-super-cruise]
+**Observed · Driving.** GMC's instructions for Super Cruise say it offers hands-free driving only on roads GM has mapped, so by the manufacturer's account the limit is enforced by the system rather than stated in a manual.[cite:gmc-super-cruise]

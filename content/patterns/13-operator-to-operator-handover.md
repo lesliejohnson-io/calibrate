@@ -14,7 +14,7 @@ autonomy: [1, 4]
 domains: [industrial, clinical]
 
 status: reviewed
-updated: "2026-12-04"
+updated: "2026-12-09"
 
 steps:
   - title: "Shift ends"
@@ -143,7 +143,9 @@ sources:
 
 ## In the field
 
-**Observed · Industrial.** [Piper Alpha](#tale): the permit for the pump and the permit for its safety valve were separate and uncross-referenced, so the night shift restarted a pump whose valve had been removed.[cite:icheme-lpb261][cite:jesip-piper-alpha]
+**Observed · Industrial.** [Piper Alpha](#tale): a safety valve had been removed for maintenance, and the leak is believed to have occurred when that pipework was pressurised at start-up.[cite:jesip-piper-alpha]
+
+**Illustrative · Industrial.** The permit for the pump and the permit for its safety valve were organised separately, so the operators who restarted the pump would not have known the valve was missing.[cite:icheme-lpb261]
 
 **Observed · Clinical.** I-PASS, a structured handoff program used across nine hospitals, where medical errors fell 23% and preventable adverse events 30%.[cite:starmer-2014]
 

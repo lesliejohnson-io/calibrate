@@ -13,8 +13,8 @@ reversibility: irreversible
 autonomy: [2, 4]
 domains: [rail, driving, aviation]
 
-status: draft
-updated: "2026-12-04"
+status: reviewed
+updated: "2026-12-09"
 
 steps:
   - title: "Machine leads"
@@ -87,22 +87,11 @@ cautionaryTale:
     contributory.[cite:irj-santiago-2014]
   sourceId: [ciaf-santiago-2014, irj-santiago-2014, shultz-2016]
 
-# Which of the sections above the fold are freshly written and unchecked.
-drafts:
-  tale: true
-  antiPattern: true
-  examples: true
-
-# The notice above the opening story.
-unverified:
-  - text: "The opening story and the anti-pattern on this page have not yet been fully checked against {document}, the report that would settle them. Treat their details as unconfirmed until then."
-    document: "the CIAF final report"
-    sourceId: ciaf-santiago-2014
-  - text: "The ETCS entry under In the field has not yet been checked against {document}, the specification that would settle it."
-    document: "ETCS SUBSET-026"
-  - text: "{document}, listed under Sources, has not yet been located or read."
-    document: "The July 2024 court ruling on the derailment"
-    sourceId: santiago-ruling-2024
+# Evidence labels for the opening story, the anti-pattern and the demo,
+# which have no lead-in of their own to carry one.
+evidence:
+  tale: cited
+  antiPattern: cited
 
 therefore: >-
   Hand over control early and on purpose: signal clearly, tell the operator
@@ -138,7 +127,7 @@ sources:
     author: "Comisión de Investigación de Accidentes Ferroviarios (CIAF)"
     year: 2014
     type: incident-report
-    note: "Observed, and the source for the opening story. FLAGGED, and the reason this entry has no `url`: the CIAF report was not located at a stable public address, so nothing could be linked without inventing a citation. The death toll is 80. CIAF p. 25, section 2.3.1, gives the court's count at the end of August and then a further death: “a finales de agosto, el Juzgado de Instrucción nº 3 de Santiago de Compostela cifraba en 226 las personas afectadas por el accidente, de las que 79 eran víctimas mortales y 147 heridos. Posteriormente, Renfe Operadora informó del fallecimiento de una persona, por lo que el número de víctimas mortales es 80 (dos pertenecientes al personal del tren) y 152 los afectados por el accidente.” Do not mix the denominators: CIAF's 226 is people affected, while shultz-2016 counts 224 occupants. CIAF does not explain its closing figure of 152 against the 226. Apart from the death toll, nothing in the tale or the anti-pattern has been read against either document; review/DRAFTS.md lists what to check."
+    note: "Observed, and the source for the opening story. FLAGGED, and the reason this entry has no `url`: the CIAF report was not located at a stable public address, so nothing could be linked without inventing a citation. The death toll is 80. CIAF p. 25, section 2.3.1, gives the court's count at the end of August and then a further death: “a finales de agosto, el Juzgado de Instrucción nº 3 de Santiago de Compostela cifraba en 226 las personas afectadas por el accidente, de las que 79 eran víctimas mortales y 147 heridos. Posteriormente, Renfe Operadora informó del fallecimiento de una persona, por lo que el número de víctimas mortales es 80 (dos pertenecientes al personal del tren) y 152 los afectados por el accidente.” Do not mix the denominators: CIAF's 226 is people affected, while shultz-2016 counts 224 occupants. CIAF does not explain its closing figure of 152 against the 226. Apart from the death toll, nothing in the tale or the anti-pattern has been read against either document."
   - id: irj-santiago-2014
     title: "Driver error “only cause” of Santiago accident, says report"
     author: "International Railway Journal"
@@ -153,16 +142,11 @@ sources:
     url: "https://www.tandfonline.com/doi/full/10.1080/21665044.2015.1129889"
     type: paper
     note: "The recorded speeds in the opening story: 195 km/h 250 metres before the curve, and 179 km/h at the derailment."
-  - id: santiago-ruling-2024
-    title: "Court ruling on the Angrois derailment, 26 July 2024"
-    year: 2024
-    type: incident-report
-    note: "Observed. The ruling found both the driver and the former head of operating safety at Adif responsible, which is why this pattern can say the handoff was a design decision rather than only a lapse. FLAGGED: no `url`, for the same reason as the CIAF entry - no stable public address was located."
   - id: irj-etcs-santiago
     title: "ETCS a crucial factor in Santiago accident inquiry"
     author: "International Railway Journal"
     type: article
-    note: "Secondary, and the source for the ETCS level-transition behaviour in the In the field entry: a text announcement, a flashing acknowledgement prompt, and a brake application if no acknowledgement comes. FLAGGED: no `url`, and the five-second figure in that entry is not verified - see review/DRAFTS.md."
+    note: "Secondary, and the source for the ETCS level-transition behaviour in the In the field entry: a text announcement, a flashing acknowledgement prompt, and a brake application if no acknowledgement comes. FLAGGED: no `url`, and the five-second figure in that entry is not verified."
   - id: bainbridge-1983
     title: "Ironies of Automation"
     author: "Lisanne Bainbridge"
@@ -234,9 +218,9 @@ sources:
 
 ## In the field
 
-**■ Without it · Automotive:** The system relied on the safety operator to brake in an emergency but had no way to ask her to take over. When it recognised the emergency, 1.2 seconds before impact, it told her nothing; the one alert it was built to send announced its own braking, and that arrived 0.2 seconds before the collision.[cite:ntsb-har-19-03] See [Provenance Log](/patterns/provenance-log) for the full timeline.
+**Observed · Driving.** The system relied on the safety operator to brake in an emergency but had no way to ask her to take over. When it recognised the emergency, 1.2 seconds before impact, it told her nothing; the one alert it was built to send announced its own braking, and that arrived 0.2 seconds before the collision.[cite:ntsb-har-19-03] See [Provenance Log](/patterns/provenance-log) for the full timeline.
 
-**● Applies the pattern · Rail:** ETCS level transitions. The driver gets a text announcement, then a flashing prompt to acknowledge, and the train brakes if no acknowledgement comes within seconds.[cite:irj-etcs-santiago]
+**Illustrative · Rail.** ETCS level transitions. The driver gets a text announcement, then a flashing prompt to acknowledge, and the train brakes if no acknowledgement comes within seconds.[cite:irj-etcs-santiago]
 
 **Observed · Driving.** UN R157 names this moment the transition demand, and requires non-driving displays to suspend once it starts.[cite:un-r157]
 

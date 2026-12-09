@@ -67,3 +67,14 @@ reader locates them. Titles are given as printed on each document.
 - **Length and language:** 78 PDF pages, English
 - **Public URL:** https://www.ntsb.gov/investigations/accidentreports/reports/har1903.pdf
 - **Relied on by:** The Handoff, Provenance Log and Readiness Check.
+
+## NUREG-0700, Revision 3
+
+- **File:** `ML20162A214.pdf`
+- **Title:** Human-System Interface Design Review Guidelines
+- **Reference:** NUREG-0700, Revision 3; NRC ADAMS accession ML20162A214
+- **Issued by:** U.S. Nuclear Regulatory Commission, Office of Nuclear Regulatory Research. Authors J.M. O'Hara (Brookhaven National Laboratory) and S. Fleger (NRC)
+- **Date:** Published July 2020 (manuscript completed October 2019)
+- **Length and language:** 563 PDF pages, English
+- **Public URL:** https://www.nrc.gov/regulations-legislation/nureg-series-publications/publications-prepared-by-nrc-staff/human-system-interface-design-review-guidelines-nureg-0700/r3
+- **Relied on by:** Alert Triage, for all six design considerations (section 4, Alarm System).

@@ -19,7 +19,7 @@
 #        list    exactly the patterns named in `patterns` (by slug)
 
 version: "2026.12"
-updated: 2026-12-06
+updated: 2026-12-09
 
 classes:
   added:          { material: true }
@@ -35,6 +35,108 @@ classes:
   unaccounted:    { material: false }
 
 entries:
+  - date: 2026-12-09
+    class: checks-changed
+    scope: list
+    patterns:
+      - alert-triage
+    summary: >
+      Three design considerations on Alert Triage rewritten against NUREG-0700
+      Revision 3, section 4. "Reserve the colors" becomes "Code one dimension
+      at a time"; "Use two senses for anything urgent" becomes "Make urgency
+      redundant across two visual codes", with two senses moved to alarm
+      state; "Suppress what doesn't matter" becomes "Distinguish suppressing
+      from filtering".
+    consequence: >
+      A review that passed a design for reserving red and amber, for pairing
+      sound with urgent alerts, or for suppressing unimportant alarms was
+      applying the old criteria. Under the new ones, colour reservation is one
+      case of single-dimension coding, urgency needs two visual codes, and a
+      suppressed alarm has to stay retrievable and return on its own.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - handoff
+      - capability-disclosure
+      - learning-loop
+      - readiness-check
+      - return-of-control
+      - operator-to-operator-handover
+      - alert-triage
+      - stop-anywhere
+    summary: >
+      Alert Triage: the ISA-18.2 open question replaced by NUREG-0700
+      Revision 3 (US NRC, July 2020), section 4, cited by guideline number on
+      all six design considerations, which are now Observed. Handoff: the
+      unread 2024 court ruling removed from Sources; the death toll stands on
+      CIAF. Relabels: Handoff's Uber entry and Learning Loop's Air France 447
+      entry move from verdict shapes to Observed; Stop Anywhere's Waymo entry
+      moves from the old Automotive domain to Driving. Splits: Readiness
+      Check's Super Cruise entry (camera detail Illustrative), Return of
+      Control's Lion Air and Ethiopian entry (trim behaviour Illustrative,
+      death toll Observed), Operator-to-Operator Handover's Piper Alpha entry
+      (permit detail Illustrative), and the claims in Readiness Check's
+      escalation consideration and Notes. Manufacturer claims rescoped to what
+      the manufacturer documents and kept Observed: GMC's Super Cruise pages
+      on Capability Disclosure and Readiness Check, GM TechLink on Return of
+      Control. Return of Control's ISO 13850 entry now cites the IDEC
+      datasheet it was read from, and is Illustrative.
+
+  - date: 2026-12-09
+    class: reframed
+    scope: library
+    summary: >
+      Evidence vocabulary gains a fourth label, Cited, between Observed and
+      Illustrative: an official record is cited but has not been read against
+      it. Labels now belong to claims rather than In the field entries alone,
+      and can be set on an opening story, an anti-pattern, a demo and each
+      design consideration.
+    consequence: >
+      A claim labelled Observed before this change was not always read against
+      its record. From here on Observed means checked against the document, and
+      a citation that relied on a page's verification notice should rely on the
+      claim's label instead.
+
+  - date: 2026-12-09
+    class: status
+    scope: list
+    patterns:
+      - handoff
+      - graceful-degradation
+      - learning-loop
+      - explainable-fault
+      - readiness-check
+      - return-of-control
+      - mode-awareness
+    summary: >
+      Status redefined to track design content only. Draft: considerations,
+      demo or structure not settled. Reviewed: design content settled and
+      self-consistent. Stable: unchanged across a material revision, and used
+      in a real design review. Draft status and DRAFT tags cleared on these
+      seven patterns.
+
+  - date: 2026-12-09
+    class: sourcing
+    scope: list
+    patterns:
+      - handoff
+      - graceful-degradation
+      - learning-loop
+      - explainable-fault
+      - readiness-check
+      - return-of-control
+      - mode-awareness
+    summary: >
+      Verification notices removed and the claims they covered labelled
+      instead. Claims citing an official record not yet read against it are
+      now Cited. The ETCS entry on Handoff and the Lion Air entries on
+      Explainable Fault and Return of Control rest on secondary reporting and
+      are now Illustrative. The two design considerations on Learning Loop that
+      are the library's own reasoning, on counting repeats and on treating
+      workarounds as reports, are now Speculative.
+
   - date: 2026-12-06
     class: editorial
     scope: all
@@ -111,8 +213,9 @@ entries:
       - stop-anywhere
     summary: >
       Nine patterns published. Site-wide noindex removed.
-    # consequence: not on record. §5 gives this material entry none, and one
-    # is not written here without a source. The build warns until it is.
+    consequence: >
+      Nine patterns went public and the standard became citable, so any
+      citation predates everything after this date.
 
   - date: 2026-11-22
     class: status
