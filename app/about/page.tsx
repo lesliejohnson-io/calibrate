@@ -10,16 +10,15 @@ import {
   EVIDENCE,
   EVIDENCE_DEFINITIONS,
   humanize,
-  RELATION_DEFINITIONS,
-  RELATIONS,
-  RELATION_LABELS,
+  MOMENTS,
   STATUS_DEFINITIONS,
 } from "@/lib/patterns";
+import { MOMENT_SECTIONS } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "What calibrated trust means, what a pattern means in this library, how much to trust each example, and how to cite it.",
+    "What Calibrate is, what calibrated trust means, how patterns are organized, how each claim is labelled for evidence, and how to cite it.",
 };
 
 /** The site's production origin, used in the citation format. */
@@ -35,15 +34,31 @@ const LEE_SEE_URL = "https://journals.sagepub.com/doi/10.1518/hfes.46.1.50_30392
  */
 const PUBLISHED_STATUSES = ["draft", "reviewed", "stable"] as const;
 
+/**
+ * The question each group answers, as this page words it. The group names
+ * come from MOMENT_SECTIONS so they cannot drift from the home page.
+ */
+const GROUP_QUESTIONS: Record<(typeof MOMENTS)[number], string> = {
+  before: "Does the operator know what is about to happen, and agree to it?",
+  during: "Can the operator see what the machine is doing, and why?",
+  transition: "When control moves, does it arrive intact?",
+  failure: "When something fails, does the system fail legibly?",
+  after: "Over time, does the system still deserve the trust it is given?",
+};
+
 /** This page's H2 sections, in the order they appear. */
 const TOC: TocItem[] = [
-  { id: "calibrated-trust", label: "What is calibrated trust?" },
-  { id: "what", label: "What a pattern means here" },
-  { id: "evidence", label: "How much to trust each example" },
+  { id: "what", label: "What this is" },
+  { id: "calibrated-trust", label: "Calibrated trust" },
+  { id: "pattern", label: "What a pattern is" },
+  { id: "organized", label: "How patterns are organized" },
+  { id: "will-not-claim", label: "What this standard will not claim" },
+  { id: "evidence", label: "Evidence" },
   { id: "status", label: "Status" },
-  { id: "relations", label: "How patterns relate" },
-  { id: "cite", label: "How to cite" },
-  { id: "who", label: "The author" },
+  { id: "relations", label: "Relationships" },
+  { id: "changes", label: "Changes" },
+  { id: "cite", label: "Citation and license" },
+  { id: "corrections", label: "Corrections" },
 ];
 
 export default function AboutPage() {
@@ -51,36 +66,39 @@ export default function AboutPage() {
     <div className="wrap pattern-layout">
       <article className="pattern about">
         <header className="pattern-head">
-          <h1 className="display">About Calibrate</h1>
-          <p className="lede">
-            Calibrate is a library of named, reusable design patterns for calibrated trust between
-            people and autonomous machines: vehicles, medical devices, surgical and industrial
-            robots, drones, warehouse systems and defense systems. It&apos;s for practitioners, and
-            it&apos;s also a learning tool written in public.
-          </p>
-          <p className="page-byline">
-            Written by <Link href="#who">Leslie Johnson</Link>, a designer for calibrated trust
-            between operators and autonomous systems.
-          </p>
+          <h1 className="display">About</h1>
         </header>
 
         <TocDisclosure items={TOC} />
 
-        <section className="section" aria-labelledby="calibrated-trust">
-          <h2 id="calibrated-trust" className="section-head">
-            What is calibrated trust?
+        <section className="section" aria-labelledby="what">
+          <h2 id="what" className="section-head">
+            What this is
           </h2>
           <div className="prose">
             <p>
-              Every autonomous system has a side that faces people: the signals, controls, alerts
-              and handoffs that tell someone whether to rely on the machine, when to step in, and
-              how to recover.
+              Calibrate is a design standard for human-machine trust. It covers autonomous systems
+              with physical consequence, machines that move, lift, cut and fly, and the people who
+              are accountable for them.
             </p>
             <p>
-              What that side has to get right is <strong>calibrated trust</strong>: trust that
-              matches what the machine can actually do. Too little, and people ignore a system that
-              would help them. Too much, and they stop watching when they shouldn&apos;t. These
-              patterns are reusable ways to design for the right amount.
+              It is not a component library. A pattern here is a structure, not an implementation.
+              The same pattern is satisfied differently in a cockpit, a warehouse and an operating
+              theatre.
+            </p>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="calibrated-trust">
+          <h2 id="calibrated-trust" className="section-head">
+            Calibrated trust
+          </h2>
+          <div className="prose">
+            <p>
+              Trust that matches what the machine can actually do. Too little, and the operator
+              fights a system that is working. Too much, and they defer to one that is not. Both
+              failures are recorded afterward as human error, and both are products of the
+              interface.
             </p>
           </div>
           <p className="section-caption">
@@ -95,38 +113,65 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="section" aria-labelledby="what">
-          <h2 id="what" className="section-head">
-            What a pattern means here
+        <section className="section" aria-labelledby="pattern">
+          <h2 id="pattern" className="section-head">
+            What a pattern is
           </h2>
           <div className="prose">
             <p>
-              A pattern is a named, reusable solution to a problem that keeps coming back, in the
-              same sense the term carries in architecture and software design. It isn&apos;t a
-              component, a guideline or a piece of advice. It has a name you can say out loud in a
-              design review, a mechanism you can draw, and conditions under which it applies and
-              others under which it doesn&apos;t.
+              A named, recurring problem in human-machine trust, and a structure that answers it.
+              Each pattern opens with a documented failure, names the anti-pattern behind it, and
+              sets out what a design has to establish.
+            </p>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="organized">
+          <h2 id="organized" className="section-head">
+            How patterns are organized
+          </h2>
+          <p className="prose">By the question each one answers, rather than by when it happens.</p>
+          <dl className="defs">
+            {MOMENTS.map((moment) => (
+              <div key={moment} className="def">
+                <dt>{MOMENT_SECTIONS[moment].name}</dt>
+                <dd>{GROUP_QUESTIONS[moment]}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="section-caption">
+            Earlier versions grouped patterns by moment: before, during, transition, failure, and
+            after. The <Link href="/changelog">changelog</Link> records the change.
+          </p>
+        </section>
+
+        <section className="section" aria-labelledby="will-not-claim">
+          <h2 id="will-not-claim" className="section-head">
+            What this standard will not claim
+          </h2>
+          <div className="prose">
+            <p>
+              A pattern can be read against a specification or a screen. Many questions about trust
+              cannot.
             </p>
             <p>
-              This library is narrower than most: it covers{" "}
-              <strong>autonomy with physical consequences</strong>. Most AI pattern libraries cover
-              AI inside software, where a bad output is a bad output. Here the machine moves, cuts,
-              lifts or drives, so a mistake is measured in seconds and meters. That&apos;s why
-              every pattern here starts with a real incident, and why friction is sometimes the
-              feature.
+              Whether four seconds of lead time is enough for a given task. Whether an alert is
+              perceptible in a real cab, with real noise and gloves on. Whether operators understand
+              what a request is asking of them. These need testing with the system and the people
+              who run it.
+            </p>
+            <p>
+              Where a question cannot be answered from a design, this standard says so rather than
+              answering it anyway.
             </p>
           </div>
         </section>
 
         <section className="section" aria-labelledby="evidence">
           <h2 id="evidence" className="section-head">
-            How much to trust each example
+            Evidence
           </h2>
-          <p className="prose">
-            Every example in &ldquo;In the field&rdquo; carries one of three labels. While examples
-            are still being collected, these labels keep the library honest about how much of it is
-            evidence and how much is argument.
-          </p>
+          <p className="prose">Every claim on a page carries a label naming how well it is sourced.</p>
           <dl className="defs">
             {EVIDENCE.map((evidence) => (
               <div key={evidence} className="def">
@@ -137,12 +182,19 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
+          <p className="section-caption">
+            Labels belong to claims rather than pages, so a single page can hold all four. A claim
+            moves from Cited to Observed when the document behind it has been read and matched.
+          </p>
         </section>
 
         <section className="section" aria-labelledby="status">
           <h2 id="status" className="section-head">
             Status
           </h2>
+          <p className="prose">
+            Status describes the design content of a pattern, and says nothing about its sourcing.
+          </p>
           <dl className="defs">
             {PUBLISHED_STATUSES.map((status) => (
               <div key={status} className="def">
@@ -159,73 +211,65 @@ export default function AboutPage() {
             ))}
           </dl>
           <p className="section-caption">
-            Candidate patterns that are only a name and an idea aren&apos;t shown until
-            they&apos;re written up.
+            Sourcing is tracked separately, by the evidence labels above. A reviewed pattern can
+            still carry a Cited claim.
           </p>
         </section>
 
         <section className="section" aria-labelledby="relations">
           <h2 id="relations" className="section-head">
-            How patterns relate
-          </h2>
-          <p className="prose">
-            A relationship is written once and shows up on both patterns, reworded where that reads
-            better. If The Handoff requires Shared Mental Model, Shared Mental Model lists The
-            Handoff under &ldquo;Required by.&rdquo;
-          </p>
-          <dl className="defs">
-            {RELATIONS.map((relation) => (
-              <div key={relation} className="def">
-                <dt>{RELATION_LABELS[relation]}</dt>
-                <dd>{RELATION_DEFINITIONS[relation]}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="section" aria-labelledby="cite">
-          <h2 id="cite" className="section-head">
-            How to cite
+            Relationships
           </h2>
           <div className="prose">
-            <p>Cite an individual pattern, not the library as a whole:</p>
-            <p className="cite-format">
-              Johnson, L. (2026). {"{Pattern name}"}.{" "}
-              <em>Calibrate: Patterns for human&ndash;machine trust</em>. {SITE}
-            </p>
             <p>
-              The patterns are shareable under CC BY 4.0: you&apos;re free to quote and adapt them
-              with credit. The <Link href="/changelog">changelog</Link> records what changed and
-              when, if you need to cite a pattern as it was on a particular date.
+              Patterns name how they relate to each other: Requires, Complements, Alternative to,
+              In tension with, Precedes. In tension with earns its place. Some of these patterns
+              pull against each other, and a design has to choose between them rather than satisfy
+              both.
             </p>
           </div>
         </section>
 
-        <section className="section" aria-labelledby="who">
-          <h2 id="who" className="section-head">
-            The author
+        <section className="section" aria-labelledby="changes">
+          <h2 id="changes" className="section-head">
+            Changes
+          </h2>
+          <div className="prose">
+            <p>
+              The <Link href="/changelog">changelog</Link> records every change to the standard. A
+              change that alters what a review of a design would conclude is marked material. A
+              citation made before a material change may no longer hold.
+            </p>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="cite">
+          <h2 id="cite" className="section-head">
+            Citation and license
+          </h2>
+          <div className="prose">
+            <p>
+              Cite individual patterns rather than the library, with the date. The patterns are
+              shared under CC BY 4.0.
+            </p>
+            <p className="cite-format">
+              Johnson, L. (2026). {"{Pattern name}"}.{" "}
+              <em>Calibrate: A design standard for human&ndash;machine trust</em>. {SITE}
+            </p>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="corrections">
+          <h2 id="corrections" className="section-head">
+            Corrections
           </h2>
           <div className="prose byline">
             <p>
-              I&apos;m Leslie Johnson, a product designer in Pittsburgh. My work has moved from
-              interfaces to systems, and I&apos;m most interested in how people work alongside
-              autonomous ones.
-            </p>
-            <p>
-              Now the machines move. A car hands the wheel back at highway speed; a drone holds
-              position until someone says go. The design of those moments is what this library is
-              about.
-            </p>
-            <p>
-              I started this work as a deep dive into autonomous systems, and as a way to name and
-              sort the patterns I&apos;ve uncovered. Patterns stay drafts until I find clear
-              evidence, and the open questions on each page are ones I haven&apos;t answered yet.
-              If you work in autonomy, robotics or human factors and something here is wrong or
-              missing,{" "}
+              Calibrate is written by Leslie Johnson, a product designer in Pittsburgh. Corrections
+              are welcome, on the incidents above all:{" "}
               <a href="mailto:leslie@lesliejohnson.io?subject=From%20Calibrate%20site">
-                please let me know
+                leslie@lesliejohnson.io
               </a>
-              , I read every email.
             </p>
           </div>
           <SocialLinks />
