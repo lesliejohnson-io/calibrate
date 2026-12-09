@@ -9,22 +9,22 @@ the files here takes the network out of the build.
 | File | Family | Axis | Source |
 | --- | --- | --- | --- |
 | `Archivo-Variable-latin.woff2` | Archivo | `wght` 100–900 | Google Fonts, `latin` subset |
-| `Inter-Variable-latin.woff2` | Inter | `wght` 100–900 | Google Fonts, `latin` subset |
+| `IBMPlexSans-latin-400-normal.woff2` | IBM Plex Sans | static, 400 | Fontsource 5.3.1, `latin` subset |
+| `IBMPlexSans-latin-400-italic.woff2` | IBM Plex Sans, italic | static, 400 | Fontsource 5.3.1, `latin` subset |
+| `IBMPlexSans-latin-500-normal.woff2` | IBM Plex Sans | static, 500 | Fontsource 5.3.1, `latin` subset |
+| `IBMPlexSans-latin-600-normal.woff2` | IBM Plex Sans | static, 600 | Fontsource 5.3.1, `latin` subset |
 | `JetBrainsMono-Variable-latin.woff2` | JetBrains Mono | `wght` 100–800 | Google Fonts, `latin` subset |
-| `Newsreader-Variable-latin.woff2` | Newsreader | `opsz` 6–72, `wght` 200–800 | Google Fonts, `latin` subset |
-| `Newsreader-Italic-Variable-latin.woff2` | Newsreader, italic | `opsz` 6–72, `wght` 200–800 | Google Fonts, `latin` subset |
 
-Each is the variable font for its family, so one file covers every weight
-`app/globals.css` asks for (400–700). Newsreader is the exception with two
-files: its italic is a drawn face rather than a slope, so it is a separate
-font, and `app/layout.tsx` registers the pair under one family. Its second
-axis, `opsz`, is named by no rule — `font-optical-sizing: auto` lets it
-follow the rendered size, so the 15px captions get the sturdier drawing and
-the 21px lede the finer one. The `latin` subset covers U+0000–00FF,
+IBM Plex Sans replaced Inter as the text face. It is static: one file per
+weight, and only the weights the stylesheet uses (400, 500, 600, and a 400
+italic so emphasis is drawn rather than slanted). `app/layout.tsx` registers
+the four under one family.
+
+Archivo and JetBrains Mono are variable fonts, so one file covers every
+weight `app/globals.css` asks for. The `latin` subset covers U+0000–00FF,
 which includes the accented characters in the patterns and the source list.
 Glyphs outside it — the geometric shapes in the diagrams (U+25xx) and the
-arrows `←` `→` — are in no Google latin subset and render from the system
-fallback, as they did before.
+arrows `←` `→` — render from the system fallback, as they did before.
 
 Archivo replaced Inter Tight as the display face. Its `latin` subset is four
 codepoints narrower (U+02BB, U+0329, U+2002, U+200B); none is used anywhere in
@@ -34,13 +34,11 @@ if a rule ever asks for the family without naming a weight.
 
 ## Licence
 
-All four families are licensed under the SIL Open Font License, Version 1.1:
+All three families are licensed under the SIL Open Font License, Version 1.1:
 
 - Archivo — Copyright (c) Omnibus-Type
-- Inter — Copyright (c) The Inter Project Authors
+- IBM Plex Sans — Copyright © 2017 IBM Corp.
 - JetBrains Mono — Copyright (c) JetBrains s.r.o.
-- Newsreader — Copyright 2020 The Newsreader Project Authors
-  (<http://github.com/productiontype/Newsreader>)
 
 The licence text is at <https://openfontlicense.org/open-font-license-official-text/>.
 The OFL permits bundling and redistribution with a work; it does not require
@@ -49,18 +47,17 @@ unaffected.
 
 ## Updating
 
-Refetch a family from the Google Fonts CSS API with a browser `User-Agent`
-(so it serves woff2), take the `src` URL under the `/* latin */` comment, and
-replace the file:
+Refetch Archivo or JetBrains Mono from the Google Fonts CSS API with a browser
+`User-Agent` (so it serves woff2), take the `src` URL under the `/* latin */`
+comment, and replace the file:
 
     curl -A "<browser UA>" \
-      "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      "https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap"
 
-A family with more than one axis has to name them all, and one with a real
-italic asks for both and yields two `latin` files:
-
-    curl -A "<browser UA>" \
-      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+IBM Plex Sans comes from the `@fontsource/ibm-plex-sans` npm package: run
+`npm pack @fontsource/ibm-plex-sans`, unpack it, and copy
+`files/ibm-plex-sans-latin-{400,500,600}-normal.woff2` and
+`files/ibm-plex-sans-latin-400-italic.woff2` over the files here.
 
 To widen glyph coverage, add the matching `latin-ext` file with its own
 `unicode-range` descriptor alongside the existing `@font-face`.

@@ -1,5 +1,4 @@
 import {
-  DOMAINS,
   MOMENTS,
   MOMENT_SECTIONS,
   type Domain,
@@ -41,45 +40,28 @@ export type { Domain, Moment, Status, TrustJob } from "./schema";
  * still opens the index rather than breaking.
  */
 export type BrowseState = {
-  domains: Domain[];
   /** Seeds are hidden by default; this reveals them. */
   showSeeds: boolean;
   query: string;
 };
 
 export const DEFAULT_STATE: BrowseState = {
-  domains: [],
   showSeeds: false,
   query: "",
 };
 
-const isDomain = (v: string): v is Domain => (DOMAINS as readonly string[]).includes(v);
-
 /**
- * Old domain names, still accepted in `?domain=` so links made before the
- * rename keep their filter. They map to the current name on read; the URL
- * itself keeps the old name until the reader next changes a filter, when the
- * page writes the current one.
+ * Reads state out of a query string, ignoring anything unrecognized.
+ *
+ * There is no domain filter. Domains record where a pattern's evidence came
+ * from, not where it applies, so offering them as a filter said something
+ * false about scope. `?domain=` is now unrecognized like `?group=`, so an old
+ * filtered link opens the full index rather than an empty one.
  */
-const DOMAIN_ALIASES: Record<string, Domain> = {
-  automotive: "driving",
-  medical: "clinical",
-};
-
-/** Reads state out of a query string, ignoring anything unrecognized. */
 export function parseState(search: string): BrowseState {
   const params = new URLSearchParams(search);
 
   return {
-    domains: [
-      ...new Set(
-        (params.get("domain") ?? "")
-          .split(",")
-          .map((d) => d.trim())
-          .map((d) => DOMAIN_ALIASES[d] ?? d)
-          .filter(isDomain),
-      ),
-    ],
     showSeeds: params.get("status") === "all",
     query: params.get("q")?.trim() ?? "",
   };
@@ -88,7 +70,6 @@ export function parseState(search: string): BrowseState {
 /** The inverse. Defaults are left out so a clean view has a clean URL. */
 export function stateToQuery(state: BrowseState): string {
   const params = new URLSearchParams();
-  if (state.domains.length > 0) params.set("domain", state.domains.join(","));
   if (state.showSeeds) params.set("status", "all");
   if (state.query) params.set("q", state.query);
 
@@ -97,7 +78,7 @@ export function stateToQuery(state: BrowseState): string {
 }
 
 export function isFiltered(state: BrowseState): boolean {
-  return state.domains.length > 0 || state.showSeeds || state.query !== "";
+  return state.showSeeds || state.query !== "";
 }
 
 /** Matches name, intent and aliases (spec §4). */
@@ -113,9 +94,6 @@ function matchesQuery(card: PatternCardData, query: string): boolean {
 export function filterCards(cards: PatternCardData[], state: BrowseState): PatternCardData[] {
   return cards.filter((card) => {
     if (!state.showSeeds && card.status === "seed") return false;
-    if (state.domains.length > 0 && !card.domains.some((d) => state.domains.includes(d))) {
-      return false;
-    }
     if (state.query && !matchesQuery(card, state.query)) return false;
     return true;
   });
@@ -148,59 +126,4 @@ export function groupCards(cards: PatternCardData[]): CardGroup[] {
     anchor: MOMENT_SECTIONS[moment].id,
     cards: cards.filter((c) => c.moment === moment),
   })).filter((g) => g.cards.length > 0);
-}
-
-/** Only offer domains the library actually uses, so no filter leads nowhere. */
-export function availableDomains(cards: PatternCardData[]): Domain[] {
-  const used = new Set(cards.flatMap((c) => c.domains));
-  return DOMAINS.filter((d) => used.has(d));
-}
-
-/**
- * How many patterns each domain has, for the numbers in the domain popover.
- * Counted over whatever list is passed rather than over the current results
- * on purpose: a count that moved while you typed would be unreadable, and the
- * question the number answers is how much of the library a domain covers.
- */
-export function domainCounts(cards: PatternCardData[]): Record<Domain, number> {
-  const counts = Object.fromEntries(DOMAINS.map((d) => [d, 0])) as Record<Domain, number>;
-  for (const card of cards) {
-    for (const domain of card.domains) counts[domain] += 1;
-  }
-  return counts;
-}
-
-/**
- * The least the drawer needs to do its job on any page. The index already
- * holds the full card list, but the drawer lives in the layout and opens over
- * a pattern page, a moment page or the changelog, where no card list exists.
- * Rather than ship fifteen cards to every route, the layout ships this: the
- * domains on offer, how many patterns each one covers, and one array of
- * domains per pattern, which is all a match count needs.
- *
- * Seeds are left out. Nothing in the library is a seed today, so the drawer's
- * numbers and the index's agree; if a seed is ever added, `?status=all` will
- * reveal it on the index and the drawer will keep counting without it.
- */
-export type Facets = {
-  total: number;
-  domains: Domain[];
-  counts: Record<Domain, number>;
-  patterns: Domain[][];
-};
-
-export function toFacets(cards: PatternCardData[]): Facets {
-  const published = cards.filter((c) => c.status !== "seed");
-  return {
-    total: published.length,
-    domains: availableDomains(published),
-    counts: domainCounts(published),
-    patterns: published.map((c) => c.domains),
-  };
-}
-
-/** How many patterns a domain selection would leave. Empty means all of them. */
-export function countMatches(facets: Facets, domains: Domain[]): number {
-  if (domains.length === 0) return facets.total;
-  return facets.patterns.filter((ds) => ds.some((d) => domains.includes(d))).length;
 }

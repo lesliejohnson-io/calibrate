@@ -3,7 +3,7 @@ import type { PatternCardData } from "@/lib/browse";
 import { pad } from "@/lib/format";
 import { PatternIllustration } from "./PatternIllustration";
 import { PatternThumb } from "./PatternThumb";
-import { StatusBadge } from "./StatusBadge";
+import { DraftStatus } from "./StatusBadge";
 
 /**
  * An index card: thumbnail, number, name and a one-sentence intent
@@ -35,7 +35,7 @@ export function PatternCard({ pattern }: { pattern: PatternCardData }) {
         <span className="card-body">
           <span className="card-meta">
             <span className="label card-num">{pad(pattern.number)}</span>
-            <StatusBadge status={pattern.status} />
+            <DraftStatus status={pattern.status} />
           </span>
           <span className="card-name">{pattern.name}</span>
           <span className="card-intent">{pattern.intent}</span>

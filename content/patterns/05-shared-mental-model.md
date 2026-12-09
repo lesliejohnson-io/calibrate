@@ -14,8 +14,8 @@ reversibility: costly
 autonomy: [2, 5]
 domains: [aviation]
 
-status: reviewed
-updated: "2026-12-04"
+status: draft
+updated: "2026-12-09"
 
 steps:
   - title: "Machine state"
@@ -113,5 +113,15 @@ sources:
     type: book
     note: "The origin of the term in team research: compatible models are what let teammates coordinate without saying anything. A chapter in Castellan's Individual and Group Decision Making; no stable open link."
 ---
+
+## Design considerations
+
+- **Show the consequence, not the mode.** A mode name tells the operator what the machine is in. What they need is what it will do next, stated as an outcome: nobody is adding power, airspeed will decay.
+- **Displayed is not seen.** Rendering the state on a screen is not evidence that it transferred. The test is whether the operator can say what the machine will do next, not whether the information was present.
+- **Correct at the point the belief formed.** A divergence begins at the input that set the mode, not at the moment it starts to hurt. Restate the consequence when the setting changes, while the operator still has the intent in mind.
+- **Detect drift in both directions.** Publishing machine state only covers half of it. The system also needs a model of what the operator expects, so a mismatch can be caught by the interface rather than only by the person.
+- **Resync interrupts, it does not annotate.** When belief and state diverge, changing an indicator is not enough, because the operator is not looking at the thing they believe is settled.
+
+## Notes
 
 Showing the current state is not enough on its own, because an operator working alongside a machine is always predicting its next move.[cite:endsley-1995] Signal intent before the motion starts, so that prediction has something to work from.[cite:klein-2004] The sync runs both ways as well: a machine with no model of what the operator expects it to do cannot tell when that expectation has gone wrong.

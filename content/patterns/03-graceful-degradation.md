@@ -162,7 +162,7 @@ sources:
 - **Speculative.** **Say what still works, not just what failed.** A list of losses leaves the operator to work out the rest.
 - **Speculative.** **Make each step down one event, not fifty.** A step down produces alerts by design; group them so the operator sees one change of state. [Alert Triage](/patterns/alert-triage) is how that grouping is done.
 - **Speculative.** **Make the cross-check independent.** A comparison catches a failure only if the thing comparing does not share an input with the thing compared. **Observed.** On the Royal Majesty the autopilot checked the GPS position against its own dead-reckoned position, and both were computing from the same gyro and speed data, so the check agreed with itself and never fired.[cite:ntsb-mar-97-01] See [The Glass Box](/patterns/glass-box).
-- **Define the floor.** When every fallback is used up and nobody responds, the system gets itself to a safe state on its own: what the standards call a minimal risk condition or minimum risk maneuver.[cite:sae-j3016][cite:un-r157]
+- **Speculative.** **Define the floor.** **Cited.** When every fallback is used up and nobody responds, the system gets itself to a safe state on its own: what the standards call a minimal risk condition or minimum risk maneuver.[cite:sae-j3016][cite:un-r157]
 
 ## In the field
 

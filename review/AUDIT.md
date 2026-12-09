@@ -37,6 +37,16 @@ Three are closed by reads since:
   in the original scan. The opening story was rewritten from it and is
   Observed.
 
+One open question is closed by a ruling:
+
+- **16** Mode Awareness asked whether it should stand apart from Shared
+  Mental Model. It should (Leslie, 2026-12-09). Mode Awareness is about
+  knowing which mode is active. Shared Mental Model is about the gap between
+  what the operator believes and what the machine is doing, and the work of
+  closing it; four of its five design considerations are detection and
+  resync rather than display. The question is removed from 16's `review:`
+  list.
+
 The incident index has been retired. Its two rules are in
 SPEC.md, under Incidents, and its keys are the source ids in the manifest.
 

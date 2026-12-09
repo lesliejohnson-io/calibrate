@@ -210,7 +210,7 @@ sources:
 
 - **Speculative.** **Never depend on someone you can't alert.** If the design assumes a person will take over, the system needs a way to ask them, early.[cite:ntsb-har-19-03]
 - **Speculative.** **Trigger at a designed boundary.** Decide in advance which conditions start a handoff, and start it before the machine runs out of options. A handoff that begins at the moment of failure is already late.[cite:bainbridge-1983]
-- **Size the window to the human.** Planned takeovers vary widely in how long they take.[cite:eriksson-stanton-2017] Base the orientation window on operators who have been out of the loop, not on emergency takeover data.
+- **Speculative.** **Size the window to the human.** **Cited.** Planned takeovers vary widely in how long they take.[cite:eriksson-stanton-2017] **Speculative.** Base the orientation window on operators who have been out of the loop, not on emergency takeover data.
 - **Speculative.** **Brief all three levels.** Tell the human what is happening, what it means, and what happens next. Raw state alone leaves them holding data instead of understanding.[cite:endsley-jones]
 - **Observed.** **Clear the channel.** Suspend unrelated displays and media once a handoff starts.[cite:un-r157] **Speculative.** That leaves the briefing as the only thing competing for attention.
 - **Speculative.** **Release only on acknowledgment.** Responsibility moves when the human confirms, not when a timer expires. **Observed.** If nobody confirms, fall back to a safe stop rather than handing control to no one.[cite:un-r157]

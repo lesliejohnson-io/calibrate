@@ -61,7 +61,7 @@ Can be shown as an optional 2×2/3×3 matrix view later. It is not used as navig
 
 `domains`: `automotive | surgical | industrial | drone | warehouse | maritime | aviation | rail | home | general`
 
-Used to filter, and to tag examples.
+Used to tag examples, and shown on the pattern page beside the opening incident. Not a filter: a domain records where a pattern's evidence came from, not where the pattern applies.
 
 ## Naming people in cautionary tales
 
@@ -97,6 +97,15 @@ dateline and the slug's year are both the event's date, and the build warns if
 they disagree. A report's date is not the incident's date either: a coroner's
 report of 2019 on an operation of 2015 dates the incident 2015.
 ---
+
+## Marking conventions
+
+Mark the exception, not the rule. When a value is true of most items, display it only on the items where it is false. Applies to status markers, evidence labels, and anything added later.
+
+- **Status on cards.** Reviewed and stable patterns carry no marker. A draft card carries the word DRAFT, in text, not an icon.
+- **Design considerations.** Most are the library's own reasoning, so the section says so once at its head and labels only the claims that carry a source. A Speculative label stays only where it closes a sourced claim inside the same item.
+- **Opening story.** One label for the section, set to the lowest grade among its claims. The per-claim labels stay in the data and are shown on request.
+- **In the field.** Each entry keeps its label: the entries are short, discrete claims, not narrative.
 
 ## 3. Content model (frontmatter)
 
@@ -152,9 +161,9 @@ Top to bottom:
    - Meta line: `N patterns · updated YYYY-MM-DD`
 4. **Controls row** (sticky under the header once scrolled):
    - **Group by:** `Moment` (default) · `Trust job` · `None (A–Z)`. Implement as a tablist.
-   - **Filters:** Domain (multi-select chips), Status (hide seeds by default).
+   - **Filters:** Status only (hide seeds by default). No domain filter: see Axis E.
    - **Search:** matches name, intent and aliases. Show it only once there are 12+ patterns.
-   - Mirror state in the URL: `?group=moment&domain=surgical`.
+   - Mirror state in the URL: `?q=…`, `?status=all`. An old `?domain=` link is ignored and opens the full index.
 5. **Grouped sections:** for each group, show an H2 with the group name, a one-line purpose (the question from §2), and a grid of cards.
 6. **Footer:** "Patterns for the human–machine trust layer · in progress" · link to About · how to cite.
 

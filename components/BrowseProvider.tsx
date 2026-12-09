@@ -6,16 +6,14 @@ import {
   parseState,
   stateToQuery,
   type BrowseState,
-  type Facets,
 } from "@/lib/browse";
 
 /**
- * The filter state, held above the index. The only control is the index's
- * controls band, but the state outlives it: a reader can tick a domain,
- * follow a card into a pattern page and come back to the selection intact.
+ * The browse state (search query, seeds shown), held above the index so it
+ * outlives a trip into a pattern page and back.
  *
  * The URL is still the record: a filtered view is a link you can send. But
- * only the index writes to it. Stamping `?domain=` onto a pattern page would
+ * only the index writes to it. Stamping a query onto a pattern page would
  * be claiming the page is filtered when nothing on it is, so away from the
  * index the selection is held in memory and travels to the index when the
  * reader asks for it.
@@ -28,18 +26,11 @@ import {
 type BrowseValue = {
   state: BrowseState;
   update: (next: BrowseState) => void;
-  facets: Facets;
 };
 
 const BrowseContext = createContext<BrowseValue | null>(null);
 
-export function BrowseProvider({
-  facets,
-  children,
-}: {
-  facets: Facets;
-  children: React.ReactNode;
-}) {
+export function BrowseProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<BrowseState>(DEFAULT_STATE);
 
   // Adopt whatever the URL says once mounted, and follow back/forward. The
@@ -59,7 +50,7 @@ export function BrowseProvider({
     window.history.replaceState(null, "", url);
   }, []);
 
-  const value = useMemo(() => ({ state, update, facets }), [state, update, facets]);
+  const value = useMemo(() => ({ state, update }), [state, update]);
 
   return <BrowseContext.Provider value={value}>{children}</BrowseContext.Provider>;
 }

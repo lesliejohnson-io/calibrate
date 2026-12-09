@@ -6,8 +6,6 @@ import { ByIcon, CcIcon } from "@/components/LicenseIcons";
 import { BrandMark } from "@/components/BrandLogo";
 import { BrowseProvider } from "@/components/BrowseProvider";
 import { NavDrawer } from "@/components/NavDrawer";
-import { getAllPatterns, toCardData } from "@/lib/patterns";
-import { toFacets } from "@/lib/browse";
 import "./globals.css";
 import "./demo-shell.css";
 
@@ -21,22 +19,21 @@ import "./demo-shell.css";
  * families, because the restored build cache held the previous ones. Shipping
  * the files removes the network from the build entirely.
  *
- * Each file is the `latin` subset of the family's variable font, taken from
- * Google Fonts (Archivo, Inter and JetBrains Mono, all under the
- * SIL Open Font License). The variable axis covers every weight the CSS asks
- * for, so one file per family replaces the fixed weights we used to request.
+ * Each file is the `latin` subset of its family. Archivo and JetBrains Mono are
+ * the variable fonts from Google Fonts, so one file covers every weight. IBM
+ * Plex Sans is four static files from Fontsource (@fontsource/ibm-plex-sans
+ * 5.3.1): 400, 400 italic, 500 and 600, the only weights the stylesheet asks
+ * for. All three families are under the SIL Open Font License.
  *
- * The two sans faces have different jobs. Archivo is the display face, and
- * Inter is now the interface face — nav, cards, labels, the mechanism strip,
- * the demos — and the reading face: the opening tale, the body sections,
- * the Therefore and the captions, with every paragraph at one size. The
- * `latin` subset carries U+0000-00FF, which covers the accented characters in
- * the patterns and the source list; the geometric glyphs in the diagrams
- * (U+25xx) are outside every Google latin subset and render from the system
- * fallback, as they already did.
+ * The two sans faces have different jobs. Archivo is the display face. IBM
+ * Plex Sans is everything else that is not mono: nav, cards, labels, the
+ * mechanism strip, and the reading text. The `latin` subset carries
+ * U+0000-00FF, which covers the accented characters in the patterns and the
+ * source list; the geometric glyphs in the diagrams (U+25xx) are outside it
+ * and render from the system fallback, as they already did.
  *
- * To add a weight, nothing needs to change. To add glyph coverage, add the
- * matching `latin-ext` file with its own unicode-range.
+ * To add a Plex weight, add its file to the `src` list. To add glyph coverage,
+ * add the matching `latin-ext` file with its own unicode-range.
  */
 
 /* Display face: headings, card names, rail moment names. Also stands in for
@@ -49,14 +46,20 @@ const display = localFont({
   variable: "--font-display",
   fallback: ["system-ui", "sans-serif"],
 });
-/* Interface: nav, cards, card intents, controls, demo text. */
+/* Text: reading text and interface alike. IBM Plex Sans, static files at the
+   three weights the stylesheet uses (400 body, 500 and 600 headings and
+   emphasis), plus the 400 italic so emphasis is a drawn italic rather than a
+   slanted upright. Nothing asks for a weight below 400. */
 const sans = localFont({
-  src: "./fonts/Inter-Variable-latin.woff2",
-  weight: "100 900",
-  style: "normal",
+  src: [
+    { path: "./fonts/IBMPlexSans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexSans-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/IBMPlexSans-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/IBMPlexSans-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-sans",
-  fallback: ["system-ui", "sans-serif"],
+  fallback: ["IBM Plex Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 /* Data: labels, numbers, meta, verdicts. */
 const mono = localFont({
@@ -75,17 +78,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  /* The drawer carries the domain filter on every page, not just the index,
-     so the counts behind it are read here rather than passed down a route. */
-  const facets = toFacets(getAllPatterns().map(toCardData));
-
   return (
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <body>
-        <BrowseProvider facets={facets}>
+        <BrowseProvider>
           <header className="site-header">
             <div className="wrap site-header-inner">
               <Link href="/" className="brand" aria-label="Calibrate — home">

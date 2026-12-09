@@ -19,7 +19,7 @@ import { RelatedPatterns } from "@/components/RelatedPatterns";
 import { PatternAside } from "@/components/PatternAside";
 import { DraftTag } from "@/components/DraftTag";
 import { EvidenceTag } from "@/components/EvidenceTag";
-import { StatusBadge } from "@/components/StatusBadge";
+import { DraftStatus } from "@/components/StatusBadge";
 import { TocDisclosure } from "@/components/TocDisclosure";
 import type { TocItem } from "@/components/PatternToc";
 import { CautionaryTale } from "@/components/CautionaryTale";
@@ -110,7 +110,7 @@ export default async function PatternPage({ params }: Props) {
               <li aria-current="page">Pattern {pad(p.number)}</li>
             </ol>
           </nav>
-          <StatusBadge status={p.status} showLabel />
+          <DraftStatus status={p.status} />
         </div>
 
         <header className="pattern-head">
@@ -127,7 +127,8 @@ export default async function PatternPage({ params }: Props) {
             citesInline={p.taleCitesInline}
             numbers={p.citations}
             draft={drafts.tale}
-            evidence={evidence.tale}
+            evidence={p.taleClaimGrade ?? evidence.tale}
+            claimsLabelled={p.taleClaimGrade !== undefined}
           />
         )}
 
@@ -243,6 +244,20 @@ export default async function PatternPage({ params }: Props) {
             <h2 id="considerations" className="section-head">
               Design considerations <DraftTag when={drafts.considerations} />
             </h2>
+            {/* Mark the exception, not the rule. Said once here, from what the
+                page contains: when every item carries a source, that is the
+                statement and no item is marked; otherwise unmarked items are
+                the library's own reasoning and only sourced ones carry a label. */}
+            <p className="section-caption">
+              {p.considerationsAllSourced ? (
+                <>Each consideration here carries a source, cited where its claim is made.</>
+              ) : (
+                <>
+                  Unless marked, these are this library&rsquo;s own reasoning{" "}
+                  <EvidenceTag level="speculative" />
+                </>
+              )}
+            </p>
             {p.considerations.length > 0 ? (
               <Considerations items={p.considerations} />
             ) : (
