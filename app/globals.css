@@ -1747,7 +1747,14 @@ a.station-body:hover .station-count {
   color: var(--ink);
 }
 
-/* Three steps away from documented fact: solid, dotted, dashed. */
+/* Four steps away from documented fact: solid, solid-and-dotted, dotted, dashed. */
+/* Cited sits between the two: solid along the top and bottom, dotted at the
+   sides. The record is real; the reading of it is not done. */
+.tag-cited {
+  border-style: solid dotted;
+  color: var(--ink);
+}
+
 .tag-illustrative {
   border-style: dotted;
   color: var(--ink);
@@ -1774,28 +1781,6 @@ a.station-body:hover .station-count {
   border-radius: var(--radius);
   color: var(--muted);
   white-space: nowrap;
-}
-
-/* ---------- Verification notice ---------- */
-/* Dashed like the draft tag: the same provisional signal, with the words. */
-.verification-notice {
-  margin: 24px 0 32px;
-  padding: 16px 20px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-}
-
-.verification-notice .mono-label {
-  margin: 0 0 6px;
-  color: var(--muted);
-}
-
-.verification-notice p:not(.mono-label) {
-  margin: 0;
-}
-
-.verification-notice p:not(.mono-label) + p {
-  margin-top: 8px;
 }
 
 /* ---------- Mechanism ---------- */

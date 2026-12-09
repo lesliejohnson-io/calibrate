@@ -16,18 +16,29 @@ A pattern library for human–machine trust. Its premise is that its claims are 
 ## Verification
 
 - `review/sources/` holds the primary documents and is gitignored. `review/sources/README.md` is the manifest: title, reference, issuing body, date, public URL. Keep it current when sources are added.
-- `review/AUDIT.md`, `review/review-fixes-2026-11-21.md`, `review/REMAINING.md` and `review/DRAFTS.md` are the review record. Update them rather than restate them.
+- `review/AUDIT.md` and `review/review-fixes-2026-11-21.md` are the review record. Update them rather than restate them.
 - Third-party PDFs are never committed. Published figures, tables and press photographs from sources are never reused. Illustrations on this site are drawn fresh.
 
 ## Status
 
-Status is a confidence label shown to readers, not a visibility gate. All patterns are published.
+Status is a label shown to readers, not a visibility gate. All patterns are published. Status tracks design content only; it says nothing about sourcing.
 
-- `reviewed`: every claim on the page has been read against the source it cites.
-- `draft`: some claims have not been read against a source; the page says which.
-- `stable`: reserved. `lib/schema.ts` defines it as "Reviewed, then revisited after real-world use or feedback." No pattern carries it and no code treats it differently from `reviewed`.
+- `draft`: considerations, demo or structure not settled.
+- `reviewed`: design content settled and self-consistent.
+- `stable`: unchanged across a material revision, and used in a real design review. No pattern carries it yet, and no code treats it differently from `reviewed`.
 
-Drafted mechanism steps do not block `reviewed`. The mechanism is openly the library's own synthesis, not a sourced claim.
+Sourcing is tracked per claim, by evidence label, so a `reviewed` page can carry Cited claims.
+
+## Evidence
+
+Every claim carries one of four labels, from most to least evidence. `lib/schema.ts` holds the definitions.
+
+- `Observed`: a real system or official record, checked against the document.
+- `Cited`: an official record is cited, and has not yet been read against.
+- `Illustrative`: known only from news reports or other secondary accounts.
+- `Speculative`: this library's own reasoning.
+
+A claim moves from Cited to Observed only once the document behind it has been read and matched. In the field entries carry the label as a lead-in (`**Cited · Aviation.**`), design considerations as a lead-in before the rule (`- **Cited.** **The rule.**`), and the opening story, anti-pattern and demo in the `evidence:` frontmatter block.
 
 ## Naming people in cautionary tales
 
@@ -41,6 +52,6 @@ The patterns are about what the system did. Naming an individual turns a systems
 
 - `lib/schema.ts` is the source of truth for the domain vocabulary. If `SPEC.md` or `_template.md` disagrees with it, the schema wins and the others get fixed.
 - A domain goes on a pattern when the page has real content in it (an opening, an In the field entry, a sourced example), not because the pattern could theoretically apply there. A demo never justifies a domain tag, because demo data is written for the page rather than drawn from a source.
-- In the field uses `Observed · Domain`, or `Illustrative` / `Speculative` where that is the evidence. Report any page still using the verdict shapes.
+- In the field uses `Observed · Domain`, or `Cited` / `Illustrative` / `Speculative` where that is the evidence. Report any page still using the verdict shapes.
 - Call the person working the machine "the operator," never "the user" or "a person." Leave alone casualty figures, bystanders, the engineers who change the machine, and terms quoted from a source.
 - A pattern's H1 is its name alone. The breadcrumb carries the number.
