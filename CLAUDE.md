@@ -16,6 +16,7 @@ A pattern library for human–machine trust. Its premise is that its claims are 
 ## Verification
 
 - `review/sources/` holds the primary documents and is gitignored. `review/sources/README.md` is the manifest: title, reference, issuing body, date, public URL. Keep it current when sources are added.
+- `content/sources.yml` lists every source any page cites, with its kind and whether the document has been read. A page that lists a source missing from it fails the build; a label its sources cannot carry is a build warning. Add a source there when a page first lists it, and change `read` only when the document has actually been read.
 - `review/AUDIT.md` and `review/review-fixes-2026-11-21.md` are the review record. Update them rather than restate them.
 - Third-party PDFs are never committed. Published figures, tables and press photographs from sources are never reused. Illustrations on this site are drawn fresh.
 
@@ -34,7 +35,7 @@ Sourcing is tracked per claim, by evidence label, so a `reviewed` page can carry
 Every claim carries one of four labels, from most to least evidence. `lib/schema.ts` holds the definitions.
 
 - `Observed`: a real system or official record, checked against the document.
-- `Cited`: an official record is cited, and has not yet been read against.
+- `Cited`: an original source is cited, and has not yet been read against. Any kind of source can carry it, provided it is original: the investigating body, the original study, or a maker on its own product.
 - `Illustrative`: known only from news reports or other secondary accounts.
 - `Speculative`: this library's own reasoning.
 

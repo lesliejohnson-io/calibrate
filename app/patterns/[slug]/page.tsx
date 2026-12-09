@@ -145,6 +145,12 @@ export default async function PatternPage({ params }: Props) {
                 {p.antiPattern} <DraftTag when={drafts.antiPattern} />{" "}
                 <EvidenceTag level={evidence.antiPattern} />
               </h2>
+              {p.antiPatternNoteHtml && (
+                <p
+                  className="section-caption"
+                  dangerouslySetInnerHTML={{ __html: p.antiPatternNoteHtml }}
+                />
+              )}
               {/* Escaped and cited upstream; paragraphs so an anti-pattern
                   with a downstream cost to describe can take two. */}
               <div dangerouslySetInnerHTML={{ __html: p.antiPatternHtml }} />

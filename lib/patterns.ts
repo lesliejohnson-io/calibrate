@@ -6,6 +6,7 @@ import { marked } from "marked";
 import { formatIssues, frontmatterSchema, type Frontmatter } from "./schema";
 import { applyCitations, sourceAnchor, sourceGroups, sourceNumbers } from "./citations";
 import { taleSourceIds } from "./schema";
+import { checkSources } from "./sources";
 
 export { sourceAnchor, sourceGroups };
 export type { SourceGroup } from "./citations";
@@ -109,6 +110,8 @@ export type Pattern = Frontmatter & {
    * the page shows under the "Anti-pattern:" heading.
    */
   antiPatternHtml: string;
+  /** `antiPatternNote`, escaped, labelled and cited; empty when there is none. */
+  antiPatternNoteHtml: string;
   /**
    * The cautionary tale's story ready to render: HTML-escaped, `[cite:]`
    * resolved, one string per paragraph. Empty when the pattern has no tale.
@@ -224,6 +227,22 @@ function evidencePills(html: string): string {
   });
 }
 
+/**
+ * The same lead-in inside an opening story, which is escaped rather than run
+ * through markdown, so it is matched as the raw `**Cited.**` a writer types.
+ * Lets a story whose claims rest on sources of different grades label each
+ * claim, as a body section can.
+ */
+const STORY_EVIDENCE_LEAD = /\*\*(Observed|Cited|Illustrative|Speculative)\.\*\*/g;
+
+function storyEvidenceLeads(text: string): string {
+  return text.replace(
+    STORY_EVIDENCE_LEAD,
+    (_match, level: string) =>
+      `<span class="tag tag-evidence tag-${level.toLowerCase()}">${level}</span>`,
+  );
+}
+
 /** Which mark a pattern shows. Defaults to the slug (handoff §4). */
 export function thumbnailId(p: Pick<Pattern, "slug" | "thumbnail">): string {
   return p.thumbnail ?? p.slug;
@@ -254,7 +273,8 @@ function readPattern(file: string): Pattern {
     rel,
     {
       antiPattern: escapeHtml(parsed.data.without.caption),
-      taleStory: escapeHtml(parsed.data.cautionaryTale?.story ?? ""),
+      antiPatternNote: storyEvidenceLeads(escapeHtml(parsed.data.antiPatternNote ?? "")),
+      taleStory: storyEvidenceLeads(escapeHtml(parsed.data.cautionaryTale?.story ?? "")),
     },
   );
 
@@ -305,6 +325,7 @@ function readPattern(file: string): Pattern {
     file: rel,
     citations,
     antiPatternHtml: paragraphs(extras.antiPattern),
+    antiPatternNoteHtml: extras.antiPatternNote,
     taleParagraphs: tale ? taleParagraphs(extras.taleStory) : [],
     taleCitesInline,
   };
@@ -370,10 +391,44 @@ export function getAllPatterns(): Pattern[] {
 
   patterns.sort((a, b) => a.number - b.number);
   checkLibrary(patterns);
+  checkAgainstManifest();
 
   // Only cache in production: in dev, editing a .md file should show up on reload.
   if (process.env.NODE_ENV === "production") cache = patterns;
   return patterns;
+}
+
+let sourcesWarned = false;
+
+/**
+ * Every page against content/sources.yml (lib/sources.ts). Read from the raw
+ * files, because the labels and citations it checks are markdown, gone by the
+ * time a pattern is built.
+ */
+function checkAgainstManifest(): void {
+  const pages = fs
+    .readdirSync(CONTENT_DIR)
+    .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
+    .map((file) => {
+      const { data, content } = matter(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"));
+      const sources = (data.sources ?? []) as { id?: string; note?: string }[];
+      return {
+        file: `content/patterns/${file}`,
+        sourceIds: sources.map((s) => s.id).filter((id): id is string => Boolean(id)),
+        sourceNotes: Object.fromEntries(
+          sources.filter((s) => s.id).map((s) => [s.id as string, s.note ?? ""]),
+        ),
+        texts: [content, data.cautionaryTale?.story ?? "", data.antiPatternNote ?? ""],
+      };
+    });
+  const { problems, warnings } = checkSources(pages);
+  if (problems.length > 0) {
+    throw new Error(`Sources missing from the manifest:\n  ${problems.join("\n  ")}`);
+  }
+  if (warnings.length > 0 && !sourcesWarned) {
+    sourcesWarned = true;
+    console.warn(`Labels their sources may not carry (content/sources.yml):\n  ${warnings.join("\n  ")}`);
+  }
 }
 
 export function getPattern(slug: string): Pattern | undefined {
