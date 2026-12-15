@@ -1,9 +1,6 @@
-# Calibrate changelog: the one entries file both views are built from.
+# Calibrate changelog: the entries file /changelog is built from.
 #
 #   - /changelog lists every entry by date, newest first, material ones marked.
-#   - Each pattern page lists the material entries that touch it, and its
-#     revision number is the count of them. Revisions are computed, never
-#     stored here, so they cannot contradict the log.
 #
 # Rules (review-standard-rollout.md §4 and §6):
 #   - Log changes, not commits. One change across several pages is one entry.

@@ -3278,36 +3278,6 @@ a.station-body:hover .station-count {
   color: var(--text-2);
 }
 
-/* Revision history at the foot of a pattern page: the material entries only. */
-.revision-meta {
-  margin: 0;
-}
-
-.revision-list {
-  display: grid;
-  gap: var(--space-12);
-  margin: var(--space-16) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.revision-item {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: var(--space-16);
-}
-
-.revision-item .changelog-summary {
-  margin: var(--space-4) 0 0;
-}
-
-@media (max-width: 640px) {
-  .revision-item {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-}
-
 @media (max-width: 640px) {
   .changelog-day {
     grid-template-columns: minmax(0, 1fr);
