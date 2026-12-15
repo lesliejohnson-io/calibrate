@@ -13,7 +13,7 @@ reversibility: costly
 autonomy: [1, 4]
 domains: [industrial, aviation, maritime]
 
-status: draft
+status: reviewed
 updated: "2026-12-09"
 
 steps:

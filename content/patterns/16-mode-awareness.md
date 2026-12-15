@@ -12,7 +12,7 @@ reversibility: irreversible
 autonomy: [1, 4]
 domains: [aviation]
 
-status: draft
+status: reviewed
 updated: "2026-12-09"
 
 steps:

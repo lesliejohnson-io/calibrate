@@ -14,7 +14,7 @@ reversibility: costly
 autonomy: [2, 5]
 domains: [aviation]
 
-status: draft
+status: reviewed
 updated: "2026-12-09"
 
 steps:

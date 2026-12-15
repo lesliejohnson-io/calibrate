@@ -33,29 +33,6 @@ classes:
 
 entries:
   - date: 2026-12-09
-    class: status
-    scope: list
-    patterns:
-      - alert-triage
-    summary: >
-      Alert Triage set from reviewed to draft. Its open questions say the demo
-      is not settled: the scene is half-staged, with alarm names, times and
-      the act-now procedure from no source on the page, and whether the
-      earlier search version was the stronger argument is undecided.
-
-  - date: 2026-12-09
-    class: status
-    scope: list
-    patterns:
-      - mode-awareness
-    summary: >
-      Mode Awareness set from reviewed to draft. Its open questions say the
-      mechanism steps, the With side, the risk, reversibility and autonomy
-      ratings and the card intent were drafted and not yet reviewed. Its other
-      open question, whether it stands apart from Shared Mental Model, is
-      closed: it does, on knowing which mode is active.
-
-  - date: 2026-12-09
     class: reframed
     scope: list
     patterns:
@@ -69,30 +46,10 @@ entries:
       drift in both directions; resync interrupts. Intent Preview: preview
       the result, not the input; ambiguous input is the system's problem;
       show the change, not the plan; proposing and committing are different
-      acts; discarding must cost no more than proceeding. Both stay draft.
+      acts; discarding must cost no more than proceeding.
     consequence: >
       Each pattern now states what to do, where before it stated only what
       went wrong.
-
-  - date: 2026-12-09
-    class: status
-    scope: list
-    patterns:
-      - shared-mental-model
-    summary: >
-      Shared Mental Model set from reviewed to draft. Its body is a single
-      paragraph with no design considerations, where SPEC asks for three to
-      six, so its considerations are not settled.
-
-  - date: 2026-12-09
-    class: status
-    scope: list
-    patterns:
-      - intent-preview
-    summary: >
-      Intent Preview set from reviewed to draft. Its body is a single
-      paragraph with no design considerations, where SPEC asks for three to
-      six, so its considerations are not settled.
 
   - date: 2026-12-09
     class: checks-changed
@@ -594,20 +551,6 @@ entries:
     summary: >
       Illustration convention fixed: a circle for the human, a square for the
       machine.
-
-  - date: 2026-12-02
-    class: unaccounted
-    scope: site
-    summary: >
-      The live changelog carries this date with no recoverable description of
-      what changed. Name it or drop it.
-
-  - date: 2026-11-26
-    class: editorial
-    scope: site
-    summary: >
-      Search removed. Domain labels retained as counts. Filtering by domain is
-      intended but the labels are not yet interactive.
 
   - date: 2026-11-23
     class: reframed
