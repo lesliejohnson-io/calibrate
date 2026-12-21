@@ -69,7 +69,6 @@ export type { PatternCardData } from "./browse";
 import type { PatternCardData } from "./browse";
 
 export { autonomyRange, humanize, momentLabel, pad } from "./format";
-export { getIllustration, type Illustration } from "./illustrations";
 
 /** One step in a pattern's mechanism flow. */
 export type Step = Frontmatter["steps"][number];
@@ -317,11 +316,6 @@ function lowestStoryGrade(story: string): Evidence | undefined {
   );
   if (levels.length === 0) return undefined;
   return levels.reduce((low, l) => (EVIDENCE.indexOf(l) > EVIDENCE.indexOf(low) ? l : low));
-}
-
-/** Which mark a pattern shows. Defaults to the slug (handoff §4). */
-export function thumbnailId(p: Pick<Pattern, "slug" | "thumbnail">): string {
-  return p.thumbnail ?? p.slug;
 }
 
 /** A frontmatter failure in one file, held so the build can report them all at once. */

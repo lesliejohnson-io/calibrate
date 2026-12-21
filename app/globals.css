@@ -3128,21 +3128,6 @@ p.tale-record-bar {
   max-width: none;
 }
 
-/* ---------- Hand-drawn pattern illustrations ----------
- *
- * Served straight from public/illustrations/patterns/<slug>.svg through an
- * <img>, so the file renders exactly as it was drawn. Each one carries its
- * own dark rounded card and is drawn in light greys to sit on it, which is
- * why there is no colour, filter or theme rule here: the drawing is meant to
- * look identical in light and dark mode. Do not recolour it.
- */
-.pattern-illustration {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 173 / 98;
-}
-
 /* ---------- Pattern page reading width ----------
    Every text block in the article runs to the same right edge as the Open
    questions box. This goes last so it wins over each block's own ch cap,
