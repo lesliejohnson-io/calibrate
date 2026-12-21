@@ -5,6 +5,7 @@ intent: "The system confirms the person can actually supervise (looking, present
 # The index card's line (redesign-handoff.md §2). Drafted on the redesign
 # canvas, 2026-11-05 — not yet reviewed.
 cardIntent: "The system confirms the human can actually supervise, and escalates when they cannot."
+anchorIncident: "Freeman, 2015"
 
 moment: before
 trustJobs: [intervene]

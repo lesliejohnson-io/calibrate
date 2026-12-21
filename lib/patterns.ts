@@ -7,6 +7,7 @@ import { applyCitations, sourceAnchor, sourceGroups, sourceNumbers } from "./cit
 import { EVIDENCE, taleSourceIds, type Evidence } from "./schema";
 import { checkSources } from "./sources";
 import { countEvidence, type EvidenceCounts } from "./annotate";
+import { calibrate } from "./evidence";
 
 export { sourceAnchor, sourceGroups };
 export type { EvidenceCounts } from "./annotate";
@@ -530,10 +531,12 @@ export function toCardData(p: Pattern): PatternCardData {
     number: p.number,
     name: p.name,
     intent: p.cardIntent ?? p.intent,
+    incident: p.anchorIncident ?? null,
     moment: p.moment,
     domains: p.domains,
     status: p.status,
     aliases: p.aliases,
+    calibration: calibrate(p.fieldEvidence),
   };
 }
 

@@ -5,6 +5,7 @@ intent: "When the machine takes control back, it does so visibly and only when t
 # The index card's line (redesign-handoff.md §2). Drafted on the redesign
 # canvas, 2026-11-05 — not yet reviewed.
 cardIntent: "The machine takes control back visibly, only when conditions are right, and doesn't fight the human."
+anchorIncident: "Forklift incident, 2015"
 
 moment: transition
 trustJobs: [intervene, predict]

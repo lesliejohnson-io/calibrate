@@ -5,6 +5,7 @@ intent: "Alerts are ranked by how soon someone must act, so the one that matters
 # The index card's line (redesign-handoff.md §2). Drafted on the redesign
 # canvas, 2026-11-05 — not yet reviewed.
 cardIntent: "Alerts are ranked by how urgently a human must act, so the critical one isn't buried."
+anchorIncident: "Three Mile Island, 1979"
 
 moment: during
 trustJobs: [know, intervene]

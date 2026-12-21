@@ -1,3 +1,4 @@
+import type { Calibration } from "./evidence";
 import { MOMENTS, MOMENT_SECTIONS, type Domain, type Moment, type Status } from "./schema";
 
 /**
@@ -9,10 +10,14 @@ export type PatternCardData = {
   number: number;
   name: string;
   intent: string;
+  /** "Three Mile Island, 1979", or null where none is assigned. */
+  incident: string | null;
   moment: Moment;
   domains: Domain[];
   status: Status;
   aliases: string[];
+  /** The evidence calibration from In the field, or null when it has none. */
+  calibration: Calibration | null;
 };
 
 export type { Domain, Moment, Status, TrustJob } from "./schema";

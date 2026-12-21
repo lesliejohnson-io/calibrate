@@ -13,6 +13,10 @@ intent: "One sentence: what the machine does and what it buys the human. The pag
 # shows the intent.
 # cardIntent: "One short sentence for the card."
 
+# anchorIncident: the investigated failure the card names, as place or system
+# and year. Leave it out when there is none; the card shows nothing in its place.
+# anchorIncident: "Three Mile Island, 1979"
+
 # --- Facets -----------------------------------------------------------------
 # moment: where in the control loop this sits. Exactly one. Drives the home
 # page's question filters.

@@ -637,6 +637,14 @@ export const frontmatterSchema = z
       .max(160, "a card line is one short sentence (160 characters)")
       .optional(),
 
+    /**
+     * The investigated failure the pattern is anchored to, as the card names
+     * it: place or system, then year ("Three Mile Island, 1979"). Shown on the
+     * card only where it is set; a pattern without one shows nothing rather
+     * than a placeholder.
+     */
+    anchorIncident: z.string().min(1).max(60, "a place or system and a year").optional(),
+
     moment: z.enum(MOMENTS),
     /*
      * The four judgment ratings. They are no longer shown anywhere on the

@@ -81,7 +81,7 @@ Conventions used where an item didn't fit cleanly:
 | UNCLEAR | 48 |
 | **Total** | **152** |
 
-Plus 3 items added after recovery (1.17 UNCLEAR, 14.8 UNCLEAR, 15.8 EDITORIAL), not counted above.
+Plus 3 items added after recovery (1.17 UNCLEAR, 14.8 UNCLEAR, 15.8 EDITORIAL), and 2 content-gap items added 2026-12-21 (5.6 EDITORIAL, 6.3 EDITORIAL), not counted above.
 
 | # | Pattern | Items | FACTUAL | EDITORIAL | UNCLEAR |
 |---|---|---|---|---|---|
@@ -218,6 +218,7 @@ end of the sentence that completes it):
 | 5.3 | EDITORIAL | Anti-pattern name “Divergent Models” is drafted. This pattern has no research entry, so nothing named its failure. Note research/during.md reserves “Silent Mode Switch” for a separate, unwritten Mode Awareness pattern. |
 | 5.4 | EDITORIAL | Asiana 214 is earmarked in research/during.md as the incident for that unwritten Mode Awareness pattern. Using it here spends it; decide whether Mode Awareness still gets written and what it opens with. |
 | 5.5 | FACTUAL | Unsourced claim: “a machine with no model of what the operator expects it to do cannot tell when that expectation has gone wrong”. The two-way sync is argued, not sourced: Sarter and Woods cover the operator's model diverging from the system's mode, not the reverse. |
+| 5.6 | EDITORIAL | Content gap, added 2026-12-21: the page has no In the field section, so it has no individually labelled empirical claims and nothing for the evidence calibration on its home card to read. The card hides the element rather than showing it at zero. Hiding is how the card handles it; the fix is to write the section. |
 
 ## 06 · Intent Preview
 
@@ -227,6 +228,7 @@ end of the sentence that completes it):
 |---|---|---|
 | 6.1 | FACTUAL | Distance unit corrected. The research notes and an earlier draft said Romeo was “132 nm” away. The Flight Safety Foundation, quoting the official report, says 212 km / 132 statute miles — about 114 nautical miles. The page, the tale and the demo now all say miles. |
 | 6.2 | EDITORIAL | Tale casualty figure: the FSF report gives 159 killed at the scene (two flight crew, six cabin crew, 151 passengers) with five survivors, one of whom later died. The tale says 160 of 164, counting the later death. Confirm that is the figure you want. |
+| 6.3 | EDITORIAL | Content gap, added 2026-12-21: the page has no In the field section, so it has no individually labelled empirical claims and nothing for the evidence calibration on its home card to read. The card hides the element rather than showing it at zero. Hiding is how the card handles it; the fix is to write the section. |
 
 ## 07 · Capability Disclosure
 
