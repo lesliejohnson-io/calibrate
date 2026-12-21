@@ -261,7 +261,7 @@ export default function AboutPage() {
             </p>
             <p className="cite-format">
               Johnson, L. (2026). {"{Pattern name}"}.{" "}
-              <em>Calibrate: A design standard for human&ndash;machine trust</em>. {SITE}
+              <em>Calibrate: A design standard for human-machine trust</em>. {SITE}
             </p>
           </div>
         </section>

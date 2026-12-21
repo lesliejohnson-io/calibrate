@@ -14,14 +14,17 @@
  * phosphor in practice; mono is kept so a theme change stays one attribute.
  * ========================================================================== */
 
+/* The glass is the site's one dark (--instrument), not a green-black of its
+   own, so a demo panel and the header read as the same instrument. Every
+   ink is a phosphor token from globals.css. */
 .dm-rig[data-theme="phosphor"] {
-  --dm-bg: #070907;
-  --dm-ink: #5bff85;
-  --dm-ink-mid: #2fc45c;
-  --dm-ink-dim: #23a84e;
-  --dm-ink-faint: #17542a;
-  --dm-rule: #2a8f44;
-  --dm-alarm: #ffc24d;
+  --dm-bg: var(--instrument);
+  --dm-ink: var(--p-green);
+  --dm-ink-mid: var(--p-mid);
+  --dm-ink-dim: var(--p-dim);
+  --dm-ink-faint: var(--p-faint);
+  --dm-rule: var(--p-rule);
+  --dm-alarm: var(--p-amber);
 }
 
 .dm-rig[data-theme="mono"] {
@@ -139,23 +142,9 @@
   border: 1px solid var(--dm-rule);
 }
 
-/* Reticle corners: what makes the panel read as an instrument. */
-.dm-panel::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 0 / 9px 1px no-repeat,
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 0 / 1px 9px no-repeat,
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 0 / 9px 1px no-repeat,
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 0 / 1px 9px no-repeat,
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 100% / 9px 1px no-repeat,
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 0 100% / 1px 9px no-repeat,
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 100% / 9px 1px no-repeat,
-    linear-gradient(var(--dm-ink), var(--dm-ink)) 100% 100% / 1px 9px no-repeat;
-}
+/* No reticle corners. The brackets that used to sit on each panel's corners
+   are gone with the rest of the reticle grammar (calibrate-build-spec.md §1):
+   the dark glass and the rule are what make the panel an instrument. */
 
 .dm-panel-lab {
   margin: 0;

@@ -24,7 +24,7 @@ export default function Home() {
               below and in the page title, not in a second heading. */}
           <h1 className="display hero-name">Calibrate</h1>
           <p className="lede">
-            A design standard for human–machine trust. Sixteen patterns for autonomous systems that
+            A design standard for human-machine trust. Sixteen patterns for autonomous systems that
             move, lift, cut and fly. Each one opens with a documented failure, names the
             anti-pattern behind it, and ends with the questions a design has to answer.
           </p>
