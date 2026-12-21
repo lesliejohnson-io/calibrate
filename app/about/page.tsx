@@ -121,7 +121,8 @@ export default function AboutPage() {
             <p>
               A named, recurring problem in human-machine trust, and a structure that answers it.
               Each pattern opens with a documented failure, names the anti-pattern behind it, and
-              sets out what a design has to establish.
+              sets out what a design has to establish. Each pattern carries six checks answerable
+              from a spec or a screen: a design either answers them or it does not.
             </p>
           </div>
         </section>
@@ -150,6 +151,7 @@ export default function AboutPage() {
             What this standard will not claim
           </h2>
           <div className="prose">
+            <p>This standard finds gaps. It does not score a design.</p>
             <p>
               A pattern can be read against a specification or a screen. Many questions about trust
               cannot.
