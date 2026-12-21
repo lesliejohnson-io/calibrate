@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { getIllustration } from "./illustrations";
 import { marked } from "marked";
 import { formatIssues, frontmatterSchema, type Frontmatter } from "./schema";
 import { applyCitations, sourceAnchor, sourceGroups, sourceNumbers } from "./citations";
@@ -541,8 +540,6 @@ export function toCardData(p: Pattern): PatternCardData {
     domains: p.domains,
     status: p.status,
     aliases: p.aliases,
-    thumbnail: thumbnailId(p),
-    illustration: getIllustration(p.slug),
   };
 }
 

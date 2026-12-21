@@ -752,746 +752,6 @@ code {
   opacity: 0.7;
 }
 
-/* ---------- Loop hero (index) ---------- */
-/*
- * Five stations with drawn arrows between them and a return path from the last
- * back into the first. Ink only: a station carries no state, so it carries no
- * status colour. Straight runs are ruled borders and only the heads are SVG,
- * so no part of the drawing stretches when the loop reflows.
- */
-.loop-hero {
-  position: relative;
-  margin: var(--space-8) 0 var(--space-64);
-  scroll-margin-top: calc(var(--header-h) + 24px);
-}
-
-.stations {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-32);
-  margin: 0;
-  padding: 0;
-}
-
-.station {
-  position: relative;
-  display: flex;
-  min-width: 0;
-}
-
-/* Sits in the gap to the left of its station. */
-.station-arrow {
-  position: absolute;
-  left: -34px;
-  top: 32px;
-  color: var(--ink);
-}
-
-.station-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  width: 100%;
-  padding: var(--space-12) var(--space-12) var(--space-16);
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  border-top: 3px solid var(--ink);
-  text-decoration: none;
-}
-
-.station.is-empty .station-body {
-  background: none;
-  border-top-color: var(--rule);
-}
-
-.station-name {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--fs-22);
-  line-height: var(--lh-22);
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.station-prompt {
-  font-size: var(--fs-13);
-  line-height: var(--lh-13);
-  color: var(--muted);
-}
-
-.station-count {
-  margin-top: auto;
-  padding-top: var(--space-8);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-11);
-  line-height: var(--lh-11);
-  color: var(--muted);
-}
-
-a.station-body:hover .station-name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-a.station-body:hover .station-count {
-  color: var(--ink);
-}
-
-/* The station the reader is already on. */
-.station.is-current .station-body {
-  background: var(--panel);
-}
-
-.station.is-current .station-name {
-  font-weight: 600;
-}
-
-/*
- * On a Moment's own page the loop is navigation rather than the hero: the
- * same drawing, with the questions dropped and the stations shallower.
- */
-.loop-hero.is-compact {
-  /* Clear of the explainer paragraph above it on a Moment's page. */
-  margin: var(--space-32) 0 var(--space-32);
-}
-
-.is-compact .station-body {
-  padding: var(--space-8) var(--space-12) var(--space-12);
-}
-
-.is-compact .station-name {
-  font-size: var(--fs-18);
-  line-height: var(--lh-18);
-}
-
-.is-compact .station-arrow {
-  top: 22px;
-}
-
-.is-compact .return-path {
-  height: 34px;
-  margin-top: var(--space-24);
-}
-
-/*
- * The return run: down from the last station, back along the bottom, and up
- * into the first. The 28px gap above it holds the two stubs that join it to
- * the station row, and the head that points up into Before.
- */
-.return-path {
-  position: relative;
-  height: 56px;
-  margin: var(--space-24) 10% 0;
-  border: 2px solid var(--ink);
-  border-top: 0;
-  border-radius: 0 0 16px 16px;
-}
-
-.return-path::before,
-.return-path::after {
-  content: "";
-  position: absolute;
-  width: 2px;
-  background: var(--ink);
-}
-
-/* Left stub: stops short, the head completes it. */
-.return-path::before {
-  left: -2px;
-  top: -16px;
-  height: 16px;
-}
-
-/* Right stub: runs the full gap into the last station. */
-.return-path::after {
-  right: -2px;
-  top: -28px;
-  height: 28px;
-}
-
-.return-head {
-  position: absolute;
-  left: -8px;
-  top: -28px;
-  color: var(--ink);
-}
-
-/* Breaks the bottom run so the run reads as one line with a label on it. */
-.return-label {
-  position: absolute;
-  left: 50%;
-  bottom: -10px;
-  transform: translateX(-50%);
-  margin: 0;
-  max-width: 100%;
-}
-
-.return-label span {
-  padding: 0 var(--space-12);
-  background: var(--bg);
-  font-size: var(--fs-13);
-  line-height: var(--lh-13);
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-/*
- * Vertical sequence. The rail sits in its own grid column and is stretched by
- * the row, so the return path is always exactly as tall as the stations are —
- * inset top and bottom to meet the first and last station on the centre line.
- */
-@media (max-width: 760px) {
-  .loop-hero {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    column-gap: var(--space-12);
-    margin-bottom: var(--space-32);
-  }
-
-  .stations {
-    grid-column: 2;
-    grid-row: 1;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-24);
-  }
-
-  .station-arrow {
-    left: 50%;
-    top: -26px;
-    transform: translateX(-50%) rotate(90deg);
-  }
-
-  .return-path {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: stretch;
-    height: auto;
-    margin: var(--space-32) 0;
-    border: 2px solid var(--ink);
-    border-right: 0;
-    border-radius: 16px 0 0 16px;
-  }
-
-  .return-path::before,
-  .return-path::after {
-    display: none;
-  }
-
-  .return-head {
-    left: auto;
-    right: -13px;
-    top: -7px;
-    transform: rotate(90deg);
-  }
-
-  .return-label {
-    position: static;
-    grid-column: 1 / -1;
-    grid-row: 2;
-    transform: none;
-    margin-top: var(--space-16);
-  }
-
-  .return-label span {
-    padding: 0;
-    background: none;
-    white-space: normal;
-  }
-}
-
-/* Visible to screen readers, not on screen. */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ---------- Index layout ---------- */
-/*
- * Library first, rail second: the same shape as a pattern page, which is
- * article then `.pattern-aside`. The column width, the gap and the sticky
- * offset are deliberately the same numbers as `.pattern-layout` so the two
- * pages line their right-hand columns up with each other.
- *
- * Under 720px the grid collapses to one column. The rail is last in the DOM,
- * so it would land under the whole card list, where a jump list is no use to
- * anyone; it is hidden there instead, exactly as `.pattern-aside` is.
- */
-.index-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: var(--space-48);
-  align-items: start;
-  padding-bottom: calc(var(--space-64) + var(--space-32));
-}
-
-.index-main {
-  min-width: 0;
-}
-
-@media (max-width: 720px) {
-  .index-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-}
-
-.hero {
-  padding: var(--space-48) 0 0;
-}
-
-/* One word, so it cannot wrap; the floor is set low enough that it still
-   clears the 375px gutters with room to spare. */
-.hero-name {
-  font-size: var(--fs-36);
-  line-height: var(--lh-36);
-}
-
-/* The sentence under the name is a .lede, like the opening paragraph of
-   every other page: same face, same size, same 52ch measure. It had its own
-   rule at body size on the argument that the h1 carries the scale here, which
-   left the one page that introduces the library as the one page whose opening
-   is not set as an opening. */
-
-.hero-meta {
-  margin-top: var(--space-16);
-}
-
-/* ---------- Moment rail ---------- */
-/*
- * The index's jump list. It uses the `.toc` markup and styles from the
- * pattern pages, so the two right-hand columns look the same: one word per
- * moment, a grey track, and an ink segment on the active one. Only the
- * positioning lives here, with the same sticky offset and top padding as
- * `.pattern-aside`.
- */
-.rail {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-  align-self: flex-start;
-  padding-top: calc(var(--space-64) + var(--space-8));
-}
-
-/* `.toc` adds a top margin for the pattern page; the rail has the padding. */
-.toc.rail {
-  margin-top: 0;
-}
-
-@media (max-width: 720px) {
-  .rail {
-    display: none;
-  }
-}
-
-/* A moment the filters emptied: in the list, but greyed and not a link. */
-.toc-link.is-off {
-  color: var(--rail-upcoming);
-  opacity: 0.6;
-  cursor: default;
-}
-
-/* ---------- Illustration key ---------- */
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8) var(--space-24);
-  margin: var(--space-12) 0 0;
-}
-
-.key-item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-.key-item dt {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin: 0;
-  color: var(--ink);
-}
-
-.key-item dd {
-  margin: 0;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--fs-12);
-  line-height: var(--lh-12);
-  color: var(--muted);
-}
-
-.key-mark {
-  display: block;
-}
-
-/* ---------- Controls band ---------- */
-/*
- * Three rows: the search field's label, the field, and the domain chips
- * under it. The band used to be a single sticky row -- one input and a
- * dropdown -- held at the top of the viewport while the list scrolled.
- * With a visible label and nine chips it is three rows tall, and a sticky
- * band that size would hide the moment headings the rail jumps to, so it
- * now scrolls away with the page.
- */
-.controls {
-  margin: var(--space-16) 0 0;
-}
-
-.search-label {
-  display: block;
-  margin-bottom: var(--space-8);
-  font-family: var(--font-text);
-  font-size: var(--fs-15);
-  line-height: var(--lh-15);
-  font-weight: 500;
-  color: var(--ink);
-}
-
-/* The first section supplies its own 64px of air everywhere else on the site;
-   under the controls the band has already paid for it. */
-.index-results > .group:first-child {
-  margin-top: 0;
-}
-
-.controls-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-}
-
-.search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.search-icon {
-  position: absolute;
-  left: 14px;
-  width: 16px;
-  height: 16px;
-  color: var(--muted);
-  pointer-events: none;
-}
-
-.search input {
-  width: 100%;
-  height: 44px;
-  padding: 0 var(--space-12) 0 var(--space-32);
-  font: inherit;
-  font-size: var(--fs-15);
-  line-height: var(--lh-15);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  appearance: none;
-}
-
-.search input::placeholder {
-  color: var(--muted);
-}
-
-.search input:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
-}
-
-/* There is one clear button and it is ours, so the WebKit one goes. */
-.search input::-webkit-search-cancel-button {
-  appearance: none;
-  display: none;
-}
-
-/* Room for the clear button when there is one, so a long query cannot run
-   under it. */
-.search:has(.search-clear) input {
-  padding-right: var(--space-48);
-}
-
-.search-clear {
-  position: absolute;
-  right: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.search-clear svg {
-  width: 12px;
-  height: 12px;
-}
-
-.search-clear:hover {
-  color: var(--ink);
-}
-
-.search-clear:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
-}
-
-/* ---------- Results ---------- */
-.result-count {
-  margin-top: var(--space-32);
-}
-
-.no-results {
-  margin: 0;
-  font-size: var(--fs-15);
-  line-height: var(--lh-15);
-  color: var(--ink);
-}
-
-.clear-filters-inline {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
-
-.clear-filters-inline:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* The band keeps its search field and chips at every width -- the drawer is
-   navigation only. */
-@media (max-width: 720px) {
-  .controls {
-    margin: var(--space-24) 0 var(--space-32);
-  }
-
-  .controls-row {
-    gap: var(--space-8);
-  }
-}
-
-/* ---------- Grouped sections ---------- */
-.group {
-  margin-top: var(--space-64);
-  scroll-margin-top: calc(var(--header-h) + 24px);
-}
-
-/* The heading over all five sections. One step up from a section name, so
-   the five read as parts of it. */
-/* The first thing under the masthead on the index, now that there is no
-   filter rail between them. */
-.sections-head {
-  margin: var(--space-48) 0 var(--space-32);
-}
-
-.sections-title {
-  margin: 0;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--fs-28);
-  line-height: var(--lh-28);
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.sections-sub {
-  margin: var(--space-8) 0 0;
-  max-width: 62ch;
-  font-size: var(--fs-15);
-  line-height: var(--lh-15);
-  color: var(--muted);
-}
-
-/* The key to the thumbnail shapes, under the line above, in the site's
-   black. The drawing is in currentColor, so this one colour sets both the
-   shapes and the words. */
-.shape-legend {
-  margin: var(--space-12) 0 0;
-  color: var(--ink);
-}
-
-.shape-legend svg {
-  display: block;
-}
-
-.shape-legend text {
-  font-family: var(--font-text);
-}
-
-/* A section's head is three lines at three type levels: the name, then the
-   question it answers, then what its patterns do. Stacked, never run
-   together on one line. */
-.group-head {
-  margin-bottom: var(--space-16);
-}
-
-.group-name {
-  margin: 0;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--fs-22);
-  line-height: var(--lh-22);
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.group-question {
-  margin: var(--space-8) 0 0;
-  max-width: 62ch;
-  font-family: var(--font-text);
-  font-size: var(--fs-18);
-  line-height: var(--lh-18);
-  color: var(--ink);
-}
-
-.group-descriptor {
-  margin: var(--space-4) 0 0;
-  max-width: 62ch;
-  font-size: var(--fs-15);
-  line-height: var(--lh-15);
-  color: var(--muted);
-}
-
-/* ---------- Thumbnails ---------- */
-.thumb {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 240 / 132;
-  background: var(--thumb-bg);
-  color: var(--thumb-ink);
-}
-
-/* ---------- Pattern cards ---------- */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-24);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.card-item {
-  display: flex;
-}
-
-/*
- * The whole card is the link, and every card in a row is the same height, so
- * the trust-job labels along the bottom line up however long the intents run.
- */
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  background: var(--surface);
-  /* The border is drawn by ::after, with the reticle corners. */
-  border-radius: var(--radius-lg);
-  text-decoration: none;
-  color: inherit;
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* The picture band: a third as tall as the card is wide, the drawing
-   centred and cropped to it. At 76% of the card's width, the visible slice
-   of the 98-unit drawing runs from about 11 to 87, which keeps the tallest
-   drawings (Learning Loop's marks run 17 to 81) whole with a margin. A
-   shorter band crops them. The drawings bring their own #1C1C1C card, so
-   the band is painted the same colour and the seam doesn't show. The
-   generated tile is given the same background through --thumb-bg. */
-.card-band {
-  --thumb-bg: #1C1C1C;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  aspect-ratio: 3 / 1;
-  overflow: hidden;
-  background: #1C1C1C;
-}
-
-.card-band > .pattern-illustration,
-.card-band > .thumb {
-  flex: none;
-  width: 76%;
-}
-
-.card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: var(--space-12) var(--space-16) var(--space-12);
-}
-
-.card-num {
-  display: block;
-}
-
-/* The number or relationship on the left, the status on the right. */
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-8);
-}
-
-
-/* The About page's status definitions. */
-.status-def {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-.card-name {
-  display: block;
-  margin-top: 2px;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--fs-18);
-  line-height: var(--lh-18);
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.card-intent {
-  display: block;
-  margin-top: var(--space-4);
-  font-size: var(--fs-13);
-  line-height: var(--lh-13);
-  color: var(--text-3);
-}
-
-/* Pinned to the bottom edge, which is what equalizes the row. */
-.card-job {
-  display: block;
-  margin-top: auto;
-  padding-top: var(--space-16);
-}
-
 /* ---------- Pattern page ---------- */
 .pattern-layout {
   display: grid;
@@ -2356,47 +1616,6 @@ a.station-body:hover .station-count {
 
   .dg-branch > .dg-box {
     width: 100%;
-  }
-}
-
-/* ---------- Jump links ---------- */
-.jump {
-  margin-top: var(--space-16);
-}
-
-.jump-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.jump-pill {
-  display: inline-block;
-  padding: var(--space-4) var(--space-12);
-  font-size: var(--fs-13);
-  line-height: var(--lh-13);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 0;
-  text-decoration: none;
-}
-
-.jump-pill:hover {
-  border-color: var(--muted);
-}
-
-.jump-pill:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-@media (pointer: coarse) {
-  .jump-pill {
-    padding: var(--space-12) var(--space-16);
   }
 }
 
@@ -3938,6 +3157,34 @@ p.tale-record-bar {
 }
 
 
+/* ---------- Kept from the old index styles ----------
+ * Used outside the home page: .sr-only site-wide, .hero-meta on Changelog,
+ * .status-def on About. */
+/* Visible to screen readers, not on screen. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-meta {
+  margin-top: var(--space-16);
+}
+
+/* The About page's status definitions. */
+.status-def {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+
 /* ==========================================================================
  * Pattern page (calibrate-build-spec.md §6, reference-pattern-page.html)
  *
@@ -4669,4 +3916,290 @@ p.tale-record-bar {
   .pp-body {
     padding-bottom: 0;
   }
+}
+
+
+/* ==========================================================================
+ * Home (calibrate-build-spec.md §4, reference-home.html)
+ *
+ * A dark hero with the problem pills, a sticky bar of question filters, a
+ * result line, and one flat grid of cards, four across.
+ * ========================================================================== */
+.home-in {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.home-hero {
+  background: var(--instrument);
+  color: var(--on-dark);
+  border-bottom: 1px solid var(--on-dark-line);
+}
+
+.home-hero .home-in {
+  padding-top: 66px;
+  padding-bottom: 58px;
+  text-align: center;
+}
+
+.home-title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 6.6vw, 86px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--on-dark-strong);
+  margin: 0 auto 24px;
+  max-width: 15ch;
+}
+
+.home-lede {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--on-dark);
+  margin: 0 auto;
+  max-width: 62ch;
+  opacity: 0.86;
+}
+
+.home-meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--on-dark-muted);
+  margin: 22px 0 0;
+}
+
+.home-ask {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+  margin: 44px 0 16px;
+}
+
+.home-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* Controls are round. */
+.home-pill {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-align: left;
+  background: transparent;
+  color: var(--on-dark);
+  border: 1px solid #3A3A35;
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+}
+
+.home-pill:hover {
+  border-color: #6E6E68;
+  color: var(--on-dark-strong);
+}
+
+.home-pill[aria-pressed="true"] {
+  background: var(--on-dark-strong);
+  border-color: var(--on-dark-strong);
+  color: var(--instrument);
+}
+
+.home-pill:focus-visible,
+.home-filter:focus-visible,
+.home-clear:focus-visible {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+
+/* Sticks under the site header. */
+.home-controls {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 20;
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-controls .home-in {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.home-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-filter {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  color: var(--muted);
+}
+
+.home-filter:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.home-filter[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.home-filter-n {
+  opacity: 0.6;
+  margin-left: 6px;
+}
+
+/* A deep link to /#visibility lands on the grid, clear of both sticky bars. */
+.home-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--header-h) + 64px);
+}
+
+.home-result {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  padding: 26px 0 0;
+}
+
+.home-result:empty {
+  padding: 0;
+}
+
+.home-result b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.home-clear {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 10px;
+  font: inherit;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.home-clear:hover {
+  color: var(--ink);
+}
+
+/* One flat grid: containers square. */
+.home-grid {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 28px 0 80px;
+}
+
+.hcard-item {
+  display: flex;
+}
+
+.hcard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 186px;
+  padding: 18px 18px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.hcard:hover {
+  border-color: var(--ink);
+}
+
+.hcard:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.hcard-n {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.hcard-name {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 650;
+  font-size: 18px;
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.hcard-intent {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+.hcard-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.hcard-q {
+  display: block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 1120px) {
+  .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-title { font-size: 38px; }
+  .home-controls { position: static; }
+  .home-anchor { scroll-margin-top: calc(var(--header-h) + 16px); }
+}
+
+@media (max-width: 560px) {
+  .home-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-in { padding: 0 20px; }
+  .home-title { font-size: 31px; }
 }

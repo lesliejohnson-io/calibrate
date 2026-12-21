@@ -20,7 +20,8 @@ intent: "One sentence: what the machine does and what it buys the human. The pag
 # thumbnail: "handoff"
 
 # --- Facets -----------------------------------------------------------------
-# moment: where in the control loop this sits. Exactly one. Drives grouping.
+# moment: where in the control loop this sits. Exactly one. Drives the home
+# page's question filters.
 #   before      Before the machine acts, does the human agree?
 #   during      While it runs, can the human see and predict it?
 #   transition  When control changes hands, is the human ready?
