@@ -1,44 +1,37 @@
 import Link from "next/link";
 import type { PatternCardData } from "@/lib/browse";
 import { pad } from "@/lib/format";
-import { PatternIllustration } from "./PatternIllustration";
-import { PatternThumb } from "./PatternThumb";
+import { MOMENT_SECTIONS } from "@/lib/schema";
+import { EvidenceCalibration } from "./EvidenceCalibration";
 import { DraftStatus } from "./StatusBadge";
 
 /**
- * An index card: thumbnail, number, name and a one-sentence intent
- * (redesign-handoff.md §2). The trust job used to sit pinned to the bottom
- * edge; it went with the rest of the judgment ratings.
+ * An index card (calibrate-build-spec.md §4), in two blocks that do not
+ * interleave:
  *
- * The whole card is the link. The source count has moved to the pattern page
- * — a number that only matters once you are reading the entry.
+ * - Content: number, name, the card intent, and the incident the pattern is
+ *   anchored to. What the pattern is about.
+ * - Apparatus, pinned to the bottom: the evidence calibration and its claim
+ *   count, then the question. How well sourced it is, and where it sits.
+ *
+ * The incident and the calibration are each left out where there is nothing
+ * to show, never filled with a placeholder. The whole card is the link.
  */
 export function PatternCard({ pattern }: { pattern: PatternCardData }) {
   return (
-    <li className="card-item">
-      <Link href={`/patterns/${pattern.slug}`} className="card">
-        {/* The hand-drawn illustration wins where one exists. It draws the
-            same marks the generated thumbnail does, so showing both would put
-            two pictures of one idea on a card. Both are dark tiles in the
-            same slot, so a row of cards reads the same either way. Patterns
-            nobody has drawn keep the generated tile. */}
-        {/* A short dark band with the picture centred and cropped to it.
-            The hand-drawn illustration wins where one exists; patterns
-            nobody has drawn keep the generated tile. */}
-        <span className="card-band">
-          {pattern.illustration ? (
-            <PatternIllustration illustration={pattern.illustration} />
-          ) : (
-            <PatternThumb id={pattern.thumbnail} size="card" className="card-thumb" />
-          )}
-        </span>
-        <span className="card-body">
-          <span className="card-meta">
-            <span className="label card-num">{pad(pattern.number)}</span>
-            <DraftStatus status={pattern.status} />
+    <li className="hcard-item">
+      <Link href={`/patterns/${pattern.slug}`} className="hcard">
+        <span className="hcard-content">
+          <span className="hcard-n">
+            {pad(pattern.number)} <DraftStatus status={pattern.status} />
           </span>
-          <span className="card-name">{pattern.name}</span>
-          <span className="card-intent">{pattern.intent}</span>
+          <span className="hcard-name">{pattern.name}</span>
+          <span className="hcard-intent">{pattern.intent}</span>
+          {pattern.incident && <span className="hcard-incident">{pattern.incident}</span>}
+        </span>
+        <span className="hcard-foot">
+          <EvidenceCalibration calibration={pattern.calibration} />
+          <span className="hcard-q">{MOMENT_SECTIONS[pattern.moment].name}</span>
         </span>
       </Link>
     </li>

@@ -1,14 +1,14 @@
 import { getAllPatterns, toCardData } from "@/lib/patterns";
-import { PatternBrowser } from "@/components/PatternBrowser";
+import { resolveProblems } from "@/lib/problems";
+import { HomeIndex } from "@/components/HomeIndex";
 
 export default function Home() {
   const patterns = getAllPatterns();
   const cards = patterns.map(toCardData);
-  // Seeds are excluded from the count until the filter reveals them.
-  const published = cards.filter((c) => c.status !== "seed");
+  const problems = resolveProblems(cards.map((c) => c.slug));
   /**
-   * The newest entry's own `updated:` date, among the patterns counted above.
-   * ISO dates sort as strings, so the largest string is the latest day. This
+   * The newest entry's own `updated:` date, among published patterns. ISO
+   * dates sort as strings, so the largest string is the latest day. This
    * moves only when a pattern is revised, not every time the site rebuilds.
    */
   const updated = patterns
@@ -17,32 +17,18 @@ export default function Home() {
     .reduce((latest, d) => (d > latest ? d : latest), "");
 
   return (
-    <div className="wrap">
-      <PatternBrowser cards={cards} showSearch={false}>
-        <header className="hero">
-          {/* The name alone. What the library is belongs in the paragraph
-              below and in the page title, not in a second heading. */}
-          <h1 className="display hero-name">Calibrate</h1>
-          <p className="lede">
-            A design standard for human-machine trust. Sixteen patterns for autonomous systems that
-            move, lift, cut and fly. Each one opens with a documented failure, names the
-            anti-pattern behind it, and ends with the questions a design has to answer.
-          </p>
-          <p className="lede">
-            The questions are structural. Each pattern carries six checks answerable from a spec or
-            a screen: a design either answers them or it does not. Where a pattern cannot be judged
-            from an artifact, it says so.
-          </p>
-          <p className="lede">
-            This standard finds gaps. It does not score a design, and it does not claim what only
-            testing with real operators can establish.
-          </p>
-          <p className="label hero-meta">
-            {published.length} {published.length === 1 ? "pattern" : "patterns"}
-            {` · updated ${updated}`}
-          </p>
-        </header>
-      </PatternBrowser>
-    </div>
+    <HomeIndex cards={cards} problems={problems}>
+      {/* The sentence, not the name: the header already says Calibrate. */}
+      <h1 id="home-title" className="home-title">
+        A design standard for human-machine trust
+      </h1>
+      <p className="home-lede">
+        Sixteen patterns for autonomous systems that move, lift, cut and fly. Each one opens with a
+        documented failure, names the anti-pattern behind it, and ends with the questions a design
+        has to answer.
+      </p>
+      {/* The date only. The lede already says how many patterns there are. */}
+      <p className="home-meta">Updated {updated}</p>
+    </HomeIndex>
   );
 }

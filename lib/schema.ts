@@ -625,9 +625,9 @@ export const frontmatterSchema = z
     intent: z.string().min(1).max(240, "keep the intent to one sentence (240 characters)"),
 
     /**
-     * The index card's line, where the full intent is a sentence too long to
-     * sit under a thumbnail at 260px. One sentence, no example — the examples
-     * live on the pattern page (redesign-handoff.md §2). A pattern without
+     * The index card's line, where the full intent is a sentence too long
+     * for a card. One sentence, no example — the examples live on the
+     * pattern page. A pattern without
      * one shows its `intent` on the card, which is the right answer whenever
      * the intent is already short.
      */
@@ -636,6 +636,14 @@ export const frontmatterSchema = z
       .min(1)
       .max(160, "a card line is one short sentence (160 characters)")
       .optional(),
+
+    /**
+     * The investigated failure the pattern is anchored to, as the card names
+     * it: place or system, then year ("Three Mile Island, 1979"). Shown on the
+     * card only where it is set; a pattern without one shows nothing rather
+     * than a placeholder.
+     */
+    anchorIncident: z.string().min(1).max(60, "a place or system and a year").optional(),
 
     moment: z.enum(MOMENTS),
     /*
@@ -700,13 +708,6 @@ export const frontmatterSchema = z
      * source wants a design consideration or a body section instead.
      */
     insight: z.string().min(1).optional(),
-
-    /**
-     * Which mark from the thumbnail map this pattern shows. Defaults to the
-     * slug, which is what every pattern so far uses; name one explicitly only
-     * when two patterns share a drawing.
-     */
-    thumbnail: z.string().min(1).optional(),
 
     openQuestions: z.array(z.string().min(1)).default([]),
     showOpenQuestions: z.boolean().optional(),

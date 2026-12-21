@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { getIllustration } from "./illustrations";
 import { marked } from "marked";
 import { formatIssues, frontmatterSchema, type Frontmatter } from "./schema";
 import { applyCitations, sourceAnchor, sourceGroups, sourceNumbers } from "./citations";
 import { EVIDENCE, taleSourceIds, type Evidence } from "./schema";
 import { checkSources } from "./sources";
 import { countEvidence, type EvidenceCounts } from "./annotate";
+import { calibrate } from "./evidence";
 
 export { sourceAnchor, sourceGroups };
 export type { EvidenceCounts } from "./annotate";
@@ -70,7 +70,6 @@ export type { PatternCardData } from "./browse";
 import type { PatternCardData } from "./browse";
 
 export { autonomyRange, humanize, momentLabel, pad } from "./format";
-export { getIllustration, type Illustration } from "./illustrations";
 
 /** One step in a pattern's mechanism flow. */
 export type Step = Frontmatter["steps"][number];
@@ -320,11 +319,6 @@ function lowestStoryGrade(story: string): Evidence | undefined {
   return levels.reduce((low, l) => (EVIDENCE.indexOf(l) > EVIDENCE.indexOf(low) ? l : low));
 }
 
-/** Which mark a pattern shows. Defaults to the slug (handoff §4). */
-export function thumbnailId(p: Pick<Pattern, "slug" | "thumbnail">): string {
-  return p.thumbnail ?? p.slug;
-}
-
 /** A frontmatter failure in one file, held so the build can report them all at once. */
 class ContentError extends Error {
   constructor(
@@ -537,12 +531,12 @@ export function toCardData(p: Pattern): PatternCardData {
     number: p.number,
     name: p.name,
     intent: p.cardIntent ?? p.intent,
+    incident: p.anchorIncident ?? null,
     moment: p.moment,
     domains: p.domains,
     status: p.status,
     aliases: p.aliases,
-    thumbnail: thumbnailId(p),
-    illustration: getIllustration(p.slug),
+    calibration: calibrate(p.fieldEvidence),
   };
 }
 

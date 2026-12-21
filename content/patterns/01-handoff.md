@@ -5,6 +5,7 @@ intent: "The machine hands over control on purpose: it signals early, says what'
 # The index card's line (redesign-handoff.md §2). Drafted on the redesign
 # canvas, 2026-11-05 — not yet reviewed.
 cardIntent: "The machine yields control on purpose and gives the human time to orient before they are accountable."
+anchorIncident: "Santiago de Compostela, 2013"
 
 moment: transition
 trustJobs: [intervene, predict]

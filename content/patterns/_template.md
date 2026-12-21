@@ -9,18 +9,17 @@ number: 6
 name: "Pattern Name"
 intent: "One sentence: what the machine does and what it buys the human. The page lede."
 # cardIntent: the index card's line, where the full intent is too long to sit
-# under a thumbnail. One short sentence, no example. Leave it out and the card
+# on a card. One short sentence, no example. Leave it out and the card
 # shows the intent.
 # cardIntent: "One short sentence for the card."
 
-# thumbnail: which mark from the thumbnail map this pattern shows. Defaults to
-# the slug, so name one only when two patterns share a drawing. The grammar is
-# in redesign-handoff.md §4: square = machine, circle = human, solid = in
-# control, diamond = a neutral point, solid triangle = direction.
-# thumbnail: "handoff"
+# anchorIncident: the investigated failure the card names, as place or system
+# and year. Leave it out when there is none; the card shows nothing in its place.
+# anchorIncident: "Three Mile Island, 1979"
 
 # --- Facets -----------------------------------------------------------------
-# moment: where in the control loop this sits. Exactly one. Drives grouping.
+# moment: where in the control loop this sits. Exactly one. Drives the home
+# page's question filters.
 #   before      Before the machine acts, does the human agree?
 #   during      While it runs, can the human see and predict it?
 #   transition  When control changes hands, is the human ready?
