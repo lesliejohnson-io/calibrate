@@ -31,16 +31,19 @@
 
   /*
    * Phosphor: the demo panels' inks, brightest to faintest, plus the alarm.
-   * Green, dim and amber are the spec's (§2); mid, faint and rule are the
-   * demo shell's own steps between them, kept at their values and named
-   * here so the whole palette is in one place.
+   * These are the demo shell's own values, chosen in place on the glass.
+   * Only the glass changed (to --instrument). Contrast on --instrument:
+   * green 15.2:1, mid 8.65:1, dim 6.39:1, amber 12.3:1. Eyeballed values
+   * from an earlier spec (dim #3C8A52, green #6EE787, amber #E8A33D) were
+   * reverted: the dim one cost the small mono labels a quarter of their
+   * contrast (4.67:1).
    */
-  --p-green: #6EE787;         /* readouts */
-  --p-mid: #2FC45C;           /* secondary readouts */
-  --p-dim: #3C8A52;           /* labels (4.6:1 on --instrument) */
+  --p-green: #5BFF85;         /* main ink */
+  --p-mid: #2FC45C;           /* mid ink */
+  --p-dim: #23A84E;           /* dim labels */
   --p-rule: #2A8F44;          /* rules and segment dividers */
   --p-faint: #17542A;         /* inactive and spent states */
-  --p-amber: #E8A33D;         /* alarms */
+  --p-amber: #FFC24D;         /* alarm */
 
   /* Text */
   --ink: #141414;             /* primary text, active states, rules */
