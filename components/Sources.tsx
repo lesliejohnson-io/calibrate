@@ -2,13 +2,14 @@ import { sourceAnchor, sourceGroups, SOURCE_TYPE_ROW_LABELS, type Source } from 
 import { ExternalLink } from "./ExternalLink";
 
 /**
- * One numbered list: number, title and authors on the left, the kind of
- * source right-aligned (redesign-handoff.md §3).
+ * The endnotes: one numbered list in two columns, in the closing band
+ * (calibrate-build-spec.md §6). Hanging numbers, no rules between entries —
+ * whitespace alone separates them — and the kind of source opening the meta
+ * line rather than right-aligned, which a half-width column cannot hold.
  *
  * The numbering still comes from `sourceGroups`, which is also what assigns
- * the footnote numbers in the prose — the list is that running order
- * flattened, so a "[3]" in the notes and the third row here stay the same
- * source. The type headings are gone; each row carries its own label.
+ * the citation numbers in the prose and the margin, so a "3" anywhere on the
+ * page and the third entry here stay the same source.
  */
 export function Sources({ sources, file }: { sources: Source[]; file: string }) {
   if (sources.length === 0) {
@@ -31,21 +32,21 @@ export function Sources({ sources, file }: { sources: Source[]; file: string }) 
   );
 
   return (
-    <ol className="sources">
+    <ol className="pp-endnotes">
       {rows.map(({ source: s, type, n }) => (
-        <li key={n} className="source" id={s.id ? sourceAnchor(s.id) : undefined} value={n}>
-          <span className="label source-num" aria-hidden="true">
-            {n}
+        <li key={n} className="pp-endnote" id={s.id ? sourceAnchor(s.id) : undefined} value={n}>
+          <span className="pp-endnote-n" aria-hidden="true">
+            {n}.
           </span>
-          <span className="source-body">
-            <span className="source-title">
-              {s.url ? <ExternalLink href={s.url}>{s.title}</ExternalLink> : s.title}
-            </span>
-            {(s.author || s.year) && (
-              <span className="source-meta">{[s.author, s.year].filter(Boolean).join(" · ")}</span>
-            )}
+          <span className="pp-endnote-title">
+            {s.url ? <ExternalLink href={s.url}>{s.title}</ExternalLink> : s.title}
           </span>
-          <span className="mono-label source-type">{SOURCE_TYPE_ROW_LABELS[type]}</span>
+          <span className="pp-endnote-meta">
+            <span className="pp-endnote-kind">{SOURCE_TYPE_ROW_LABELS[type]}</span>
+            {[s.author, s.year].filter(Boolean).map((part) => (
+              <span key={String(part)}> · {part}</span>
+            ))}
+          </span>
         </li>
       ))}
     </ol>

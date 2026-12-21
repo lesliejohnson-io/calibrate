@@ -3,38 +3,29 @@ import { pad, type RelationEntry } from "@/lib/patterns";
 import { DraftStatus } from "./StatusBadge";
 
 /**
- * Related patterns as one flat grid of compact cards (redesign-handoff.md
- * §3). Each card carries its own relationship — "Requires · 05" — so the
- * group headings are gone and the list reads straight through in one pass.
+ * Related patterns as one ruled list: the relationship and number, the name,
+ * then the note. Each entry carries its own relationship — "In tension with
+ * · 03" — so there are no group headings, and the list reads straight
+ * through in one pass.
  *
- * Incoming edges are already inverted by `getRelationGroups`, so a card that
- * says "Required by" is reading an edge written once on the other pattern.
- *
- * No picture. Each card is text only: relationship and number, then the
- * status mark, then the name and the note. The reticle corners are drawn
- * in CSS on `.relation-card::before`.
+ * Incoming edges are already inverted by `getRelationGroups`, so an entry
+ * that says "Required by" is reading an edge written once on the other
+ * pattern.
  */
 export function RelatedPatterns({ relations }: { relations: RelationEntry[] }) {
   return (
-    <ul className="relations">
-      {relations.map(({ key, label, pattern, note }) => {
-        return (
-          <li key={`${key}-${pattern.slug}`}>
-            <Link href={`/patterns/${pattern.slug}`} className="relation-card">
-              <span className="relation-body">
-                <span className="relation-meta">
-                  <span className="mono-label relation-label">
-                    {label} · {pad(pattern.number)}
-                  </span>
-                  <DraftStatus status={pattern.status} />
-                </span>
-                <span className="relation-name">{pattern.name}</span>
-                <span className="relation-note">{note}</span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
+    <ul className="pp-related">
+      {relations.map(({ key, label, pattern, note }) => (
+        <li key={`${key}-${pattern.slug}`}>
+          <Link href={`/patterns/${pattern.slug}`} className="pp-related-link">
+            <span className="pp-related-rel">
+              {label} · {pad(pattern.number)} <DraftStatus status={pattern.status} />
+            </span>
+            <span className="pp-related-name">{pattern.name}</span>
+            <span className="pp-related-note">{note}</span>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }
