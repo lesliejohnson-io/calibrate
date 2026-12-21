@@ -159,13 +159,17 @@ The mapping below is hand-written and needs Leslie's review before it ships.
 | Problem | Patterns |
 |---|---|
 | Operators ignore our alarms | 14, 10, 16 |
-| Nobody can tell who is in control | 16, 01, 12 |
+| Nobody can tell who is in control | 16, 01, 12, 05 |
+| We can't stop it cleanly | 15, 12, 03 |
 | It fails without saying so | 10, 03, 02 |
-| People trust it more than they should | 07, 02, 06 |
+| Operators trust it more than they should | 07, 02, 06, 04 |
 | The operator is not ready when it hands over | 11, 01, 13 |
 | We cannot reconstruct what happened | 08, 09 |
 
-Six pills is the most that fits in two tidy rows.
+Seven pills, wrapping 4 + 3 with the container at `max-width:1040px`. All sixteen patterns are
+reachable from at least one pill; an earlier six-pill set left 04, 05 and 15 unreachable, with
+Stop Anywhere the worst omission since "we can't stop it cleanly" is among the commonest real
+complaints about autonomous equipment.
 
 ### Card
 
@@ -194,19 +198,25 @@ field" (Observed, Cited, Speculative). A source can back several claims. The pat
 already separates these: the facts strip reads `3 observed · 1 cited` next to `Sources 7`.
 
 ```
-[hatched][grey][solid]        segments sized by count, 2px gaps, 7px tall
-├───┬───┬───┬───┤             graduated scale, quartile ticks
-        ▲                     fulcrum marker at the weighted centre
+[████ obs ][██ cit ][█ ill ][        empty        ]   track, 8px
+├────┬────┬────┬────┤                                 graduated scale
 ```
 
-- **Four labels, not three.** The README defines them, listed strongest first: Observed,
-  Cited, Illustrative, Speculative. That order is the scale.
-- Order left to right is weakest to strongest: speculative, illustrative, cited, observed.
-- Speculative is hatched with an inset border, illustrative `#D4D4CE` with a border, cited
-  `#A8A8A1`, observed `--ink`. Fill pattern differs as well as value, so it survives
-  greyscale and colour blindness.
-- The marker is a solid triangle, the fulcrum from the logo mark.
-- Weighted centre: `(spec*0 + illustrative*0.3 + cited*0.6 + observed*1) / total`.
+- **The filled length is the score.** Each segment is as wide as its own weighted
+  contribution, so the bar's right edge lands exactly where the reading is. Speculative
+  contributes nothing and therefore has no width. The empty remainder of the track is the
+  deficit.
+- There is no separate marker. An earlier version had a composition bar that always filled the
+  track plus a pointer on a scale below it, and horizontal position meant two different things
+  at once: proportion of the mix in the bar, weighted score on the scale. The eye read the
+  bar's extent as a value, so a pattern with two illustrative claims showed a full-width bar
+  beside a pointer at 30 per cent. That violated this library's own rule in Alert Triage
+  consideration 2, one coding technique carrying one dimension. **Do not reintroduce the
+  pointer.**
+- Segments run strongest first: observed `--ink`, cited `#8E8E88`, illustrative `#C2C2BA`.
+  Value descends left to right, so the bar grows from its firmest evidence outward.
+- Under 3 claims the fill drops to 45 per cent opacity: a reading that is full but should not
+  be leaned on. The claim count leads the caption.
 - Element width 148px. Full markup in `reference-home.html`.
 
 **The weights follow from the README's own definitions**, which list the labels strongest
