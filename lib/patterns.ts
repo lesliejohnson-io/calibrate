@@ -7,8 +7,10 @@ import { formatIssues, frontmatterSchema, type Frontmatter } from "./schema";
 import { applyCitations, sourceAnchor, sourceGroups, sourceNumbers } from "./citations";
 import { EVIDENCE, taleSourceIds, type Evidence } from "./schema";
 import { checkSources } from "./sources";
+import { countEvidence, type EvidenceCounts } from "./annotate";
 
 export { sourceAnchor, sourceGroups };
+export type { EvidenceCounts } from "./annotate";
 export type { SourceGroup } from "./citations";
 
 import {
@@ -124,11 +126,18 @@ export type Pattern = Frontmatter & {
    */
   taleClaimGrade?: Evidence;
   /**
-   * Every design consideration carries a sourced claim. The section then
-   * says so once and shows no pills; otherwise it says that unmarked items
-   * are the library's own reasoning, and marks the sourced ones.
+   * Every design consideration carries a sourced claim. When it does not,
+   * the section says that unmarked items are the library's own reasoning,
+   * and marks the sourced ones. When it does, the section says nothing and
+   * every label shows.
    */
   considerationsAllSourced: boolean;
+  /**
+   * The evidence labels in In the field, counted from the rendered section.
+   * Derived, never entered: a count that could disagree with the labels on
+   * the page would be worse than no count.
+   */
+  fieldEvidence: EvidenceCounts;
   /**
    * Whether the story places its own footnotes with `[cite:]`. When it does,
    * the tale shows no footnote group after the story -- every source is
@@ -255,23 +264,11 @@ const SPECULATIVE_PILL =
   /<span class="tag tag-evidence tag-speculative"><span class="sr-only">Evidence: <\/span>Speculative<span class="sr-only">\.<\/span><\/span>\s*/g;
 
 /**
- * Design considerations are mostly the library's own reasoning, so the
- * section says that once at its head and marks only the exceptions. Within
- * each item, a Speculative pill is dropped until a sourced pill has appeared;
- * after one, a Speculative pill stays, because it is what tells the reader
- * the sourced claim has ended and the reasoning has resumed. The labels stay
- * in the markdown, so the build's checks still see every one.
- */
-const ANY_PILL =
-  /<span class="tag tag-evidence[^"]*"><span class="sr-only">Evidence: <\/span>\w+<span class="sr-only">\.<\/span><\/span>\s*/g;
-
-/**
  * Whether every design consideration on the page carries a sourced claim
  * (Observed, Cited or Illustrative). When it does, the section's default
  * statement, "unless marked, the library's own reasoning", would be false,
- * so the page says instead that each one carries a source, and drops the
- * pills: marking every item marks nothing. Computed from the page, so it
- * follows the sourcing as it changes.
+ * so the page leaves it out. Computed from the page, so it follows the
+ * sourcing as it changes.
  */
 function allConsiderationsSourced(html: string): boolean {
   const items = html.match(/<li>[\s\S]*?<\/li>/g) ?? [];
@@ -281,6 +278,14 @@ function allConsiderationsSourced(html: string): boolean {
   );
 }
 
+/**
+ * Design considerations are mostly the library's own reasoning, so the
+ * section says that once at its head and marks only the exceptions. Within
+ * each item, a Speculative pill is dropped until a sourced pill has appeared;
+ * after one, a Speculative pill stays, because it is what tells the reader
+ * the sourced claim has ended and the reasoning has resumed. The labels stay
+ * in the markdown, so the build's checks still see every one.
+ */
 function markExceptionsOnly(html: string): string {
   return html.replace(/<li>([\s\S]*?)<\/li>/g, (_li, inner: string) => {
     const firstSourced = inner.search(/tag-evidence tag-(?:observed|cited|illustrative)/);
@@ -352,10 +357,12 @@ function readPattern(file: string): Pattern {
     },
   );
 
+  // When every consideration is sourced, the labels used to be stripped and
+  // the section said once that each carried a source. That note is gone
+  // (it described what the margin already shows), so the labels stay: they
+  // are the only thing that tells a reader an Illustrative or Speculative
+  // claim inside an otherwise Observed item is weaker than its neighbours.
   const considerationsAllSourced = allConsiderationsSourced(body.considerations ?? "");
-  if (considerationsAllSourced) {
-    body.considerations = body.considerations!.replace(ANY_PILL, "");
-  }
 
   // The tale's source is validated the same way a [cite:] is: naming a source
   // that is not on the page fails the build rather than rendering a tale whose
@@ -409,6 +416,7 @@ function readPattern(file: string): Pattern {
     taleCitesInline,
     taleClaimGrade: lowestStoryGrade(tale?.story ?? ""),
     considerationsAllSourced,
+    fieldEvidence: countEvidence(body.inTheField),
   };
 }
 

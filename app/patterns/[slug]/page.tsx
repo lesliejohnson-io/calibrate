@@ -6,9 +6,12 @@ import {
   getMomentNeighbors,
   getPattern,
   getRelations,
+  humanize,
   pad,
+  type EvidenceCounts,
 } from "@/lib/patterns";
-import { MOMENT_SECTIONS } from "@/lib/schema";
+import { DOMAIN_LABELS, MOMENT_SECTIONS } from "@/lib/schema";
+import { structureConsiderations, structureField } from "@/lib/annotate";
 import { MechanismFlow } from "@/components/MechanismFlow";
 import { Comparison } from "@/components/Comparison";
 import { Considerations } from "@/components/Considerations";
@@ -16,17 +19,15 @@ import { Sources } from "@/components/Sources";
 import { Examples } from "@/components/Examples";
 import { ExternalLink } from "@/components/ExternalLink";
 import { RelatedPatterns } from "@/components/RelatedPatterns";
-import { PatternAside } from "@/components/PatternAside";
 import { DraftTag } from "@/components/DraftTag";
 import { EvidenceTag } from "@/components/EvidenceTag";
 import { DraftStatus } from "@/components/StatusBadge";
-import { TocDisclosure } from "@/components/TocDisclosure";
-import type { TocItem } from "@/components/PatternToc";
 import { CautionaryTale } from "@/components/CautionaryTale";
 import { Insight } from "@/components/Insight";
+import { DisplayName } from "@/components/DisplayName";
+import { MarginNotes } from "@/components/MarginNotes";
 
 type Props = { params: Promise<{ slug: string }> };
-
 
 export function generateStaticParams() {
   return getAllPatterns().map((p) => ({ slug: p.slug }));
@@ -38,6 +39,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return p ? { title: p.name, description: p.intent } : {};
 }
 
+/** "3 observed · 1 cited · 1 speculative", strongest first, zeros left out. */
+function evidenceLine(c: EvidenceCounts): string {
+  return (["observed", "cited", "illustrative", "speculative"] as const)
+    .filter((k) => c[k] > 0)
+    .map((k) => `${c[k]} ${k}`)
+    .join(" · ");
+}
+
+/**
+ * The pattern page (calibrate-build-spec.md §6). Three zones: a 680px text
+ * column, a 236px margin for clause pointers, and figures that span both.
+ *
+ *  1. The dark opening: breadcrumb, the name, the rule statement, the facts.
+ *     The rule is the page's thesis and comes before everything else,
+ *     unlabelled.
+ *  2. The incident and the anti-pattern.
+ *  3. The demo and the mechanism, full width.
+ *  4. Design considerations, In the field, related patterns.
+ *  5. The closing band: endnotes in two columns, then open questions.
+ */
 export default async function PatternPage({ params }: Props) {
   const { slug } = await params;
   const p = getPattern(slug);
@@ -59,84 +80,96 @@ export default async function PatternPage({ params }: Props) {
   const showQuestions = p.showOpenQuestions && p.openQuestions.length > 0;
   const tale = p.cautionaryTale;
   const demo = p.interface?.component;
-  // null for a pattern nobody has drawn yet, which the component renders as
-  // nothing rather than as a gap or a broken image.
 
-  /*
-   * "On this page" uses the same labels on every pattern. These are names
-   * for the kind of section, not its title: "Incident," not the tale's
-   * headline. The reader learns the page's shape once and finds it again on
-   * every pattern. A section the page doesn't have is left out rather than
-   * linked to nothing. Problem, When to use and Elsewhere aren't in the
-   * standard set, but a page that has one keeps its link in reading order.
-   */
-  const toc: TocItem[] = [
-    tale ? { id: "tale", label: "Incident" } : null,
-    p.antiPattern
-      ? { id: "anti-pattern", label: "Anti-pattern / Pattern" }
-      : { id: "solution", label: "Pattern" },
-    demo ? { id: "demo", label: "Demo" } : null,
-    { id: "mechanism", label: "The mechanism" },
-    body.problem ? { id: "problem", label: "Problem" } : null,
-    whenToUse ? { id: "when", label: "When to use" } : null,
-    p.considerations.length > 0 || body.considerations
-      ? { id: "considerations", label: "Design considerations" }
-      : null,
-    p.examples.length > 0 || body.inTheField ? { id: "examples", label: "In the field" } : null,
-    relations.length > 0 ? { id: "related", label: "Related patterns" } : null,
-    p.crossReferences.length > 0 ? { id: "elsewhere", label: "Elsewhere" } : null,
-    showSources ? { id: "sources", label: "Sources" } : null,
-    showQuestions ? { id: "open-questions", label: "Open questions" } : null,
-  ].filter((item): item is TocItem => item !== null);
+  const considerations = body.considerations ? structureConsiderations(body.considerations) : null;
+  const field = body.inTheField ? structureField(body.inTheField) : null;
+  const hasConsiderations = p.considerations.length > 0 || Boolean(body.considerations);
+  const evidenceText = evidenceLine(p.fieldEvidence);
 
   return (
-    <div className="wrap pattern-layout">
-      <article className="pattern">
-        <div className="pattern-meta">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <ol>
-              <li>
-                <Link href="/">All patterns</Link>
-              </li>
-              <li>
-                <Link href={`/#${section.id}`}>{momentName}</Link>
-              </li>
-              <li aria-current="page">Pattern {pad(p.number)}</li>
-            </ol>
-          </nav>
-          <DraftStatus status={p.status} />
-        </div>
+    <>
+      <section className="pp-open" aria-labelledby="pattern-name">
+        <div className="pp-shell">
+          <div className="pp-crumbline">
+            <nav className="crumbs pp-crumbs" aria-label="Breadcrumb">
+              <ol>
+                <li>
+                  <Link href="/">All patterns</Link>
+                </li>
+                <li>
+                  <Link href={`/#${section.id}`}>{momentName}</Link>
+                </li>
+                <li aria-current="page">Pattern {pad(p.number)}</li>
+              </ol>
+            </nav>
+            <DraftStatus status={p.status} />
+          </div>
 
-        <header className="pattern-head">
           {/* The name alone. The number is in the breadcrumb directly above,
-              so a "03/" in front of the title is the same fact twice. */}
-          <h1 className="display">{p.name}</h1>
-          <p className="lede">{p.intent}</p>
-        </header>
+              so it is not repeated here. */}
+          <DisplayName id="pattern-name" name={p.name} />
 
-        {tale && (
-          <CautionaryTale
-            tale={tale}
-            paragraphs={p.taleParagraphs}
-            citesInline={p.taleCitesInline}
-            numbers={p.citations}
-            draft={drafts.tale}
-            evidence={p.taleClaimGrade ?? evidence.tale}
-            claimsLabelled={p.taleClaimGrade !== undefined}
-          />
-        )}
+          {/* The rule statement: the page's thesis, unlabelled, ahead of the
+              incident it answers. A pattern without one falls back to its
+              intent, so the slot is never empty. */}
+          <p className="pp-rule">{p.therefore ?? p.intent}</p>
+          {p.insight && (
+            <div className="pp-insight">
+              <Insight text={p.insight} />
+            </div>
+          )}
 
-        {/* The mistake and the answer to it, side by side: the pair is the
-            argument, and reading one directly after the other down a single
-            column loses the comparison the page is making. The demo below
-            spans both, because it is the same two things again, operable. */}
-        <div className="pattern-duo">
+          <dl className="pp-facts">
+            <div>
+              <dt>Question</dt>
+              <dd>
+                <b>{momentName}</b>
+              </dd>
+            </div>
+            {evidenceText && (
+              <div>
+                <dt>Evidence</dt>
+                <dd>{evidenceText}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Domains</dt>
+              <dd>{p.domains.map((d) => DOMAIN_LABELS[d]).join(" · ")}</dd>
+            </div>
+            <div>
+              <dt>Sources</dt>
+              <dd>{p.sources.length}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>
+                {humanize(p.status)} · {p.updated}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div className="pp-shell pp-body">
+        <article className="pp-article">
+          {tale && (
+            <div className="pp-incident">
+              <CautionaryTale
+                tale={tale}
+                paragraphs={p.taleParagraphs}
+                citesInline={p.taleCitesInline}
+                numbers={p.citations}
+                draft={drafts.tale}
+                evidence={p.taleClaimGrade ?? evidence.tale}
+                claimsLabelled={p.taleClaimGrade !== undefined}
+              />
+            </div>
+          )}
+
           {p.antiPattern && (
-            <section className="duo-col" aria-labelledby="anti-pattern-pill anti-pattern">
-              <p id="anti-pattern-pill" className="duo-pill duo-pill-anti">
-                Anti-pattern
-              </p>
-              <h2 id="anti-pattern" className="section-head">
+            <section className="pp-anti" aria-labelledby="anti-pattern">
+              <p className="pp-anti-label">Anti-pattern</p>
+              <h2 id="anti-pattern" className="pp-anti-name">
                 {p.antiPattern} <DraftTag when={drafts.antiPattern} />{" "}
                 <EvidenceTag level={evidence.antiPattern} />
               </h2>
@@ -152,213 +185,230 @@ export default async function PatternPage({ params }: Props) {
             </section>
           )}
 
-          <section className="duo-col" aria-labelledby="solution-pill solution">
-            <p id="solution-pill" className="duo-pill duo-pill-pattern">
-              Pattern
-            </p>
-            <h2 id="solution" className="section-head">
-              {p.name}
-            </h2>
-            {p.therefore && (
-              <p className="therefore">
-                <strong>Therefore:</strong> {p.therefore}
-              </p>
-            )}
-            {/* The condition on the Therefore above, where the pattern has
-                one: quieter than the statement it qualifies, and set apart
-                from it so it does not read as a second sentence of it. */}
-            {p.insight && <Insight text={p.insight} />}
+          {demo && (
+            <section
+              id="demo"
+              className="pp-wide pp-demo"
+              aria-label={`${p.name}: without and with`}
+            >
+              {(p.demoNote || drafts.demo || evidence.demo) && (
+                <p className="pp-figcaption">
+                  <DraftTag when={drafts.demo} />
+                  <EvidenceTag level={evidence.demo} /> {p.demoNote}
+                </p>
+              )}
+              <Comparison
+                without={p.without}
+                withPattern={p.with}
+                antiPattern={p.antiPattern}
+                illustration={demo}
+              />
+            </section>
+          )}
+
+          <section className="pp-wide pp-mechanism" aria-labelledby="mechanism">
+            <MechanismFlow steps={p.steps} diagram={p.diagram} />
           </section>
-        </div>
 
-        {/* Only the demo. The boxed "Without / With the pattern" step panels
-            that used to stand in for one are gone: the anti-pattern section
-            above already states the failure in a sentence, so on a pattern
-            with no demo yet the boxes were restating it inside a border. */}
-        {demo && (
-          <section id="demo" className="section section-demo" aria-label={`${p.name}: without and with`}>
-            {/* The demo has no heading of its own to hang a tag beside — the
-                section is labelled rather than titled — so the note line
-                above it carries one, and exists for the tag alone on a
-                drafted demo with nothing to qualify. */}
-            {(p.demoNote || drafts.demo || evidence.demo) && (
-              <p className="section-note section-note-lead demo-note">
-                <DraftTag when={drafts.demo} />
-                <EvidenceTag level={evidence.demo} />{" "}
-                {p.demoNote}
-              </p>
-            )}
-            <Comparison
-              without={p.without}
-              withPattern={p.with}
-              antiPattern={p.antiPattern}
-              illustration={demo}
-            />
-          </section>
-        )}
+          {body.problem && (
+            <section className="pp-section" aria-labelledby="problem">
+              <h2 id="problem" className="pp-h2">
+                Problem
+              </h2>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: body.problem }} />
+            </section>
+          )}
 
-        <section className="section section-mechanism" aria-labelledby="mechanism">
-          <MechanismFlow steps={p.steps} diagram={p.diagram} />
-        </section>
-
-        {/* The jump pills used to repeat these as chips; the sticky "On this
-            page" nav carries them, so the pills were the same list twice. */}
-        <TocDisclosure items={toc} />
-
-        {body.problem && (
-          <section className="section" aria-labelledby="problem">
-            <h2 id="problem" className="section-head">
-              Problem
-            </h2>
-            <div className="prose" dangerouslySetInnerHTML={{ __html: body.problem }} />
-          </section>
-        )}
-
-        {whenToUse && (
-          <section className="section" aria-labelledby="when">
-            <h2 id="when" className="section-head">
-              When to use <DraftTag when={drafts.whenToUse} />
-            </h2>
-            {p.whenToUse ? (
-              <p className="prose-lead">{p.whenToUse}</p>
-            ) : (
-              <div className="prose" dangerouslySetInnerHTML={{ __html: body.whenToUse! }} />
-            )}
-            {body.whenNotToUse && (
-              <>
-                <h3 className="subhead when-not-head">Leave it out when</h3>
-                <div className="prose" dangerouslySetInnerHTML={{ __html: body.whenNotToUse }} />
-              </>
-            )}
-          </section>
-        )}
-
-        {(p.considerations.length > 0 || body.considerations) && (
-          <section className="section" aria-labelledby="considerations">
-            <h2 id="considerations" className="section-head">
-              Design considerations <DraftTag when={drafts.considerations} />
-            </h2>
-            {/* Mark the exception, not the rule. Said once here, from what the
-                page contains: when every item carries a source, that is the
-                statement and no item is marked; otherwise unmarked items are
-                the library's own reasoning and only sourced ones carry a label. */}
-            <p className="section-caption">
-              {p.considerationsAllSourced ? (
-                <>Each consideration here carries a source, cited where its claim is made.</>
+          {whenToUse && (
+            <section className="pp-section" aria-labelledby="when">
+              <h2 id="when" className="pp-h2">
+                When to use <DraftTag when={drafts.whenToUse} />
+              </h2>
+              {p.whenToUse ? (
+                <p className="prose-lead">{p.whenToUse}</p>
               ) : (
+                <div className="prose" dangerouslySetInnerHTML={{ __html: body.whenToUse! }} />
+              )}
+              {body.whenNotToUse && (
                 <>
-                  Unless marked, these are this library&rsquo;s own reasoning{" "}
-                  <EvidenceTag level="speculative" />
+                  <h3 className="subhead when-not-head">Leave it out when</h3>
+                  <div className="prose" dangerouslySetInnerHTML={{ __html: body.whenNotToUse }} />
                 </>
               )}
-            </p>
-            {p.considerations.length > 0 ? (
-              <Considerations items={p.considerations} />
-            ) : (
-              <div
-                className="prose considerations-prose"
-                dangerouslySetInnerHTML={{ __html: body.considerations! }}
-              />
-            )}
-          </section>
-        )}
+            </section>
+          )}
 
-        {(p.examples.length > 0 || body.inTheField) && (
-          <section className="section" aria-labelledby="examples">
-            <h2 id="examples" className="section-head">
-              In the field <DraftTag when={drafts.examples} />
-            </h2>
-            {body.inTheField && (
-              <div className="prose" dangerouslySetInnerHTML={{ __html: body.inTheField }} />
-            )}
-            {p.examples.length > 0 && <Examples examples={p.examples} />}
-          </section>
-        )}
+          {(hasConsiderations || body.notes) && (
+            <section className="pp-section" aria-labelledby="considerations">
+              {hasConsiderations && (
+                <h2 id="considerations" className="pp-h2">
+                  Design considerations <DraftTag when={drafts.considerations} />
+                </h2>
+              )}
+              {/* The author's commentary sits above the considerations it
+                  frames, rather than above Sources where it used to fall. */}
+              {body.notes && (
+                <div
+                  className="prose pp-lead-note"
+                  dangerouslySetInnerHTML={{ __html: body.notes }}
+                />
+              )}
+              {/* Mark the exception, not the rule. Only where some items are
+                  unsourced: those are this library's own reasoning, and only
+                  sourced ones carry a label. Where every item is sourced, the
+                  labels and the margin say so without a sentence about it. */}
+              {hasConsiderations && !p.considerationsAllSourced && (
+                <p className="section-caption">
+                  Unless marked, these are this library&rsquo;s own reasoning{" "}
+                  <EvidenceTag level="speculative" />
+                </p>
+              )}
+              {p.considerations.length > 0 ? (
+                <Considerations items={p.considerations} />
+              ) : considerations ? (
+                <ol className="pp-cons">
+                  {considerations.map((c, i) => (
+                    <li key={i} className="pp-hasnotes">
+                      <span className="pp-cons-n">
+                        {pad(i + 1)}
+                        {c.labels && (
+                          <span
+                            className="pp-cons-labels"
+                            dangerouslySetInnerHTML={{ __html: c.labels }}
+                          />
+                        )}
+                      </span>
+                      {c.rule && (
+                        <b className="pp-cons-rule" dangerouslySetInnerHTML={{ __html: c.rule }} />
+                      )}
+                      {c.why && <p dangerouslySetInnerHTML={{ __html: c.why }} />}
+                      <MarginNotes notes={c.notes} />
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                body.considerations && (
+                  <div
+                    className="prose considerations-prose"
+                    dangerouslySetInnerHTML={{ __html: body.considerations }}
+                  />
+                )
+              )}
+            </section>
+          )}
 
-        {relations.length > 0 && (
-          <section className="section" aria-labelledby="related">
-            <h2 id="related" className="section-head">
-              Related patterns
-            </h2>
-            <RelatedPatterns relations={relations} />
-          </section>
-        )}
+          {(p.examples.length > 0 || body.inTheField) && (
+            <section className="pp-section" aria-labelledby="examples">
+              <h2 id="examples" className="pp-h2">
+                In the field <DraftTag when={drafts.examples} />
+              </h2>
+              {field
+                ? field.map((entry, i) => (
+                    <div key={i} className="pp-field pp-hasnotes">
+                      {(entry.label || entry.domain) && (
+                        <p className="pp-field-head">
+                          {entry.label && (
+                            <span dangerouslySetInnerHTML={{ __html: entry.label }} />
+                          )}
+                          {entry.domain && (
+                            <span
+                              className="pp-field-domain"
+                              dangerouslySetInnerHTML={{ __html: entry.domain }}
+                            />
+                          )}
+                        </p>
+                      )}
+                      <p dangerouslySetInnerHTML={{ __html: entry.text }} />
+                      {entry.claims.map((claim, k) => (
+                        <p key={k} className="pp-field-claim">
+                          <span dangerouslySetInnerHTML={{ __html: claim.label }} />
+                          <span dangerouslySetInnerHTML={{ __html: claim.text }} />
+                        </p>
+                      ))}
+                      <MarginNotes notes={entry.notes} />
+                    </div>
+                  ))
+                : body.inTheField && (
+                    <div className="prose" dangerouslySetInnerHTML={{ __html: body.inTheField }} />
+                  )}
+              {p.examples.length > 0 && <Examples examples={p.examples} />}
+            </section>
+          )}
 
-        {p.crossReferences.length > 0 && (
-          <section className="section" aria-labelledby="elsewhere">
-            <h2 id="elsewhere" className="section-head">
-              Elsewhere
-            </h2>
-            <ul className="elsewhere">
-              {p.crossReferences.map((x) => (
-                <li key={x.url} className="elsewhere-item">
-                  <p className="elsewhere-head">
-                    <ExternalLink href={x.url} className="elsewhere-name">
-                      {x.name}
-                    </ExternalLink>
-                    <span className="subgroup-head">{x.library}</span>
-                  </p>
-                  {x.note && <p className="elsewhere-note">{x.note}</p>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+          {relations.length > 0 && (
+            <section className="pp-section" aria-labelledby="related">
+              <h2 id="related" className="pp-h2">
+                Related patterns
+              </h2>
+              <RelatedPatterns relations={relations} />
+            </section>
+          )}
 
-        {showSources && (
-          <section className="section" aria-labelledby="sources">
-            <h2 id="sources" className="section-head">
-              Sources
-            </h2>
-            {/* The notes paragraph carries the superscript citations into the
-                numbered list below it. */}
-            {body.notes && (
-              <div
-                className="prose source-notes"
-                dangerouslySetInnerHTML={{ __html: body.notes }}
-              />
-            )}
-            <Sources sources={p.sources} file={p.file} />
-          </section>
-        )}
+          {p.crossReferences.length > 0 && (
+            <section className="pp-section" aria-labelledby="elsewhere">
+              <h2 id="elsewhere" className="pp-h2">
+                Elsewhere
+              </h2>
+              <ul className="elsewhere">
+                {p.crossReferences.map((x) => (
+                  <li key={x.url} className="elsewhere-item">
+                    <p className="elsewhere-head">
+                      <ExternalLink href={x.url} className="elsewhere-name">
+                        {x.name}
+                      </ExternalLink>
+                      <span className="subgroup-head">{x.library}</span>
+                    </p>
+                    {x.note && <p className="elsewhere-note">{x.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {showQuestions && (
-          <aside className="section fieldnote" aria-labelledby="open-questions">
-            <h2 id="open-questions" className="section-head">
-              Open questions
-            </h2>
-            <ul className="fieldnote-list">
-              {p.openQuestions.map((q) => (
-                <li key={q}>{q}</li>
-              ))}
-            </ul>
-          </aside>
-        )}
+          {(showSources || showQuestions) && (
+            <div className="pp-closing">
+              {showSources && (
+                <section aria-labelledby="sources">
+                  <h2 id="sources" className="pp-endlabel">
+                    Sources
+                  </h2>
+                  <hr className="pp-endrule" />
+                  <Sources sources={p.sources} file={p.file} />
+                </section>
+              )}
 
-        <nav className="pager" aria-label={`More ${momentName.toLowerCase()} patterns`}>
+              {showQuestions && (
+                <section className="pp-open-questions" aria-labelledby="open-questions">
+                  <h2 id="open-questions" className="pp-h3">
+                    Open questions
+                  </h2>
+                  {p.openQuestions.map((q) => (
+                    <p key={q}>{q}</p>
+                  ))}
+                </section>
+              )}
+            </div>
+          )}
+        </article>
+
+        <nav className="pager pp-pager" aria-label={`More ${momentName.toLowerCase()} patterns`}>
           <Link href="/" className="pager-link pager-all">
             ← All patterns
           </Link>
           {next && (
             <Link href={`/patterns/${next.slug}`} className="pager-link pager-next">
-              <span className="label">
-                Next pattern in series · {pad(next.number)} →
-              </span>
+              <span className="label">Next pattern in series · {pad(next.number)} →</span>
               <span className="pager-name">{next.name}</span>
             </Link>
           )}
           {!next && prev && (
             <Link href={`/patterns/${prev.slug}`} className="pager-link pager-next">
-              <span className="label">
-                Previous pattern in series · {pad(prev.number)} ←
-              </span>
+              <span className="label">Previous pattern in series · {pad(prev.number)} ←</span>
               <span className="pager-name">{prev.name}</span>
             </Link>
           )}
         </nav>
-      </article>
-
-      <PatternAside pattern={p} toc={toc} />
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,7 +1,8 @@
 /* ---------- Tokens ---------- */
 /*
- * The redesign palette (redesign-handoff.md §1). Warm neutral ground, ink on
- * it for everything, and one fault colour that never appears without its ■.
+ * The palette (calibrate-build-spec.md §2). Warm neutral ground, ink on it
+ * for everything, one dark, and one fault colour that never appears without
+ * its ■.
  *
  * The legacy names (--bg, --rule, --edge, --panel) are kept as aliases of the
  * new ones so the pages this pass does not touch — About, Changelog, Matrix,
@@ -9,8 +10,37 @@
  */
 :root {
   /* Surfaces */
-  --ground: #F6F6F3;          /* page background */
+  --ground: #FAF9F4;          /* page background */
   --surface: #FFFFFF;         /* cards, panels, inputs */
+  --band: #F0EEE7;            /* closing band behind the endnotes */
+
+  /*
+   * The one dark. Header, footer, hero, the mobile drawer and the phosphor
+   * demo panels all sit on it. An earlier header used navy #002147, which
+   * clashed with the demos because navy is a blue-black and the demo glass
+   * is neutral. Do not add a second dark.
+   */
+  --instrument: #0A0A0A;
+  --on-dark: #E8E8E2;         /* prose on the dark */
+  --on-dark-strong: #FFFFFF;  /* headings and hovered links on the dark */
+  --on-dark-nav: #9E9E98;     /* header nav links */
+  --on-dark-muted: #8E8E88;   /* meta, breadcrumb, footer text */
+  --on-dark-link: #CFCFC9;    /* footer links */
+  --on-dark-line: #2A2A26;    /* hairlines on the dark */
+  --on-dark-edge: rgba(255, 255, 255, 0.42); /* outlined controls on the dark */
+
+  /*
+   * Phosphor: the demo panels' inks, brightest to faintest, plus the alarm.
+   * Green, dim and amber are the spec's (§2); mid, faint and rule are the
+   * demo shell's own steps between them, kept at their values and named
+   * here so the whole palette is in one place.
+   */
+  --p-green: #6EE787;         /* readouts */
+  --p-mid: #2FC45C;           /* secondary readouts */
+  --p-dim: #3C8A52;           /* labels (4.6:1 on --instrument) */
+  --p-rule: #2A8F44;          /* rules and segment dividers */
+  --p-faint: #17542A;         /* inactive and spent states */
+  --p-amber: #E8A33D;         /* alarms */
 
   /* Text */
   --ink: #141414;             /* primary text, active states, rules */
@@ -26,7 +56,7 @@
   --loop: #C9C9C3;            /* rail return path, upcoming dots */
 
   /* Thumbnails */
-  --thumb-bg: #0A0A0A;
+  --thumb-bg: var(--instrument);
   --thumb-ink: #FFFFFF;
 
   /* Status. Only where something has a status, always paired with a shape. */
@@ -93,6 +123,13 @@
   --radius-sm: 0;
   --radius: 0;
   --radius-lg: 0;
+  /* The exception: pills. Round controls against square containers is the
+     contrast the design wants, so labels and filter pills keep this. */
+  --radius-pill: 999px;
+
+  /* The sticky header's height, border included. Anything else that sticks,
+     and every anchor that is scrolled to, clears it by this much. */
+  --header-h: 69px;
 
   /* ---------- Type scale ----------
    *
@@ -112,6 +149,13 @@
   --fs-22: 22px;  --lh-22: 28px;  /* section headings */
   --fs-28: 28px;  --lh-28: 36px;  /* page title */
   --fs-36: 36px;  --lh-36: 44px;  /* hero */
+
+  /* The pattern page's reading steps (calibrate-build-spec.md §6). The page
+     sets its prose larger than the rest of the site: a 680px column at 15px
+     runs past 90 characters a line. */
+  --fs-17: 17px;  --lh-17: 28px;  /* pattern page prose */
+  --fs-21: 21px;  --lh-21: 28px;  /* incident and anti-pattern names */
+  --fs-29: 29px;  --lh-29: 36px;  /* pattern page section heads */
 
   /* The demo shell (demo-shell.css) still names three of the old size
      tokens. They are the same three sizes as the scale's bottom steps, so
@@ -191,9 +235,9 @@ code {
   }
 }
 
-/* Keep anchored headings clear of the sticky rail's top edge. */
+/* Keep anchored headings clear of the sticky header and rail. */
 [id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 /*
@@ -290,7 +334,14 @@ code {
 
 /* ---------- Chrome ---------- */
 .site-header {
-  border-bottom: 1px solid var(--line);
+  /* On the one dark, and sticky: the header is the instrument's top edge,
+     and on the pages with a dark opening it runs straight into it. */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--instrument);
+  color: var(--on-dark-strong);
+  border-bottom: 1px solid var(--instrument);
 }
 
 .site-header-inner {
@@ -298,14 +349,14 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-  min-height: 68px;
+  min-height: calc(var(--header-h) - 1px);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--on-dark-strong);
 }
 
 /* The lockup carries its own wordmark, so it is sized by height and lets its
@@ -331,7 +382,7 @@ code {
   width: 22px;
   height: 22px;
   flex: none;
-  color: var(--ink);
+  color: currentColor;
 }
 
 .brand-word {
@@ -359,32 +410,35 @@ code {
 .site-nav-link {
   font-size: var(--fs-15);
   line-height: var(--lh-15);
-  color: var(--ink);
+  color: var(--on-dark-nav);
   text-decoration: none;
 }
 
 /* Changelog is an outlined button: the same size of text as the other links,
-   set apart by the outline rather than by a separator. Square, like every
-   other box on the site. The vertical padding is taken back by the negative
-   margin so the button doesn't make the header taller. */
+   set apart by the outline rather than by a separator. Round: containers are
+   square and controls are pills, and this is a control. The vertical padding
+   is taken back by the negative margin so the button doesn't make the header
+   taller. */
 .site-nav-button {
   padding: var(--space-4) var(--space-12);
   margin: calc(-1 * var(--space-4)) 0;
-  border: 1px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--on-dark-edge);
+  border-radius: var(--radius-pill);
   line-height: var(--lh-15);
+  color: var(--on-dark-strong);
 }
 
 .site-nav-link:hover {
-  color: var(--ink);
+  color: var(--on-dark-strong);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 /* The button fills in on hover instead of underlining. */
 .site-nav-button:hover {
-  color: var(--surface);
-  background: var(--ink);
+  color: var(--instrument);
+  background: var(--on-dark-strong);
+  border-color: var(--on-dark-strong);
   text-decoration: none;
 }
 
@@ -409,7 +463,7 @@ code {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--on-dark-strong);
   cursor: pointer;
 }
 
@@ -481,7 +535,7 @@ code {
   width: 280px;
   max-width: 85vw;
   height: 100dvh;
-  background: #0a0a0a;
+  background: var(--instrument);
   color: #ffffff;
   transform: translateX(-100%);
   visibility: hidden;
@@ -651,8 +705,8 @@ code {
 
 .site-footer {
   margin-top: calc(var(--space-64) + var(--space-8));
-  padding: var(--space-16) 0 var(--space-24);
-  border-top: 1px solid var(--rule);
+  padding: var(--space-24) 0;
+  background: var(--instrument);
 }
 
 .footer-line {
@@ -663,20 +717,20 @@ code {
   margin: 0;
   font-size: var(--fs-13);
   line-height: var(--lh-13);
-  color: var(--muted);
+  color: var(--on-dark-muted);
 }
 
 /* One colour and one underline for every footer link, visited included. */
 .footer-line a,
 .footer-line a:visited {
-  color: var(--ink);
+  color: var(--on-dark-link);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .footer-line a:hover,
 .footer-line a:focus-visible {
-  color: var(--ink);
+  color: var(--on-dark-strong);
 }
 
 /* CC marks sit on the text baseline and inherit its colour. */
@@ -705,7 +759,7 @@ code {
 .loop-hero {
   position: relative;
   margin: var(--space-8) 0 var(--space-64);
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 .stations {
@@ -1016,7 +1070,7 @@ a.station-body:hover .station-count {
  */
 .rail {
   position: sticky;
-  top: 24px;
+  top: calc(var(--header-h) + 24px);
   align-self: flex-start;
   padding-top: calc(var(--space-64) + var(--space-8));
 }
@@ -1233,7 +1287,7 @@ a.station-body:hover .station-count {
 /* ---------- Grouped sections ---------- */
 .group {
   margin-top: var(--space-64);
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 /* The heading over all five sections. One step up from a section name, so
@@ -1575,7 +1629,7 @@ a.station-body:hover .station-count {
 
 /* "On this page" jumps to the heading; leave room for the eyebrow above it. */
 .duo-col > .section-head {
-  scroll-margin-top: calc(24px + 16px + 8px);
+  scroll-margin-top: calc(var(--header-h) + 24px + 16px + 8px);
 }
 
 /* A pattern with no named anti-pattern leaves one column; it should take the
@@ -1620,8 +1674,9 @@ a.station-body:hover .station-count {
 }
 
 /*
- * Facet tags: ruled boxes. No tag carries colour — none of these facets has
- * a status. Kept for About, the matrix and the changelog.
+ * Facet and evidence tags: ruled pills. No tag carries colour — none of these
+ * facets has a status. Round, where every container is square: the contrast
+ * between round labels and square boxes is deliberate.
  */
 .tag {
   display: inline-block;
@@ -1630,7 +1685,7 @@ a.station-body:hover .station-count {
   line-height: var(--lh-12);
   letter-spacing: 0.01em;
   padding: 3px var(--space-8);
-  border-radius: 0;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   color: var(--muted);
 }
@@ -2686,13 +2741,13 @@ a.station-body:hover .station-count {
 /* ---------- Pattern aside ---------- */
 .pattern-aside {
   position: sticky;
-  top: 24px;
+  top: calc(var(--header-h) + 24px);
   align-self: flex-start;
   padding-top: calc(var(--space-64) + var(--space-8));
   /* The column is only the nav now, so it can hold the viewport for the whole
      scroll. A long table of contents scrolls inside itself rather than
      running off the bottom and becoming unreachable. */
-  max-height: calc(100vh - 48px);
+  max-height: calc(100vh - var(--header-h) - 48px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -3877,4 +3932,738 @@ p.tale-record-bar {
 .pattern .therefore,
 .pattern .consideration-body {
   max-width: var(--measure);
+}
+
+
+/* ==========================================================================
+ * Pattern page (calibrate-build-spec.md §6, reference-pattern-page.html)
+ *
+ * Three zones: a text column, a margin column for clause pointers, and
+ * figures that span both. Everything is sized from these three.
+ * ========================================================================== */
+.pp-open,
+.pp-body {
+  --col: 680px;
+  --margin-col: 236px;
+  --col-gap: 52px;
+  --zones: calc(var(--col) + var(--col-gap) + var(--margin-col));
+}
+
+/* The shell holds the three zones, centred. */
+.pp-shell {
+  max-width: calc(var(--zones) + 80px);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ---------- The dark opening ---------- */
+/* Full bleed, on the one dark, running straight out of the header. */
+.pp-open {
+  background: var(--instrument);
+  color: var(--on-dark);
+}
+
+.pp-open .pp-shell {
+  padding-bottom: 46px;
+}
+
+.pp-crumbline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding-top: 28px;
+}
+
+.pp-crumbs {
+  padding-top: 0;
+}
+
+.pp-crumbs ol {
+  font-size: 14px;
+  color: var(--on-dark-muted);
+}
+
+.pp-crumbs a {
+  color: var(--on-dark-muted);
+  text-decoration-color: #3A3A35;
+}
+
+.pp-crumbs a:hover {
+  color: var(--on-dark-strong);
+}
+
+.pp-crumbs li + li::before {
+  color: #3A3A35;
+}
+
+.pp-crumbs [aria-current="page"] {
+  color: var(--on-dark-muted);
+}
+
+.pp-crumbline .draft-tag {
+  color: var(--on-dark-muted);
+  border-color: var(--on-dark-muted);
+}
+
+/* The name: sized by its length (DisplayName.tsx). */
+.pp-name {
+  --h1: clamp(50px, 9.2vw, 124px);
+  margin: 44px 0 30px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: var(--h1);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--on-dark-strong);
+}
+
+.pp-name.len-s {
+  --h1: clamp(50px, 9.2vw, 124px);
+}
+
+.pp-name.len-m {
+  --h1: clamp(44px, 7vw, 92px);
+}
+
+.pp-name.len-l {
+  --h1: clamp(38px, 5.2vw, 68px);
+  line-height: 1;
+}
+
+/* The rule statement: the thesis, in text face, unlabelled. */
+.pp-rule {
+  max-width: 52ch;
+  margin: 0;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.45;
+  color: var(--on-dark);
+}
+
+/* The condition on the rule, where a pattern has one: quieter than the
+   statement it qualifies, between hairlines on the dark. */
+.pp-insight .insight {
+  max-width: 62ch;
+  margin: var(--space-24) 0 0;
+  padding: var(--space-12) 0;
+  border-top: 1px solid var(--on-dark-line);
+  border-bottom: 1px solid var(--on-dark-line);
+}
+
+.pp-insight .insight-text {
+  color: var(--on-dark-muted);
+}
+
+.pp-insight .insight-text strong {
+  color: var(--on-dark);
+}
+
+/* The facts readout along the bottom of the block. */
+.pp-facts {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: start;
+  gap: 0 22px;
+  margin: 36px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--on-dark-line);
+}
+
+.pp-facts div {
+  padding: 4px 22px 4px 0;
+  border-right: 1px solid var(--on-dark-line);
+}
+
+.pp-facts div:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.pp-facts dt {
+  margin-bottom: 4px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #78786F;
+}
+
+.pp-facts dd {
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: #D8D8D2;
+}
+
+.pp-facts dd b {
+  font-weight: 600;
+  color: var(--on-dark-strong);
+}
+
+@media (max-width: 860px) {
+  .pp-facts {
+    grid-template-columns: repeat(2, auto);
+    gap: var(--space-8) 40px;
+  }
+
+  .pp-facts div {
+    border-right: 0;
+  }
+}
+
+/* ---------- The body ---------- */
+.pp-body {
+  padding-top: 30px;
+  font-size: var(--fs-17);
+  line-height: var(--lh-17);
+  color: var(--text-2);
+}
+
+.pp-article {
+  max-width: var(--col);
+}
+
+.pp-article p {
+  margin: 0 0 18px;
+}
+
+.pp-section {
+  padding-top: 46px;
+}
+
+.pp-h2,
+.pp-mechanism .section-head,
+.pp-incident .tale-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8) 10px;
+  margin: 0 0 14px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-29);
+  line-height: var(--lh-29);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.pp-h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-18);
+  line-height: var(--lh-18);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.pp-body .section-caption {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+/* Prose that came through markdown keeps the page's size, not the site's. */
+.pp-body .prose,
+.pp-body .prose p,
+.pp-body .prose-lead,
+.pp-article .tale-story {
+  max-width: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ---------- Margin notes ---------- */
+/*
+ * Positioned per block, not floated: a float lets one item's notes stack up
+ * beside the item before it. Every block that can carry notes is the
+ * positioning context for its own.
+ */
+.pp-hasnotes {
+  position: relative;
+}
+
+.pp-notes {
+  position: absolute;
+  top: 4px;
+  left: calc(var(--col) + var(--col-gap));
+  width: var(--margin-col);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pp-sidenote {
+  display: block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.52;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+}
+
+.pp-sidenote-n {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pp-sidenote-n:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- The incident ---------- */
+.pp-incident .tale {
+  margin-top: 16px;
+  padding-left: 22px;
+  border-left: 2px solid var(--ink);
+}
+
+.pp-incident .tale-head {
+  font-size: var(--fs-21);
+  line-height: var(--lh-21);
+  margin-bottom: 6px;
+}
+
+.pp-incident .tale-dateline {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+}
+
+.pp-incident .tale-story {
+  margin: 0 0 18px;
+  color: var(--text-2);
+}
+
+/* ---------- Anti-pattern ---------- */
+.pp-anti {
+  margin-top: 34px;
+  padding: 22px 24px 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Muted rather than --fault: the fault colour is for risk and
+   irreversibility, always with its shape, and this is neither. */
+.pp-article .pp-anti-label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pp-anti-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0 0 12px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-21);
+  line-height: var(--lh-21);
+  color: var(--ink);
+}
+
+/* ---------- Wide figures ---------- */
+/*
+ * `width`, not `max-width`. The article is 680px, and a child's max-width
+ * cannot take it past its parent: this is why the demo and the mechanism
+ * were silently narrow in earlier builds.
+ */
+.pp-wide {
+  width: var(--zones);
+  max-width: none;
+  margin: 0;
+  padding-top: 46px;
+}
+
+.pp-article .pp-figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.pp-demo .dm-rig {
+  border-radius: var(--radius);
+}
+
+/* The mechanism on a white panel. */
+.pp-mechanism .mechanism {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.pp-mechanism .mechanism-head {
+  margin-bottom: var(--space-16);
+}
+
+.pp-mechanism .dg-wrap {
+  --dg-paper: var(--surface);
+  padding: 0;
+  border: 0;
+  background-image: none;
+}
+
+.pp-mechanism .dg {
+  --dg-line: var(--ink);
+}
+
+.pp-mechanism .dg-lines {
+  stroke-width: 1.5;
+}
+
+/* Solid triangle heads: the fulcrum from the mark. */
+.pp-mechanism .dg-lines .dg-arrow {
+  fill: var(--dg-line);
+}
+
+/* ---------- Design considerations ---------- */
+.pp-lead-note {
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+
+.pp-lead-note p {
+  margin: 0 0 12px;
+}
+
+.pp-cons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pp-cons > li {
+  padding: 18px 0 4px;
+  border-top: 1px solid var(--line);
+}
+
+.pp-cons > li:first-child {
+  border-top-color: var(--ink);
+}
+
+.pp-cons-n {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-bottom: 5px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.pp-cons-labels {
+  display: inline-flex;
+  gap: var(--space-4);
+}
+
+.pp-cons-labels .tag {
+  margin: 0;
+}
+
+.pp-cons-rule {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-18);
+  line-height: var(--lh-18);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.pp-cons p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* ---------- In the field ---------- */
+.pp-field {
+  padding: 18px 0 2px;
+  border-top: 1px solid var(--line);
+}
+
+.pp-field:first-of-type {
+  border-top-color: var(--ink);
+}
+
+/* The label at the left margin, above its entry, so the labels stack into
+   one column a reader can run down. */
+.pp-article .pp-field-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 8px;
+}
+
+.pp-field-head .tag {
+  margin: 0;
+}
+
+.pp-field-domain {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pp-field p {
+  font-size: 16px;
+  line-height: 26px;
+  margin-bottom: 10px;
+}
+
+.pp-field .pp-field-claim {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--text-3);
+}
+
+.pp-field-claim .tag {
+  flex: none;
+  margin: 0;
+}
+
+/* ---------- Related patterns ---------- */
+.pp-related {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pp-related-link {
+  display: block;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.pp-related li:first-child .pp-related-link {
+  border-top-color: var(--ink);
+}
+
+.pp-related-rel {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10.5px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pp-related-name {
+  display: inline-block;
+  margin: 4px 0 5px;
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-18);
+  line-height: var(--lh-18);
+  color: var(--ink);
+}
+
+.pp-related-link:hover .pp-related-name {
+  border-bottom-color: var(--ink);
+}
+
+.pp-related-note {
+  display: block;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--text-3);
+}
+
+.pp-related-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- The closing band ---------- */
+/* Sources and open questions together, across all three zones. */
+.pp-closing {
+  width: var(--zones);
+  margin-top: 60px;
+  padding: 8px 44px 40px;
+  background: var(--band);
+  border-radius: var(--radius);
+}
+
+.pp-closing > section {
+  padding-top: 34px;
+}
+
+.pp-endlabel {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pp-endrule {
+  margin: 12px 0 28px;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+/* Two columns, hanging numbers, and no rules between entries. */
+.pp-endnotes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 48px;
+}
+
+.pp-endnote {
+  position: relative;
+  padding: 0 0 20px 28px;
+  break-inside: avoid;
+  line-height: 1.5;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.pp-endnote-n {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pp-endnote-title {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.pp-endnote-title a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.pp-endnote-title a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.pp-endnote-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.pp-endnote-kind {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* A source reached from a citation is marked on arrival. */
+.pp-endnote:target {
+  background: var(--tint-caution);
+  box-shadow: -8px 0 0 var(--tint-caution), 8px 0 0 var(--tint-caution);
+}
+
+@media (max-width: 820px) {
+  .pp-endnotes {
+    columns: 1;
+  }
+}
+
+.pp-closing > .pp-open-questions {
+  margin-top: 34px;
+  padding: 20px 22px 4px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.pp-open-questions p {
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* ---------- Pager ---------- */
+.pp-pager {
+  max-width: var(--col);
+  margin-top: 56px;
+  padding-top: 20px;
+}
+
+/* ---------- Narrow ---------- */
+@media (max-width: 1060px) {
+  .pp-shell {
+    max-width: calc(var(--col) + 80px);
+  }
+
+  .pp-wide,
+  .pp-closing {
+    width: 100%;
+  }
+
+  .pp-closing {
+    padding: 8px 24px 30px;
+  }
+
+  .pp-notes {
+    position: static;
+    width: auto;
+    margin: 4px 0 18px;
+    gap: 12px;
+  }
+
+  .pp-sidenote {
+    padding-left: 12px;
+    border-left: 2px solid var(--border-strong);
+  }
+}
+
+@media (max-width: 620px) {
+  .pp-shell {
+    padding: 0 20px;
+  }
+
+  .pp-body {
+    padding-bottom: 0;
+  }
 }

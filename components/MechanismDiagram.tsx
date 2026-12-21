@@ -354,7 +354,7 @@ function route(edge: Edge, axis: "x" | "y", rect: (key: string) => Rect | null):
     : [[from.r, cell.t + 9], [gutter, cell.t + 9], [gutter, to.cy], [to.l, to.cy]];
 }
 
-/** An orthogonal polyline with square elbows, and an open chevron arrowhead at its end. */
+/** An orthogonal polyline with square elbows, and a solid triangle arrowhead at its end. */
 function draw(raw: Point[], radius: number): Line {
   // Drop zero-length segments and straight-through points: an elbow of zero
   // length would otherwise draw a stray curve.
@@ -398,7 +398,7 @@ function draw(raw: Point[], radius: number): Line {
   const back: Point = [end[0] - u[0] * size, end[1] - u[1] * size];
   const left: Point = [back[0] - u[1] * size * 0.8, back[1] + u[0] * size * 0.8];
   const right: Point = [back[0] + u[1] * size * 0.8, back[1] - u[0] * size * 0.8];
-  // Left open on purpose: unclosed, the stylesheet strokes it as a chevron.
-  // Closing it would make a triangle, which only reads right when filled.
-  return { d, arrow: `M${fmt(left)} L${fmt(end)} L${fmt(right)}` };
+  // Closed and filled: the solid triangle is the fulcrum from the mark
+  // (calibrate-build-spec.md §6), the same head on every connector.
+  return { d, arrow: `M${fmt(left)} L${fmt(end)} L${fmt(right)} Z` };
 }
