@@ -117,8 +117,8 @@ where it is false.
 
 ## Design
 
-The visual system is documented in `calibrate-build-spec.md`, with working reference
-implementations in `design-reference/`. The rules that matter when adding a page:
+The visual system is documented in `calibrate-build-spec.md`. The rules that matter when adding
+a page:
 
 **One dark.** The header, footer, hero and the phosphor demo panels all use the same
 `--instrument` black. A second dark reads as a second identity.
@@ -167,7 +167,6 @@ npm run dev
 | `app/` | Routes and page rendering |
 | `components/` | Shared UI, including the evidence label, status tag and evidence calibration |
 | `content/` | The patterns, `sources.yml`, `incident-index.md` and `changelog.yml` |
-| `design-reference/` | Static reference implementations of the current design |
 | `lib/` | Schema and build-time validation |
 | `public/` | Static assets |
 | `CLAUDE.md` | Working conventions for this repo |

@@ -9,9 +9,9 @@ import { PatternCard } from "./PatternCard";
 type Problem = { question: string; patterns: string[] };
 
 /**
- * The home page below the headline (calibrate-build-spec.md §4,
- * reference-home.html): the problem pills in the dark hero, the question
- * filters in a sticky bar, a result line, and one flat grid.
+ * The home page below the headline (calibrate-build-spec.md §4): the
+ * problem pills in the dark hero, the question filters in a sticky bar, a
+ * result line, and one flat grid.
  *
  * Two ways in, one at a time. A problem pill shows the patterns that answer
  * it; a question filter shows one question's patterns. Choosing one clears

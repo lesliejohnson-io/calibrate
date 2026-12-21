@@ -3171,7 +3171,7 @@ p.tale-record-bar {
 
 
 /* ==========================================================================
- * Pattern page (calibrate-build-spec.md §6, reference-pattern-page.html)
+ * Pattern page (calibrate-build-spec.md §6)
  *
  * Three zones: a text column, a margin column for clause pointers, and
  * figures that span both. Everything is sized from these three.
@@ -3905,7 +3905,7 @@ p.tale-record-bar {
 
 
 /* ==========================================================================
- * Home (calibrate-build-spec.md §4, reference-home.html)
+ * Home (calibrate-build-spec.md §4)
  *
  * A dark hero with the problem pills, a sticky bar of question filters, a
  * result line, and one flat grid of cards, four across.
