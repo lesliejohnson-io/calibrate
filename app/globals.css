@@ -3970,7 +3970,8 @@ p.tale-record-bar {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  max-width: 980px;
+  /* Seven pills wrap 4 + 3. At 980px they went 4 + 2 + 1. */
+  max-width: 1040px;
   margin: 0 auto;
 }
 
