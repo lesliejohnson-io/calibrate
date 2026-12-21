@@ -17,6 +17,7 @@ A pattern library for human–machine trust. Its premise is that its claims are 
 
 - `review/sources/` holds the primary documents and is gitignored. `review/sources/README.md` is the manifest: title, reference, issuing body, date, public URL. Keep it current when sources are added.
 - `content/sources.yml` lists every source any page cites, with its kind and whether the document has been read. A page that lists a source missing from it fails the build; a label its sources cannot carry is a build warning. Add a source there when a page first lists it, and change `read` only when the document has actually been read.
+- `content/incident-index.md` lists the incident each pattern is anchored to, keyed by the `incident:` slugs in `content/sources.yml`. A pattern whose `anchorIncident.slug` is missing from the index fails the build, and so do two patterns naming one slug; an index row no pattern names, an anchor that differs from its opening story's `incident:` tag, and a label whose year is not the slug's are build warnings. Never invent a slug in the index: tag the source in `sources.yml` first.
 - `review/AUDIT.md` and `review/review-fixes-2026-11-21.md` are the review record. Update them rather than restate them.
 - Third-party PDFs are never committed. Published figures, tables and press photographs from sources are never reused. Illustrations on this site are drawn fresh.
 

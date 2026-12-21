@@ -638,12 +638,21 @@ export const frontmatterSchema = z
       .optional(),
 
     /**
-     * The investigated failure the pattern is anchored to, as the card names
-     * it: place or system, then year ("Three Mile Island, 1979"). Shown on the
-     * card only where it is set; a pattern without one shows nothing rather
-     * than a placeholder.
+     * The investigated failure the pattern is anchored to. A decision, not a
+     * derivation: the build warns, but does not fail, when it differs from
+     * the incident the opening story cites.
+     *
+     * `slug` is the key: a row in content/incident-index.md, in the slug
+     * vocabulary content/sources.yml already uses. `label` is what the card
+     * prints, place or system then year ("Three Mile Island, 1979"). Shown
+     * only where set; a pattern without one shows nothing in its place.
      */
-    anchorIncident: z.string().min(1).max(60, "a place or system and a year").optional(),
+    anchorIncident: z
+      .object({
+        slug: z.string().regex(/^[a-z0-9-]+-\d{4}$/, "a sources.yml incident slug, ending in its year"),
+        label: z.string().min(1).max(60, "a place or system and a year"),
+      })
+      .optional(),
 
     moment: z.enum(MOMENTS),
     /*

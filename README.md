@@ -166,7 +166,7 @@ npm run dev
 |---|---|
 | `app/` | Routes and page rendering |
 | `components/` | Shared UI, including the evidence label, status tag and evidence calibration |
-| `content/` | The patterns, `sources.yml` and `changelog.yml` |
+| `content/` | The patterns, `sources.yml`, `incident-index.md` and `changelog.yml` |
 | `design-reference/` | Static reference implementations of the current design |
 | `lib/` | Schema and build-time validation |
 | `public/` | Static assets |

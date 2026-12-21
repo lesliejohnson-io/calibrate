@@ -5,7 +5,8 @@ import { marked } from "marked";
 import { formatIssues, frontmatterSchema, type Frontmatter } from "./schema";
 import { applyCitations, sourceAnchor, sourceGroups, sourceNumbers } from "./citations";
 import { EVIDENCE, taleSourceIds, type Evidence } from "./schema";
-import { checkSources } from "./sources";
+import { checkSources, readSourceManifest } from "./sources";
+import { checkIncidents } from "./incidents";
 import { countEvidence, type EvidenceCounts } from "./annotate";
 import { calibrate } from "./evidence";
 
@@ -482,6 +483,7 @@ export function getAllPatterns(): Pattern[] {
 }
 
 let sourcesWarned = false;
+let incidentsWarned = false;
 
 /**
  * Every page against content/sources.yml (lib/sources.ts). Read from the raw
@@ -518,6 +520,31 @@ function checkAgainstManifest(): void {
     sourcesWarned = true;
     console.warn(`Labels their sources may not carry (content/sources.yml):\n  ${warnings.join("\n  ")}`);
   }
+
+  // Anchor incidents against content/incident-index.md (lib/incidents.ts).
+  const manifest = readSourceManifest();
+  const incidentPages = fs
+    .readdirSync(CONTENT_DIR)
+    .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
+    .map((file) => {
+      const { data } = matter(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"));
+      const taleIds = ([] as string[]).concat(data.cautionaryTale?.sourceId ?? []);
+      return {
+        file: `content/patterns/${file}`,
+        anchor: data.anchorIncident as { slug: string; label: string } | undefined,
+        taleIncident: taleIds.map((id) => manifest.get(id)?.incident).find(Boolean),
+      };
+    });
+  const incidents = checkIncidents(incidentPages);
+  if (incidents.problems.length > 0) {
+    throw new Error(
+      `Anchor incidents that disagree with the index:\n  ${incidents.problems.join("\n  ")}`,
+    );
+  }
+  if (incidents.warnings.length > 0 && !incidentsWarned) {
+    incidentsWarned = true;
+    console.warn(`Anchor incidents (content/incident-index.md):\n  ${incidents.warnings.join("\n  ")}`);
+  }
 }
 
 export function getPattern(slug: string): Pattern | undefined {
@@ -531,7 +558,7 @@ export function toCardData(p: Pattern): PatternCardData {
     number: p.number,
     name: p.name,
     intent: p.cardIntent ?? p.intent,
-    incident: p.anchorIncident ?? null,
+    incident: p.anchorIncident?.label ?? null,
     moment: p.moment,
     domains: p.domains,
     status: p.status,
