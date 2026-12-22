@@ -4203,4 +4203,28 @@ p.tale-record-bar {
   .home-grid { grid-template-columns: minmax(0, 1fr); }
   .home-in { padding: 0 20px; }
   .home-title { font-size: 31px; }
+
+  /* On a phone the problem pills run in one row that scrolls sideways,
+     bleeding to the screen edges so a cut-off pill signals there is more.
+     The vertical padding keeps focus outlines clear of the scroll clip. */
+  .home-pills {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: none;
+    margin: 0 -20px;
+    padding: 4px 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+
+  .home-pills::-webkit-scrollbar { display: none; }
+
+  .home-pill {
+    flex: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
 }
