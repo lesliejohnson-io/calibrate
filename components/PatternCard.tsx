@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { PatternCardData } from "@/lib/browse";
 import { pad } from "@/lib/format";
 import { MOMENT_SECTIONS } from "@/lib/schema";
-import { EvidenceCalibration } from "./EvidenceCalibration";
 import { DraftStatus } from "./StatusBadge";
 
 /**
@@ -11,11 +10,10 @@ import { DraftStatus } from "./StatusBadge";
  *
  * - Content: number, name, the card intent, and the incident the pattern is
  *   anchored to. What the pattern is about.
- * - Apparatus, pinned to the bottom: the evidence calibration and its claim
- *   count, then the question. How well sourced it is, and where it sits.
+ * - Apparatus, pinned to the bottom: the question. Where it sits.
  *
- * The incident and the calibration are each left out where there is nothing
- * to show, never filled with a placeholder. The whole card is the link.
+ * The incident is left out where there is nothing to show, never filled with
+ * a placeholder. The whole card is the link.
  */
 export function PatternCard({ pattern }: { pattern: PatternCardData }) {
   return (
@@ -30,7 +28,6 @@ export function PatternCard({ pattern }: { pattern: PatternCardData }) {
           {pattern.incident && <span className="hcard-incident">{pattern.incident}</span>}
         </span>
         <span className="hcard-foot">
-          <EvidenceCalibration calibration={pattern.calibration} />
           <span className="hcard-q">{MOMENT_SECTIONS[pattern.moment].name}</span>
         </span>
       </Link>
