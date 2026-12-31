@@ -16,7 +16,7 @@
 #        list    exactly the patterns named in `patterns` (by slug)
 
 version: "2026.12"
-updated: 2026-12-09
+updated: 2026-12-31
 
 classes:
   added:          { material: true }
@@ -32,6 +32,15 @@ classes:
   unaccounted:    { material: false }
 
 entries:
+  - date: 2026-12-31
+    class: editorial
+    scope: site
+    summary: >
+      Home page: the hero asks "What's going wrong?" and offers eight symptoms,
+      each filtering the grid to the patterns that answer it. The pattern types
+      move to one line above the grid, every card keeps a slot for its anchor
+      incident, and the lede no longer gives a pattern count.
+
   - date: 2026-12-09
     class: reframed
     scope: list
