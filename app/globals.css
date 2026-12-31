@@ -3907,8 +3907,8 @@ p.tale-record-bar {
 /* ==========================================================================
  * Home (calibrate-build-spec.md §4)
  *
- * A dark hero with the problem pills, a sticky bar of question filters, a
- * result line, and one flat grid of cards, four across.
+ * A dark hero with the problem pills, a quiet line of type filters, a chip
+ * for the active filter, and one flat grid of cards, four across.
  * ========================================================================== */
 .home-in {
   max-width: 1300px;
@@ -3956,29 +3956,33 @@ p.tale-record-bar {
   margin: 22px 0 0;
 }
 
+/* A question, so it reads as a sentence: body face, a step below the lede. */
 .home-ask {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--on-dark-muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--on-dark-strong);
   margin: 44px 0 16px;
 }
 
+/* Eight pills, two rows of four. Each column is as wide as its widest
+   pill, so the two rows line up. */
 .home-pills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
   justify-content: center;
   gap: 10px;
-  /* Seven pills wrap 4 + 3. At 980px they went 4 + 2 + 1. */
-  max-width: 1040px;
   margin: 0 auto;
 }
 
-/* Controls are round. */
+/* Controls are round. The trailing arrow says the pill goes somewhere. */
 .home-pill {
   appearance: none;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   font: inherit;
   font-size: 14.5px;
   line-height: 1.3;
@@ -3987,11 +3991,21 @@ p.tale-record-bar {
   color: var(--on-dark);
   border: 1px solid #3A3A35;
   border-radius: var(--radius-pill);
-  padding: 10px 18px;
+  padding: 10px 16px 10px 18px;
 }
 
+.home-pill-arrow {
+  color: var(--on-dark-muted);
+}
+
+/* Hover fills, not only the border: the pill reads as a button. */
 .home-pill:hover {
+  background: var(--on-dark-line);
   border-color: #6E6E68;
+  color: var(--on-dark-strong);
+}
+
+.home-pill:hover .home-pill-arrow {
   color: var(--on-dark-strong);
 }
 
@@ -4001,68 +4015,94 @@ p.tale-record-bar {
   color: var(--instrument);
 }
 
+.home-pill[aria-pressed="true"] .home-pill-arrow {
+  color: var(--instrument);
+}
+
 .home-pill:focus-visible,
-.home-filter:focus-visible,
+.home-type:focus-visible,
 .home-clear:focus-visible {
   outline: 2px solid var(--focus, currentColor);
   outline-offset: 2px;
 }
 
-/* Sticks under the site header. */
-.home-controls {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 20;
-  background: var(--ground);
-  border-bottom: 1px solid var(--line);
+/* Where a pill click lands: the type line, the chip and the grid, clear of
+   the site header. */
+.home-results {
+  scroll-margin-top: calc(var(--header-h) + 8px);
 }
 
-.home-controls .home-in {
-  padding-top: 14px;
-  padding-bottom: 14px;
-}
-
-.home-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.home-filter {
-  appearance: none;
-  cursor: pointer;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: transparent;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  padding: 7px 14px;
-  color: var(--muted);
-}
-
-.home-filter:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.home-filter[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--surface);
-}
-
-.home-filter-n {
-  opacity: 0.6;
-  margin-left: 6px;
-}
-
-/* A deep link to /#visibility lands on the grid, clear of both sticky bars. */
+/* A deep link to /#visibility lands on the grid, clear of the header. */
 .home-anchor {
   display: block;
   height: 0;
-  scroll-margin-top: calc(var(--header-h) + 64px);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+/* The types, demoted to one quiet line above the grid. */
+.home-types {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  padding: 28px 0 0;
+}
+
+.home-type-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.home-type {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.home-type:hover {
+  text-decoration-color: var(--ink);
+}
+
+.home-type[aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration-color: var(--ink);
+}
+
+.home-type-n {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.home-type-sep {
+  color: var(--muted);
+}
+
+/* The type's one-line definition, on hover or keyboard focus. */
+.home-type-def {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: 8px 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.45;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.home-type-wrap:hover .home-type-def,
+.home-type:focus-visible + .home-type-def {
+  visibility: visible;
 }
 
 .home-result {
@@ -4070,7 +4110,7 @@ p.tale-record-bar {
   font-size: 12px;
   color: var(--muted);
   margin: 0;
-  padding: 26px 0 0;
+  padding: 16px 0 0;
 }
 
 .home-result:empty {
@@ -4082,19 +4122,42 @@ p.tale-record-bar {
   font-weight: 500;
 }
 
+/* The active filter, and the way out of it. */
+.home-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 4px 4px 4px 14px;
+}
+
+.home-chip-label {
+  color: var(--ink);
+}
+
 .home-clear {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
   background: none;
   border: 0;
+  border-radius: var(--radius-pill);
   padding: 0;
-  margin-left: 10px;
   font: inherit;
+  font-size: 16px;
+  line-height: 1;
   color: var(--muted);
-  text-decoration: underline;
   cursor: pointer;
 }
 
 .home-clear:hover {
+  background: var(--ground);
   color: var(--ink);
 }
 
@@ -4164,8 +4227,11 @@ p.tale-record-bar {
   flex-direction: column;
 }
 
-/* Content ends here: what the pattern is about. */
+/* Content ends here: what the pattern is about. A one-line slot on every
+   card, filled or not, so cards with and without an incident match. */
 .hcard-incident {
+  display: block;
+  min-height: 1.5em;
   margin-top: 10px;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 10px;
@@ -4190,13 +4256,13 @@ p.tale-record-bar {
 
 @media (max-width: 1120px) {
   .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Four across no longer fits: four rows of two. */
+  .home-pills { grid-template-columns: repeat(2, auto); }
 }
 
 @media (max-width: 860px) {
   .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-title { font-size: 38px; }
-  .home-controls { position: static; }
-  .home-anchor { scroll-margin-top: calc(var(--header-h) + 16px); }
 }
 
 @media (max-width: 560px) {
@@ -4208,6 +4274,7 @@ p.tale-record-bar {
      bleeding to the screen edges so a cut-off pill signals there is more.
      The vertical padding keeps focus outlines clear of the scroll clip. */
   .home-pills {
+    display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     max-width: none;
