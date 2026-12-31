@@ -38,8 +38,10 @@ entries:
     summary: >
       Home page: the hero asks "What's going wrong?" and offers eight symptoms,
       each filtering the grid to the patterns that answer it. The pattern types
-      move to one line above the grid, every card keeps a slot for its anchor
-      incident, and the lede no longer gives a pattern count.
+      move to one line above the grid, the cards no longer show an anchor
+      incident, and the lede no longer gives a pattern count. The home lede and
+      the About page no longer promise review checks, which the pattern pages do
+      not yet carry.
 
   - date: 2026-12-09
     class: reframed
