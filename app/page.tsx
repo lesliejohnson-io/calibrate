@@ -28,8 +28,8 @@ export default function Home() {
       {/* No count: the library grows, and a number here goes stale. */}
       <p className="home-lede">
         Patterns for autonomous systems that move, lift, cut and fly. Each one opens with a
-        documented failure, names the anti-pattern behind it, and ends with the questions a design
-        has to answer.
+        documented failure, names the anti-pattern behind it, and sets out what a design has to
+        establish.
       </p>
       <p className="home-meta">Updated {updated}</p>
     </HomeIndex>

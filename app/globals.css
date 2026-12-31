@@ -4252,18 +4252,6 @@ p.tale-record-bar {
   flex-direction: column;
 }
 
-/* Content ends here: what the pattern is about. A one-line slot on every
-   card, filled or not, so cards with and without an incident match. */
-.hcard-incident {
-  display: block;
-  min-height: 1.5em;
-  margin-top: 10px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
 /* Apparatus, pinned to the bottom after a clear gap: where the pattern sits. */
 .hcard-foot {
   margin-top: auto;

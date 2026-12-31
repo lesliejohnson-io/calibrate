@@ -558,7 +558,6 @@ export function toCardData(p: Pattern): PatternCardData {
     number: p.number,
     name: p.name,
     intent: p.cardIntent ?? p.intent,
-    incident: p.anchorIncident?.label ?? null,
     moment: p.moment,
     domains: p.domains,
     status: p.status,

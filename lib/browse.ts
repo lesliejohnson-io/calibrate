@@ -10,8 +10,6 @@ export type PatternCardData = {
   number: number;
   name: string;
   intent: string;
-  /** "Three Mile Island, 1979", or null where none is assigned. */
-  incident: string | null;
   moment: Moment;
   domains: Domain[];
   status: Status;
