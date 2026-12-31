@@ -981,16 +981,31 @@ code {
 }
 
 /*
- * An evidence label wherever it sits in running text: mono, small, muted
- * and boxed, with space after it, so it can never be read as a word of the
- * sentence. The border style carries the grade; the text colour is the same
- * muted grey for all four, which keeps the labels quieter than the prose
- * they mark. Two classes, so it wins over the single-class grades above.
+ * An evidence label wherever it sits in running text: mono, small and
+ * muted, with no box, so it reads as an annotation rather than a control.
+ * The underline carries the grade, the same four steps away from documented
+ * fact the pills used: solid, double, dotted, dashed. No colour, as above.
+ * The space after it keeps it from being read as a word of the sentence.
+ * Two classes, so it wins over the single-class grades above.
  */
 .tag.tag-evidence {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: var(--fs-11);
+  line-height: var(--lh-11);
+  letter-spacing: 0.02em;
   color: var(--muted);
-  margin-inline-end: var(--space-4);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  margin-inline-end: var(--space-8);
 }
+
+.tag-evidence.tag-observed { text-decoration-style: solid; }
+.tag-evidence.tag-cited { text-decoration-style: double; }
+.tag-evidence.tag-illustrative { text-decoration-style: dotted; }
+.tag-evidence.tag-speculative { text-decoration-style: dashed; }
 
 /* Per-claim labels in an opening story: hidden so the story reads as
    continuous prose, shown in place when the reader opens the disclosure
@@ -3846,8 +3861,9 @@ p.tale-record-bar {
   }
 }
 
-.pp-closing > .pp-open-questions {
-  margin-top: 34px;
+/* Directly under the design considerations, in the article column. */
+.pp-open-questions {
+  margin-top: 46px;
   padding: 20px 22px 4px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
@@ -3859,10 +3875,18 @@ p.tale-record-bar {
 }
 
 /* ---------- Pager ---------- */
+/* As wide as the closing band above it, so "All patterns" and the next
+   pattern sit at its two edges. */
 .pp-pager {
-  max-width: var(--col);
+  width: var(--zones);
+  max-width: none;
   margin-top: 56px;
   padding-top: 20px;
+}
+
+/* Right-aligned, and still right-aligned if it wraps under "All patterns". */
+.pp-pager .pager-next {
+  margin-left: auto;
 }
 
 /* ---------- Narrow ---------- */
@@ -3872,7 +3896,8 @@ p.tale-record-bar {
   }
 
   .pp-wide,
-  .pp-closing {
+  .pp-closing,
+  .pp-pager {
     width: 100%;
   }
 

@@ -11,7 +11,7 @@ import {
   type EvidenceCounts,
 } from "@/lib/patterns";
 import { DOMAIN_LABELS, MOMENT_SECTIONS } from "@/lib/schema";
-import { structureConsiderations, structureField } from "@/lib/annotate";
+import { markFieldExceptions, structureConsiderations, structureField } from "@/lib/annotate";
 import { MechanismFlow } from "@/components/MechanismFlow";
 import { Comparison } from "@/components/Comparison";
 import { Considerations } from "@/components/Considerations";
@@ -82,7 +82,12 @@ export default async function PatternPage({ params }: Props) {
   const demo = p.interface?.component;
 
   const considerations = body.considerations ? structureConsiderations(body.considerations) : null;
-  const field = body.inTheField ? structureField(body.inTheField) : null;
+  const structured = body.inTheField ? structureField(body.inTheField) : null;
+  // Mark the exception, as Design considerations do: the grade most entries
+  // share is named once, and only the labels that differ are shown.
+  const marked = structured ? markFieldExceptions(structured) : null;
+  const field = marked ? marked.entries : null;
+  const fieldCommon = marked?.common ?? null;
   const hasConsiderations = p.considerations.length > 0 || Boolean(body.considerations);
   const evidenceText = evidenceLine(p.fieldEvidence);
 
@@ -297,11 +302,29 @@ export default async function PatternPage({ params }: Props) {
             </section>
           )}
 
+          {/* What the considerations leave unsettled, read next to them
+              rather than after the sources. */}
+          {showQuestions && (
+            <section className="pp-open-questions" aria-labelledby="open-questions">
+              <h2 id="open-questions" className="pp-h3">
+                Open questions
+              </h2>
+              {p.openQuestions.map((q) => (
+                <p key={q}>{q}</p>
+              ))}
+            </section>
+          )}
+
           {(p.examples.length > 0 || body.inTheField) && (
             <section className="pp-section" aria-labelledby="examples">
               <h2 id="examples" className="pp-h2">
                 In the field <DraftTag when={drafts.examples} />
               </h2>
+              {fieldCommon && (
+                <p className="section-caption">
+                  Unless marked, these entries are <EvidenceTag level={fieldCommon} />
+                </p>
+              )}
               {field
                 ? field.map((entry, i) => (
                     <div key={i} className="pp-field pp-hasnotes">
@@ -321,7 +344,9 @@ export default async function PatternPage({ params }: Props) {
                       <p dangerouslySetInnerHTML={{ __html: entry.text }} />
                       {entry.claims.map((claim, k) => (
                         <p key={k} className="pp-field-claim">
-                          <span dangerouslySetInnerHTML={{ __html: claim.label }} />
+                          {claim.label && (
+                            <span dangerouslySetInnerHTML={{ __html: claim.label }} />
+                          )}
                           <span dangerouslySetInnerHTML={{ __html: claim.text }} />
                         </p>
                       ))}
@@ -365,28 +390,15 @@ export default async function PatternPage({ params }: Props) {
             </section>
           )}
 
-          {(showSources || showQuestions) && (
+          {showSources && (
             <div className="pp-closing">
-              {showSources && (
-                <section aria-labelledby="sources">
-                  <h2 id="sources" className="pp-endlabel">
-                    Sources
-                  </h2>
-                  <hr className="pp-endrule" />
-                  <Sources sources={p.sources} file={p.file} />
-                </section>
-              )}
-
-              {showQuestions && (
-                <section className="pp-open-questions" aria-labelledby="open-questions">
-                  <h2 id="open-questions" className="pp-h3">
-                    Open questions
-                  </h2>
-                  {p.openQuestions.map((q) => (
-                    <p key={q}>{q}</p>
-                  ))}
-                </section>
-              )}
+              <section aria-labelledby="sources">
+                <h2 id="sources" className="pp-endlabel">
+                  Sources
+                </h2>
+                <hr className="pp-endrule" />
+                <Sources sources={p.sources} file={p.file} />
+              </section>
             </div>
           )}
         </article>

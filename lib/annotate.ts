@@ -209,6 +209,68 @@ export function structureField(html: string): FieldEntry[] | null {
   });
 }
 
+/* ---------- In the field: mark the exception ---------- */
+
+const GRADES = ["observed", "cited", "illustrative", "speculative"] as const;
+type Grade = (typeof GRADES)[number];
+
+function gradeOf(label: string): Grade | null {
+  const m = /tag-evidence tag-(observed|cited|illustrative|speculative)\b/.exec(label);
+  return m ? (m[1] as Grade) : null;
+}
+
+/**
+ * In the field, labelled the way Design considerations are: the grade most
+ * of the section shares is named once at its head, and only the labels that
+ * differ from it are shown.
+ *
+ * - Only where every entry opens with a label. An unlabelled paragraph under
+ *   a "unless marked" caption would read as carrying the caption's grade.
+ * - Only where the common grade appears at least twice; otherwise a caption
+ *   adds a label rather than saving one.
+ * - A later claim keeps its label whenever the claim before it in the same
+ *   entry has a different grade, because that label is what tells the reader
+ *   the grade has changed.
+ *
+ * Ties go to the stronger grade, in schema order. The page's own labels are
+ * untouched in the HTML the evidence counts are read from, so the counts and
+ * the build's checks still see every one.
+ */
+export function markFieldExceptions(entries: FieldEntry[]): {
+  entries: FieldEntry[];
+  common: Grade | null;
+} {
+  const none = { entries, common: null };
+  if (entries.length === 0 || entries.some((e) => !gradeOf(e.label))) return none;
+
+  const tally = new Map<Grade, number>();
+  for (const e of entries) {
+    for (const label of [e.label, ...e.claims.map((c) => c.label)]) {
+      const g = gradeOf(label);
+      if (g) tally.set(g, (tally.get(g) ?? 0) + 1);
+    }
+  }
+  const common = GRADES.reduce<Grade | null>(
+    (best, g) => ((tally.get(g) ?? 0) > (best ? tally.get(best)! : 0) ? g : best),
+    null,
+  );
+  if (!common || tally.get(common)! < 2) return none;
+
+  return {
+    common,
+    entries: entries.map((e) => {
+      let previous = gradeOf(e.label);
+      const claims = e.claims.map((c) => {
+        const g = gradeOf(c.label);
+        const keep = g !== common || previous !== common;
+        previous = g;
+        return keep ? c : { ...c, label: "" };
+      });
+      return { ...e, label: gradeOf(e.label) === common ? "" : e.label, claims };
+    }),
+  };
+}
+
 /* ---------- Evidence counts ---------- */
 
 export type EvidenceCounts = {

@@ -190,6 +190,13 @@ export default function AboutPage() {
             the Speculative label for that reason. A rule labelled Speculative has an argument
             behind it rather than a citation.
           </p>
+          <p className="prose">
+            The line under a label carries its grade, so the four stay apart without colour: a
+            solid line for Observed, a double line for Cited, dotted for Illustrative and dashed
+            for Speculative. Where most of a section shares one grade, the section names it once
+            at its head (&ldquo;Unless marked&hellip;&rdquo;) and labels only the claims that
+            differ.
+          </p>
           <p className="section-caption">
             Labels belong to claims rather than pages, so a single page can hold all four. A claim
             moves from Cited to Observed when the document behind it has been read and matched.
