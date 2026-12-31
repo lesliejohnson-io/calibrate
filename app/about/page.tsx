@@ -121,8 +121,7 @@ export default function AboutPage() {
             <p>
               A named, recurring problem in human-machine trust, and a structure that answers it.
               Each pattern opens with a documented failure, names the anti-pattern behind it, and
-              sets out what a design has to establish. Each pattern carries six checks answerable
-              from a spec or a screen: a design either answers them or it does not.
+              sets out what a design has to establish.
             </p>
           </div>
         </section>
